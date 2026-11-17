@@ -142,7 +142,13 @@ export class UserService {
 
   async toggleStatus(id: string | number, newStatus: UserStatus): Promise<UserItem> {
     const response = await this.client.patch<any>(`/users/${id}/status`, { status: newStatus.toUpperCase() });
-    return this.normalizeUser(response.data || response);
+    if (response?.data && response.data.id) {
+      return this.normalizeUser(response.data);
+    }
+    if (response?.id) {
+      return this.normalizeUser(response);
+    }
+    return this.getById(id);
   }
 
   async resetPassword(userId: string | number, newPassword: string): Promise<{ message: string }> {

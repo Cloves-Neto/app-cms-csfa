@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react";
 import WrapPages from "@/layouts/WrapPages";
-import { ClipboardCheck, CheckCircle2, RotateCcw, AlertTriangle, Calendar, User, Search } from "lucide-react";
+import { ClipboardCheck, CheckCircle2, RotateCcw, AlertTriangle, Calendar, User, Search, Eye, X } from "lucide-react";
 import { postService } from "@/features/post/services/post.service";
 import type { Post } from "@/features/post/types/post.types";
 
 export function ReviewQueuePage() {
   const [queue, setQueue] = useState<Post[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [searchTerm, setSearchTerm] = useState<string>("");
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
+  const [previewPost, setPreviewPost] = useState<Post | null>(null);
   const [returnNotes, setReturnNotes] = useState<string>("");
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
 
@@ -55,6 +57,16 @@ export function ReviewQueuePage() {
     }
   };
 
+  const filteredQueue = queue.filter((post) => {
+    const q = searchTerm.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      post.title.toLowerCase().includes(q) ||
+      post.author.toLowerCase().includes(q) ||
+      (post.excerpt && post.excerpt.toLowerCase().includes(q))
+    );
+  });
+
   return (
     <WrapPages
       header={
@@ -78,7 +90,7 @@ export function ReviewQueuePage() {
               <button className="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 bg-[#0f1e36] text-white shadow-xs">
                 Pendentes de Aprovação
                 <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#44abff] text-[#0f1e36]">
-                  {queue.length}
+                  {filteredQueue.length}
                 </span>
               </button>
             </div>
@@ -87,6 +99,8 @@ export function ReviewQueuePage() {
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar nas matérias..."
                 className="w-full pl-8 pr-3 py-2 text-xs rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 text-[#0f1e36]"
               />
@@ -99,7 +113,7 @@ export function ReviewQueuePage() {
               <div className="flex-1 flex flex-col items-center justify-center p-12 text-gray-400 gap-2">
                 <span className="text-xs">Carregando fila de matérias pendentes...</span>
               </div>
-            ) : queue.length === 0 ? (
+            ) : filteredQueue.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center p-12 text-center text-gray-400 space-y-2">
                 <CheckCircle2 size={32} className="text-gray-300 mx-auto" />
                 <h3 className="font-bold text-sm text-[#0f1e36]">Nenhuma matéria aguardando revisão!</h3>
@@ -109,7 +123,7 @@ export function ReviewQueuePage() {
               </div>
             ) : (
               <div className="flex-1 overflow-y-auto divide-y divide-gray-100">
-                {queue.map((post) => (
+                {filteredQueue.map((post) => (
                   <div
                     key={post.id}
                     className="p-4 sm:p-5 hover:bg-gray-50/70 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 text-left"
@@ -147,6 +161,13 @@ export function ReviewQueuePage() {
                     {/* Action Buttons */}
                     <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
                       <button
+                        onClick={() => setPreviewPost(post)}
+                        className="px-3 py-2 rounded-xl bg-white text-[#0f1e36] border border-gray-200 text-xs font-bold hover:bg-gray-50 flex items-center gap-1.5 transition-colors"
+                      >
+                        <Eye size={14} className="text-[#44abff]" />
+                        Visualizar Matéria
+                      </button>
+                      <button
                         onClick={() => setSelectedPost(post)}
                         className="px-3 py-2 rounded-xl bg-white text-amber-700 border border-amber-200 text-xs font-bold hover:bg-amber-50 flex items-center gap-1.5 transition-colors"
                       >
@@ -167,6 +188,86 @@ export function ReviewQueuePage() {
               </div>
             )}
           </div>
+
+          {/* Modal de Visualização da Matéria */}
+          {previewPost && (
+            <div className="fixed inset-0 z-50 bg-[#0f1e36]/50 backdrop-blur-xs flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gray-100 animate-in fade-in zoom-in duration-200 text-left overflow-hidden">
+                <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+                  <div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700">
+                      Pré-visualização para Revisão
+                    </span>
+                    <h3 className="font-black text-base text-[#0f1e36] mt-1">{previewPost.title}</h3>
+                    <p className="text-xs text-gray-500 mt-0.5">
+                      Por <strong>{previewPost.author}</strong> • {previewPost.date}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setPreviewPost(null)}
+                    className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                <div className="p-6 overflow-y-auto space-y-4 flex-1">
+                  {previewPost.coverImageId && (
+                    <div className="rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 max-h-64">
+                      <img
+                        src={previewPost.coverImageId}
+                        alt={previewPost.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
+                  {previewPost.excerpt && (
+                    <div className="p-3.5 rounded-2xl bg-gray-50 border border-gray-100 text-xs font-semibold text-gray-600 italic">
+                      {previewPost.excerpt}
+                    </div>
+                  )}
+                  <div className="text-xs text-[#0f1e36] whitespace-pre-wrap leading-relaxed">
+                    {previewPost.content || "Sem conteúdo cadastrado."}
+                  </div>
+                </div>
+
+                <div className="p-4 border-t border-gray-100 flex items-center justify-end gap-2 bg-gray-50/50">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewPost(null)}
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100"
+                  >
+                    Fechar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const postToReturn = previewPost;
+                      setPreviewPost(null);
+                      setSelectedPost(postToReturn);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-white text-amber-700 border border-amber-200 text-xs font-bold hover:bg-amber-50 flex items-center gap-1.5"
+                  >
+                    <RotateCcw size={14} />
+                    Devolver Ajustes
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isProcessing}
+                    onClick={async () => {
+                      const postToApprove = previewPost;
+                      setPreviewPost(null);
+                      await handleApprove(postToApprove);
+                    }}
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"
+                  >
+                    <CheckCircle2 size={14} />
+                    Publicar
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Modal de Devolução com Observações */}
           {selectedPost && (

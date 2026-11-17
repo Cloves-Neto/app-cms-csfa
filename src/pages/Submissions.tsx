@@ -30,6 +30,7 @@ import { EmptyState } from "@/components/common/EmptyState";
 
 export function SubmissionsPage() {
   const [submissions, setSubmissions] = useState<ContactSubmission[]>([]);
+  const [allSubmissions, setAllSubmissions] = useState<ContactSubmission[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [activeTab, setActiveTab] = useState<SubmissionType | "ALL">("ALL");
   const [selectedStatus, setSelectedStatus] = useState<SubmissionStatus | "ALL">("ALL");
@@ -46,13 +47,18 @@ export function SubmissionsPage() {
 
   const loadSubmissions = async () => {
     setIsLoading(true);
-    const data = await submissionService.getAll({
-      type: activeTab,
-      status: selectedStatus,
-      search: searchQuery || undefined,
-    });
-    setSubmissions(data);
+    const [filteredData, allData] = await Promise.all([
+      submissionService.getAll({
+        type: activeTab,
+        status: selectedStatus,
+        search: searchQuery || undefined,
+      }),
+      submissionService.getAll(),
+    ]);
+    setSubmissions(filteredData);
+    setAllSubmissions(allData);
     setIsLoading(false);
+    return filteredData;
   };
 
   useEffect(() => {
@@ -105,16 +111,20 @@ export function SubmissionsPage() {
   const performStatusUpdate = async (newStatus: SubmissionStatus, finalNote: string) => {
     if (!selectedItem) return;
     setIsUpdating(true);
-    const success = await submissionService.updateStatus(selectedItem.id, newStatus, finalNote);
+    const updatedItem = await submissionService.updateStatus(selectedItem.id, newStatus, finalNote);
     setIsUpdating(false);
 
-    if (success) {
-      setSelectedItem((prev) => (prev ? { ...prev, status: newStatus, notes: finalNote } : null));
-      setSubmissions((prev) =>
-        prev.map((item) =>
-          item.id === selectedItem.id ? { ...item, status: newStatus, notes: finalNote } : item
-        )
-      );
+    if (updatedItem) {
+      if (updatedItem.id) {
+        setSelectedItem(updatedItem);
+      } else {
+        setSelectedItem((prev) => (prev ? { ...prev, status: newStatus, notes: finalNote } : null));
+      }
+      const refreshed = await loadSubmissions();
+      const matched = refreshed.find((i) => i.id === selectedItem.id);
+      if (matched) {
+        setSelectedItem(matched);
+      }
       setInternalNotes(finalNote);
       
       setToastMessage("Alterações salvas com sucesso!");
@@ -138,6 +148,7 @@ export function SubmissionsPage() {
     const success = await submissionService.delete(id);
     if (success) {
       setSubmissions((prev) => prev.filter((item) => item.id !== id));
+      setAllSubmissions((prev) => prev.filter((item) => item.id !== id));
       if (selectedItem?.id === id) {
         handleCloseDetail();
       }
@@ -163,12 +174,13 @@ export function SubmissionsPage() {
     }
   };
 
-  // Metrics
-  const totalCount = submissions.length;
-  const pendingCount = submissions.filter((s) => s.status === "PENDING").length;
-  const contactCount = submissions.filter((s) => s.type === "CONTACT").length;
-  const careersCount = submissions.filter((s) => s.type === "CAREERS").length;
-  const admissionsCount = submissions.filter((s) => s.type === "ADMISSIONS").length;
+  // Metrics (from allSubmissions so tab counts never zero out when switching tabs)
+  const baseForCounts = allSubmissions.length > 0 || (activeTab === "ALL" && selectedStatus === "ALL" && !searchQuery) ? allSubmissions : submissions;
+  const totalCount = baseForCounts.length;
+  const pendingCount = baseForCounts.filter((s) => s.status === "PENDING").length;
+  const contactCount = baseForCounts.filter((s) => s.type === "CONTACT").length;
+  const careersCount = baseForCounts.filter((s) => s.type === "CAREERS").length;
+  const admissionsCount = baseForCounts.filter((s) => s.type === "ADMISSIONS").length;
 
   const getTypeBadge = (type: SubmissionType) => {
     switch (type) {
@@ -560,6 +572,20 @@ export function SubmissionsPage() {
                       <span className="font-bold text-[#0f1e36]">
                         {parseExtra(selectedItem.extraData).grade}
                       </span>
+                    </div>
+                  )}
+                  {parseExtra(selectedItem.extraData).linkedinUrl && (
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-500">LinkedIn:</span>
+                      <a
+                        href={parseExtra(selectedItem.extraData).linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#44abff] hover:underline font-bold flex items-center gap-1"
+                      >
+                        Acessar LinkedIn
+                        <ExternalLink size={12} />
+                      </a>
                     </div>
                   )}
                   {parseExtra(selectedItem.extraData).linkType && parseExtra(selectedItem.extraData).linkUrl && (

@@ -36,11 +36,19 @@ export class BannerService {
   }
 
   async create(data: CreateBannerInput): Promise<Banner> {
+    let nextOrder = data.order;
+    if (nextOrder === undefined) {
+      const existing = await this.getAll();
+      const maxOrder = existing.reduce((max, b) => Math.max(max, b.order || 0), 0);
+      nextOrder = maxOrder + 1;
+    }
+
     const res = await this.client.post<any>("/banners", {
       title: data.title,
       imageUrl: data.imageUrl,
       targetUrl: data.targetUrl,
-      order: data.order ?? 1,
+      publishDate: data.publishDate,
+      order: nextOrder,
       isActive: data.isActive,
     });
     return this.normalizeBanner(res.data || res);
@@ -51,6 +59,7 @@ export class BannerService {
     if (data.title !== undefined) payload.title = data.title;
     if (data.imageUrl !== undefined) payload.imageUrl = data.imageUrl;
     if (data.targetUrl !== undefined) payload.targetUrl = data.targetUrl;
+    if (data.publishDate !== undefined) payload.publishDate = data.publishDate;
     if (data.order !== undefined) payload.order = data.order;
     if (data.isActive !== undefined) payload.isActive = data.isActive;
 
@@ -60,6 +69,30 @@ export class BannerService {
 
   async delete(id: string | number): Promise<void> {
     await this.client.delete(`/banners/${id}`);
+  }
+
+  async uploadBannerImage(file: File): Promise<string> {
+    const formData = new FormData();
+    formData.append("file", file);
+    const res = await this.client.post<any>("/upload/banner", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    return res?.data?.url || res?.url || "";
+  }
+
+  async getTemplates(): Promise<any[]> {
+    try {
+      const res = await this.client.get<any>("/banners/templates");
+      const list = Array.isArray(res) ? res : res?.data || [];
+      return Array.isArray(list) ? list : [];
+    } catch (error) {
+      console.error("Erro ao buscar templates de banner:", error);
+      return [];
+    }
+  }
+
+  async deleteTemplate(id: string | number): Promise<void> {
+    await this.client.delete(`/banners/templates/${id}`);
   }
 
   async saveTemplate(data: { name: string; imageUrl: string; targetUrl: string }): Promise<any> {
@@ -83,8 +116,13 @@ export class BannerService {
     const currentBanner = all[index];
     const targetBanner = all[targetIndex];
 
-    const currentOrder = currentBanner.order;
-    const targetOrder = targetBanner.order;
+    let currentOrder = currentBanner.order;
+    let targetOrder = targetBanner.order;
+
+    if (currentOrder === targetOrder) {
+      currentOrder = index + 1;
+      targetOrder = targetIndex + 1;
+    }
 
     await Promise.all([
       this.update(currentBanner.id, { order: targetOrder }),

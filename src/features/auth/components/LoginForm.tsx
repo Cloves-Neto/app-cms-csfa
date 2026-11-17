@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { Lock, Mail, Eye, EyeOff, Loader2, AlertCircle, X, HelpCircle, ArrowRight } from "lucide-react";
 import { loginSchema, type LoginFormData } from "../schemas/login.schema";
 import type { LoginInput } from "../types/auth.types";
@@ -7,14 +7,26 @@ interface LoginFormProps {
   onSubmit: (credentials: LoginInput) => Promise<void>;
   isLoading?: boolean;
   errorMessage?: string | null;
+  onClearError?: () => void;
 }
 
-export function LoginForm({ onSubmit, isLoading = false, errorMessage }: LoginFormProps) {
+export function LoginForm({ onSubmit, isLoading = false, errorMessage, onClearError }: LoginFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const [localError, setLocalError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (errorMessage !== undefined) {
+      setLocalError(errorMessage);
+    }
+  }, [errorMessage]);
+
+  const clearErrors = () => {
+    setLocalError(null);
+    onClearError?.();
+  };
 
   const validateForm = (): LoginFormData | null => {
     setFieldErrors({});
@@ -70,7 +82,7 @@ export function LoginForm({ onSubmit, isLoading = false, errorMessage }: LoginFo
           </div>
           <button
             type="button"
-            onClick={() => setLocalError(null)}
+            onClick={clearErrors}
             className="text-red-400 hover:text-red-600 transition-colors p-0.5"
             title="Fechar alerta"
           >
@@ -98,6 +110,7 @@ export function LoginForm({ onSubmit, isLoading = false, errorMessage }: LoginFo
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
+              if (activeError) clearErrors();
               if (fieldErrors.email) {
                 setFieldErrors((prev) => ({ ...prev, email: undefined }));
               }
@@ -133,6 +146,7 @@ export function LoginForm({ onSubmit, isLoading = false, errorMessage }: LoginFo
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);
+              if (activeError) clearErrors();
               if (fieldErrors.password) {
                 setFieldErrors((prev) => ({ ...prev, password: undefined }));
               }

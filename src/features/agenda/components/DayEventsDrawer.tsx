@@ -8,6 +8,7 @@ interface DayEventsDrawerProps {
   selectedDay: number | null;
   events: SchoolEvent[];
   monthName: string;
+  year?: number;
   onDeleteEvent: (day: number, id: string | number) => void;
 }
 
@@ -17,6 +18,7 @@ export function DayEventsDrawer({
   selectedDay,
   events,
   monthName,
+  year = new Date().getFullYear(),
   onDeleteEvent,
 }: DayEventsDrawerProps) {
   if (!isOpen || selectedDay === null) return null;
@@ -32,7 +34,7 @@ export function DayEventsDrawer({
               <span>Programação do Dia</span>
             </div>
             <h2 className="text-lg font-black text-[#0f1e36]">
-              {selectedDay} de {monthName} de 2026
+              {selectedDay} de {monthName} de {year}
             </h2>
           </div>
           <button

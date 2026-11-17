@@ -4,7 +4,7 @@
  */
 export const envConfig = {
   api: {
-    baseURL: import.meta.env.VITE_API_URL ?? import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3001",
+    baseURL: import.meta.env.VITE_API_URL ?? import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080",
     timeoutMs: Number(import.meta.env.VITE_API_TIMEOUT ?? 15000),
   },
   auth: {

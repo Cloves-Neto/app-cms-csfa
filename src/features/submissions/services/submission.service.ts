@@ -31,16 +31,16 @@ export class SubmissionService {
     }
   }
 
-  async updateStatus(id: string, status: SubmissionStatus, notes?: string): Promise<boolean> {
+  async updateStatus(id: string, status: SubmissionStatus, notes?: string): Promise<ContactSubmission | null> {
     try {
-      await this.client.patch(`/contact/submissions/${id}/status`, {
+      const res = await this.client.patch<any>(`/contact/submissions/${id}/status`, {
         status,
         notes,
       });
-      return true;
+      return res?.data || res || null;
     } catch (error) {
       console.error("Erro ao atualizar status:", error);
-      return false;
+      return null;
     }
   }
 

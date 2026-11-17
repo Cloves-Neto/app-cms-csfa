@@ -10,7 +10,9 @@ export function AuditLogsPage() {
   const [logs, setLogs] = useState<AuditLogItem[]>([]);
   const [total, setTotal] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
   const [moduleFilter, setModuleFilter] = useState<string>("");
+  const [searchTerm, setSearchTerm] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const loadLogs = async () => {
@@ -22,6 +24,7 @@ export function AuditLogsPage() {
     });
     setLogs(res.items || []);
     setTotal(res.total || 0);
+    setTotalPages(res.totalPages || Math.ceil((res.total || 0) / 20) || 1);
     setIsLoading(false);
   };
 
@@ -109,6 +112,8 @@ export function AuditLogsPage() {
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Buscar nos logs..."
                   className="w-full pl-8 pr-3 py-2 text-xs rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 text-[#0f1e36]"
                 />
@@ -122,7 +127,17 @@ export function AuditLogsPage() {
               <div className="pt-2">
                 <TableSkeleton rows={8} />
               </div>
-            ) : logs.length === 0 ? (
+            ) : logs.filter((log) => {
+                const q = searchTerm.trim().toLowerCase();
+                if (!q) return true;
+                return (
+                  log.action.toLowerCase().includes(q) ||
+                  log.module.toLowerCase().includes(q) ||
+                  (log.details && log.details.toLowerCase().includes(q)) ||
+                  (log.user?.firstName && log.user.firstName.toLowerCase().includes(q)) ||
+                  (log.user?.email && log.user.email.toLowerCase().includes(q))
+                );
+              }).length === 0 ? (
               <EmptyState
                 icon={
                   <div className="w-12 h-12 rounded-full flex items-center justify-center text-gray-300 mb-3 border-[3px] border-gray-200">
@@ -133,39 +148,76 @@ export function AuditLogsPage() {
                 description="As ações e eventos do sistema correspondentes aos filtros aparecerão aqui."
               />
             ) : (
-              <div className="flex-1 overflow-y-auto p-4 sm:p-6 divide-y divide-gray-100">
-                {logs.map((log) => {
-                  const badge = formatAction(log.action);
-                  return (
-                    <div key={log.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-gray-50/50 transition-colors px-2 rounded-lg">
-                      <div className="space-y-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badge.color}`}>
-                            {badge.label}
-                          </span>
-                          <span className="text-xs font-bold text-[#0f1e36]">
-                            {log.details || log.module}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-4 text-[11px] text-gray-400">
-                          <span className="flex items-center gap-1 font-medium">
-                            <User size={12} />
-                            {log.user ? `${log.user.firstName || log.user.email} (${log.user.role})` : "Ação de Sistema"}
-                          </span>
-                          {log.ipAddress && (
-                            <span className="text-[10px] text-gray-400">IP: {log.ipAddress}</span>
-                          )}
-                        </div>
-                      </div>
+              <>
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6 divide-y divide-gray-100">
+                  {logs
+                    .filter((log) => {
+                      const q = searchTerm.trim().toLowerCase();
+                      if (!q) return true;
+                      return (
+                        log.action.toLowerCase().includes(q) ||
+                        log.module.toLowerCase().includes(q) ||
+                        (log.details && log.details.toLowerCase().includes(q)) ||
+                        (log.user?.firstName && log.user.firstName.toLowerCase().includes(q)) ||
+                        (log.user?.email && log.user.email.toLowerCase().includes(q))
+                      );
+                    })
+                    .map((log) => {
+                      const badge = formatAction(log.action);
+                      return (
+                        <div key={log.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-gray-50/50 transition-colors px-2 rounded-lg">
+                          <div className="space-y-1 min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badge.color}`}>
+                                {badge.label}
+                              </span>
+                              <span className="text-xs font-bold text-[#0f1e36]">
+                                {log.details || log.module}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-4 text-[11px] text-gray-400">
+                              <span className="flex items-center gap-1 font-medium">
+                                <User size={12} />
+                                {log.user ? `${log.user.firstName || log.user.email} (${log.user.role})` : "Ação de Sistema"}
+                              </span>
+                              {log.ipAddress && (
+                                <span className="text-[10px] text-gray-400">IP: {log.ipAddress}</span>
+                              )}
+                            </div>
+                          </div>
 
-                      <div className="flex items-center gap-1 text-[11px] text-gray-400 shrink-0 self-end sm:self-center font-medium">
-                        <Clock size={12} />
-                        {new Date(log.createdAt).toLocaleString("pt-BR")}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+                          <div className="flex items-center gap-1 text-[11px] text-gray-400 shrink-0 self-end sm:self-center font-medium">
+                            <Clock size={12} />
+                            {new Date(log.createdAt).toLocaleString("pt-BR")}
+                          </div>
+                        </div>
+                      );
+                    })}
+                </div>
+                <div className="p-4 border-t border-gray-100 flex items-center justify-between bg-gray-50/50 shrink-0">
+                  <span className="text-xs text-gray-500 font-medium">
+                    Página <strong>{page}</strong> de <strong>{totalPages}</strong>
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={page <= 1 || isLoading}
+                      onClick={() => setPage((p) => Math.max(1, p - 1))}
+                      className="px-3.5 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-bold text-[#0f1e36] hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Anterior
+                    </button>
+                    <button
+                      type="button"
+                      disabled={page >= totalPages || isLoading}
+                      onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                      className="px-3.5 py-1.5 rounded-xl border border-gray-200 bg-white text-xs font-bold text-[#0f1e36] hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Próxima
+                    </button>
+                  </div>
+                </div>
+              </>
             )}
           </div>
         </div>

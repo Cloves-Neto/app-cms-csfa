@@ -139,13 +139,16 @@ export function useAgenda(options: UseAgendaOptions = {}) {
   const handleCreateEvent = useCallback(
     async (input: CreateEventInput) => {
       const created = await service.createEvent(input);
-      setEvents((prev) => {
-        const dayEvents = prev[input.day] ? [...prev[input.day], created] : [created];
-        return { ...prev, [input.day]: dayEvents };
-      });
+      if (Number(input.month) === currentMonthIndex && Number(input.year) === currentYear) {
+        setEvents((prev) => {
+          const dayEvents = prev[input.day] ? [...prev[input.day], created] : [created];
+          return { ...prev, [input.day]: dayEvents };
+        });
+      }
+      await loadEvents();
       setIsManageModalOpen(false);
     },
-    [service]
+    [service, currentMonthIndex, currentYear, loadEvents]
   );
 
   const handleDeleteEvent = useCallback(

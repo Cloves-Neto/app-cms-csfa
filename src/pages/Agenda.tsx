@@ -99,6 +99,7 @@ export function Agenda() {
         selectedDay={selectedDay}
         events={selectedDayEvents}
         monthName={currentMonthName}
+        year={currentYear}
         onDeleteEvent={handleDeleteEvent}
       />
 

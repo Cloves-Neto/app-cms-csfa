@@ -31,6 +31,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
   // Form State
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [role, setRole] = useState("Professor Titular");
   const [systemRole, setSystemRole] = useState<UserRole>("PROFESSOR");
   const [status, setStatus] = useState<UserStatus>("active");
@@ -43,6 +44,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
     if (editingUser) {
       setName(editingUser.name);
       setEmail(editingUser.email);
+      setPassword("");
       setRole(editingUser.role);
       setSystemRole(editingUser.systemRole || "PROFESSOR");
       setStatus(editingUser.status);
@@ -52,6 +54,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
     } else {
       setName("");
       setEmail("");
+      setPassword("");
       setRole("Professor Titular");
       setSystemRole("PROFESSOR");
       setStatus("active");
@@ -78,11 +81,16 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!editingUser && password && password.length < 6) {
+      alert("A senha inicial deve ter no mínimo 6 caracteres.");
+      return;
+    }
     setIsSubmitting(true);
     try {
       await onSave({
         name,
         email,
+        password: !editingUser ? (password || "senha123") : undefined,
         role,
         systemRole,
         status,
@@ -181,10 +189,27 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
                     <option value="PROFESSOR">PROFESSOR</option>
                     <option value="COORDENACAO">COORDENAÇÃO</option>
                     <option value="SECRETARIA">SECRETARIA</option>
+                    <option value="ADMIN">Administrador Geral (ADMIN)</option>
                     <option value="TI">TI / ADMINISTRADOR</option>
                   </select>
                 </div>
               </div>
+
+              {!editingUser && (
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                    Senha Inicial (mínimo 6 caracteres)
+                  </label>
+                  <input
+                    type="password"
+                    minLength={6}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/40 text-sm text-[#0f1e36]"
+                    placeholder="Padrão: senha123 (caso em branco)"
+                  />
+                </div>
+              )}
 
               {systemRole === "PROFESSOR" && (
                 <div className="animate-in fade-in slide-in-from-top-2 duration-300">

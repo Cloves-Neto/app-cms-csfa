@@ -39,5 +39,6 @@ export interface ExtraDataParsed {
   grade?: string;
   linkType?: string;
   linkUrl?: string;
+  linkedinUrl?: string;
   presentation?: string;
 }

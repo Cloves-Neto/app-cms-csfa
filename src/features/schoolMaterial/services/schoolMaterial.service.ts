@@ -41,6 +41,18 @@ class SchoolMaterialService {
     await this.client.delete(`/school-materials/${id}`);
   }
 
+  async uploadFile(file: File): Promise<string> {
+    const formData = new FormData();
+    formData.append("file", file);
+    const res = await this.client.post<any>("/upload/school-material", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+      timeout: 30000,
+    });
+    return res?.data?.url || res?.url || "";
+  }
+
   async importCsv(file: File): Promise<ImportSchoolMaterialCsvResponse> {
     const formData = new FormData();
     formData.append("file", file);

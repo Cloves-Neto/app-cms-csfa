@@ -4,6 +4,7 @@ import { useAuth } from "@/features/auth";
 import { Bell, Send, History, Check, AlertTriangle, Info, CheckCircle2, Search } from "lucide-react";
 import { notificationService, type AppNotification } from "@/features/notifications/services/notification.service";
 import { userService } from "@/features/users/services/user.service";
+import { httpClient } from "@/core/http";
 import { TableSkeleton } from "@/components/common/Skeleton";
 import { EmptyState } from "@/components/common/EmptyState";
 
@@ -117,15 +118,13 @@ export function NotificationsPage() {
         formData.append("file", attachmentFile);
         formData.append("folder", "documentos");
         
-        // Simples chamada direta ao endpoint de upload para o anexo da notificação
-        const res = await fetch("http://localhost:8080/api/upload", {
-          method: "POST",
-          body: formData,
+        const uploadResult = await httpClient.post<any>("/upload", formData, {
+          headers: { "Content-Type": "multipart/form-data" },
         });
-        const uploadResult = await res.json();
         
-        if (uploadResult?.data?.url) {
-          uploadedAttachmentUrl = uploadResult.data.url;
+        const uploadedUrl = uploadResult?.data?.url || uploadResult?.url;
+        if (uploadedUrl) {
+          uploadedAttachmentUrl = uploadedUrl;
           // Definir tipo básico
           const mime = attachmentFile.type;
           if (mime.includes("image")) uploadedAttachmentType = "IMAGE";
@@ -429,7 +428,7 @@ export function NotificationsPage() {
                   <option value="">Nenhum (usar regras acima)</option>
                   {usersList.map((u) => (
                     <option key={u.id} value={u.id}>
-                      👤 {u.firstName ? `${u.firstName} ${u.lastName ?? ""}` : u.email} ({u.role})
+                      👤 {u.name || (u.firstName ? `${u.firstName} ${u.lastName ?? ""}` : u.email)} ({u.role})
                     </option>
                   ))}
                 </select>
@@ -488,6 +487,8 @@ export function NotificationsPage() {
                 <input
                   type="url"
                   id="actionUrl"
+                  value={actionUrl}
+                  onChange={(e) => setActionUrl(e.target.value)}
                   placeholder="Ex: https://csfa.edu.br/documento"
                   className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36]"
                 />
@@ -500,6 +501,7 @@ export function NotificationsPage() {
                   type="file"
                   id="attachmentFile"
                   accept="image/*,.pdf,.doc,.docx"
+                  onChange={(e) => setAttachmentFile(e.target.files?.[0] || null)}
                   className="w-full text-xs p-2 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36] bg-white file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#44abff]/10 file:text-[#44abff] hover:file:bg-[#44abff]/20"
                 />
               </div>

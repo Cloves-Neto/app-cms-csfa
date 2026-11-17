@@ -94,6 +94,7 @@ export class AxiosHttpClient implements HttpClient {
       headers: config?.headers,
       signal: config?.signal,
       timeout: config?.timeout,
+      responseType: config?.responseType,
     });
     return response.data;
   }
@@ -104,6 +105,7 @@ export class AxiosHttpClient implements HttpClient {
       headers: config?.headers,
       signal: config?.signal,
       timeout: config?.timeout,
+      responseType: config?.responseType,
     });
     return response.data;
   }
@@ -114,6 +116,7 @@ export class AxiosHttpClient implements HttpClient {
       headers: config?.headers,
       signal: config?.signal,
       timeout: config?.timeout,
+      responseType: config?.responseType,
     });
     return response.data;
   }
@@ -124,6 +127,7 @@ export class AxiosHttpClient implements HttpClient {
       headers: config?.headers,
       signal: config?.signal,
       timeout: config?.timeout,
+      responseType: config?.responseType,
     });
     return response.data;
   }
@@ -134,6 +138,7 @@ export class AxiosHttpClient implements HttpClient {
       headers: config?.headers,
       signal: config?.signal,
       timeout: config?.timeout,
+      responseType: config?.responseType,
     });
     return response.data;
   }

@@ -1,4 +1,5 @@
 import { httpClient, type HttpClient } from "@/core/http";
+import { envConfig } from "@/core/config/env.config";
 import type { CreateEventInput, SchoolEvent } from "../types/agenda.types";
 
 export interface ImportCsvResponse {
@@ -126,7 +127,7 @@ export class AgendaService {
       title: created.title || input.title,
       time: created.time || input.time,
       location: created.location || input.location,
-      category: input.category || "EVENTO",
+      category: this.mapCategory(created.type || input.category || "EVENTO"),
       description: created.description || input.description,
       day: input.day,
     };
@@ -140,7 +141,7 @@ export class AgendaService {
    * Baixa o arquivo modelo CSV de exemplo formatado para importação em lote.
    */
   async downloadTemplateCsv(): Promise<void> {
-    const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8080"}/agenda/template-csv`);
+    const response = await fetch(`${envConfig.api.baseURL}/agenda/template-csv`);
     const blob = await response.blob();
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -159,8 +160,8 @@ export class AgendaService {
     const formData = new FormData();
     formData.append("file", file);
 
-    const token = localStorage.getItem("token") || localStorage.getItem("csfa_auth_token");
-    const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8080"}/agenda/import-csv`, {
+    const token = localStorage.getItem(envConfig.auth.tokenStorageKey) || localStorage.getItem("csfa_auth_token");
+    const response = await fetch(`${envConfig.api.baseURL}/agenda/import-csv`, {
       method: "POST",
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),

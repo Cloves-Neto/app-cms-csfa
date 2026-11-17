@@ -28,7 +28,19 @@ export function usePosts(options: UsePostsOptions = {}) {
     setIsLoading(true);
     setError(null);
     try {
-      const data = await service.getAll();
+      let isProfessor = false;
+      try {
+        const storedUser = localStorage.getItem("csfa_user_session") || localStorage.getItem("user");
+        if (storedUser) {
+          const parsed = JSON.parse(storedUser);
+          if (parsed?.role === "PROFESSOR") {
+            isProfessor = true;
+          }
+        }
+      } catch {
+        // ignore JSON parse errors
+      }
+      const data = isProfessor ? await service.getMyPosts() : await service.getAll();
       setPosts(data);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Erro ao carregar postagens");
@@ -93,18 +105,7 @@ export function usePosts(options: UsePostsOptions = {}) {
         const updated = await service.toggleStatus(id);
         setPosts((prev) => prev.map((p) => (String(p.id) === String(id) ? updated : p)));
       } catch (err: unknown) {
-        // Atualização otimista caso falhe
-        setPosts((prev) =>
-          prev.map((p) =>
-            String(p.id) === String(id)
-              ? {
-                  ...p,
-                  published: !p.published,
-                  status: p.status === "Publicado" ? "Rascunho" : "Publicado",
-                }
-              : p
-          )
-        );
+        setError(err instanceof Error ? err.message : "Erro ao alterar status da postagem");
       }
     },
     [service]
@@ -116,7 +117,7 @@ export function usePosts(options: UsePostsOptions = {}) {
         await service.delete(id);
         setPosts((prev) => prev.filter((p) => String(p.id) !== String(id)));
       } catch (err: unknown) {
-        setPosts((prev) => prev.filter((p) => String(p.id) !== String(id)));
+        setError(err instanceof Error ? err.message : "Erro ao excluir postagem");
       }
     },
     [service]

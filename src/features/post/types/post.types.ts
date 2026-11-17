@@ -37,6 +37,7 @@ export interface Post {
   updatedAt?: string;
   publishedAt?: string | null;
   tags?: Array<{ tag: { id: string; name: string; slug: string; color?: string } }>;
+  tagIds?: string[];
 }
 
 export interface CreatePostDTO {

@@ -1,6 +1,7 @@
 import { useState, useEffect, type FormEvent } from "react";
-import { X, Check, Image as ImageIcon, Link as LinkIcon } from "lucide-react";
+import { X, Check, Image as ImageIcon, Link as LinkIcon, UploadCloud } from "lucide-react";
 import type { Banner, CreateBannerInput } from "../types/banner.types";
+import { bannerService } from "../services/banner.service";
 
 interface BannerFormModalProps {
   isOpen: boolean;
@@ -23,24 +24,58 @@ export function BannerFormModal({
   const [publishDate, setPublishDate] = useState("");
   const [isActive, setIsActive] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [templates, setTemplates] = useState<any[]>([]);
+  const [selectedTemplateId, setSelectedTemplateId] = useState("");
 
   useEffect(() => {
+    if (isOpen) {
+      bannerService.getTemplates().then(setTemplates).catch(() => setTemplates([]));
+    }
     if (editingBanner) {
       setTitle(editingBanner.title);
       setImageUrl(editingBanner.imageUrl);
       setTargetUrl(editingBanner.targetUrl);
       setPublishDate(editingBanner.publishDate);
       setIsActive(editingBanner.isActive);
+      setSelectedTemplateId("");
     } else {
       setTitle("");
       setImageUrl("");
       setTargetUrl("");
       setPublishDate(new Date().toLocaleDateString("pt-BR"));
       setIsActive(true);
+      setSelectedTemplateId("");
     }
   }, [editingBanner, isOpen]);
 
   if (!isOpen) return null;
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setIsUploading(true);
+      const uploadedUrl = await bannerService.uploadBannerImage(file);
+      if (uploadedUrl) {
+        setImageUrl(uploadedUrl);
+      }
+    } catch {
+      alert("Erro ao enviar imagem do banner.");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleTemplateSelect = (templateId: string) => {
+    setSelectedTemplateId(templateId);
+    const tpl = templates.find((t) => String(t.id) === String(templateId));
+    if (tpl) {
+      setTitle(tpl.name || tpl.title || "");
+      setImageUrl(tpl.imageUrl || "");
+      setTargetUrl(tpl.targetUrl || tpl.link || "");
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -79,6 +114,26 @@ export function BannerFormModal({
 
         {/* Body */}
         <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4">
+          {templates.length > 0 && (
+            <div>
+              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                Carregar Template Salvo
+              </label>
+              <select
+                value={selectedTemplateId}
+                onChange={(e) => handleTemplateSelect(e.target.value)}
+                className="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/40 text-xs text-[#0f1e36] font-semibold"
+              >
+                <option value="">Selecionar um template...</option>
+                {templates.map((tpl) => (
+                  <option key={tpl.id} value={String(tpl.id)}>
+                    {tpl.name || tpl.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           <div>
             <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
               Título do Banner / Campanha
@@ -94,9 +149,22 @@ export function BannerFormModal({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-              URL da Imagem Desktop (1200x600 recomendado)
-            </label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider">
+                URL da Imagem Desktop (1200x600 recomendado)
+              </label>
+              <label className="inline-flex items-center gap-1.5 text-xs font-bold text-[#44abff] hover:text-[#0f1e36] cursor-pointer transition-colors">
+                <UploadCloud size={14} />
+                <span>{isUploading ? "Enviando..." : "Upload do Computador"}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileUpload}
+                  disabled={isUploading}
+                  className="hidden"
+                />
+              </label>
+            </div>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
                 <ImageIcon size={15} />

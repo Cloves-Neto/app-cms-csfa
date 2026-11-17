@@ -148,6 +148,7 @@ export class PostService {
       slug: raw.slug,
       excerpt: raw.excerpt,
       coverImageId: raw.coverImageId,
+      isEvent: Boolean(raw.isEvent),
       author: authorName,
       authorId: raw.authorId,
       authorObj: raw.author,
@@ -164,6 +165,7 @@ export class PostService {
       updatedAt: raw.updatedAt,
       publishedAt: raw.publishedAt,
       tags: raw.tags,
+      tagIds: Array.isArray(raw.tags) ? raw.tags.map((t: any) => t.tagId || t.tag?.id || t.id).filter(Boolean) : [],
     };
   }
 }

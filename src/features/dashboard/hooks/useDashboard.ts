@@ -10,10 +10,10 @@ export function useDashboard(options: UseDashboardOptions = {}) {
   const service = options.service ?? dashboardService;
 
   const [metrics, setMetrics] = useState<DashboardMetrics>({
-    totalPosts: 6,
-    activeBanners: 4,
-    upcomingEventsCount: 5,
-    activeUsers: 4,
+    totalPosts: 0,
+    activeBanners: 0,
+    upcomingEventsCount: 0,
+    activeUsers: 0,
     pendingSubmissions: 0,
   });
   const [eventGroups, setEventGroups] = useState<DashboardEventGroup[]>([]);

@@ -32,7 +32,8 @@ export function DashboardLayout() {
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [notificationsCount, setNotificationsCount] = useState<number>(3);
+  const [notificationsCount, setNotificationsCount] = useState<number>(0);
+  const [unreadNotifications, setUnreadNotifications] = useState<AppNotification[]>([]);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState<boolean>(false);
 
   // Monitor screen width for mobile breakpoint (< 900px)
@@ -65,6 +66,7 @@ export function DashboardLayout() {
       if (!active) return;
       
       const unread = res.filter((n) => !n.isRead);
+      setUnreadNotifications(unread);
       setNotificationsCount(unread.length);
       
       // Setup SSE
@@ -77,6 +79,7 @@ export function DashboardLayout() {
           try {
             const newNotif: AppNotification = JSON.parse(event.data);
             setNotificationsCount(prev => prev + 1);
+            setUnreadNotifications(prev => [newNotif, ...prev.filter(n => n.id !== newNotif.id)]);
             setToasts(prev => [...prev, newNotif]);
           } catch (e) {
             console.error("SSE Parse error", e);
@@ -104,6 +107,20 @@ export function DashboardLayout() {
     setToasts(prev => prev.filter(t => t.id !== id));
   };
 
+  const handleNotificationItemClick = async (notif: AppNotification) => {
+    try {
+      const { notificationService } = await import("@/features/notifications/services/notification.service");
+      await notificationService.markAsRead(notif.id);
+    } catch (e) {
+      console.error("Erro ao marcar notificação como lida", e);
+    }
+    setUnreadNotifications(prev => prev.filter(n => n.id !== notif.id));
+    setToasts(prev => prev.filter(t => t.id !== notif.id));
+    setNotificationsCount(prev => Math.max(0, prev - 1));
+    setIsNotificationsOpen(false);
+    navigate("/dashboard/notificacoes");
+  };
+
   const handleLogout = () => {
     logout();
     navigate("/login");
@@ -128,13 +145,8 @@ export function DashboardLayout() {
 
   const menuItems = allMenuItems.filter((item) => item.roles.includes(userRole));
 
-  // Footer navigation items (Settings, Suporte, Logout)
+  // Footer navigation items (Suporte, Logout)
   const footerItems = [
-    { 
-      label: "Settings", 
-      icon: <Settings size={20} />, 
-      action: () => navigate("/dashboard/settings")
-    },
     { 
       label: "Suporte", 
       icon: <HelpCircle size={20} />, 
@@ -401,7 +413,7 @@ export function DashboardLayout() {
                       </div>
                       
                       <div className="overflow-y-auto max-h-[40vh] min-h-[150px] p-2 flex flex-col">
-                        {toasts.length === 0 && notificationsCount === 0 ? (
+                        {unreadNotifications.length === 0 && toasts.length === 0 && notificationsCount === 0 ? (
                            <div className="flex-1 flex flex-col items-center justify-center py-6 text-center">
                              <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-300 mb-3">
                                <Bell size={20} strokeWidth={2} />
@@ -411,8 +423,12 @@ export function DashboardLayout() {
                            </div>
                         ) : (
                           <div className="space-y-1">
-                            {toasts.slice().reverse().map(t => (
-                              <div key={t.id} className="p-3 bg-gray-50 rounded-2xl border border-transparent hover:border-gray-100 hover:bg-gray-100/50 cursor-pointer transition-colors flex gap-3">
+                            {unreadNotifications.map(t => (
+                              <div
+                                key={t.id}
+                                onClick={() => handleNotificationItemClick(t)}
+                                className="p-3 bg-gray-50 rounded-2xl border border-transparent hover:border-gray-100 hover:bg-gray-100/50 cursor-pointer transition-colors flex gap-3"
+                              >
                                 <div className="w-8 h-8 rounded-full bg-[#0f1e36] text-white flex items-center justify-center shrink-0">
                                   <Bell size={14} className="text-[#44abff]" />
                                 </div>
@@ -423,7 +439,7 @@ export function DashboardLayout() {
                                 </div>
                               </div>
                             ))}
-                            {toasts.length < notificationsCount && (
+                            {unreadNotifications.length < notificationsCount && (
                               <div className="p-3 text-center">
                                 <p className="text-xs text-gray-400">Existem mais notificações não lidas na central.</p>
                               </div>

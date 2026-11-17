@@ -14,7 +14,7 @@ export class DashboardService {
       const data = res.data || res;
       
       return {
-        totalPosts: data.posts?.total ?? data.totalPosts ?? 0,
+        totalPosts: data.posts?.published ?? data.posts?.total ?? data.totalPosts ?? 0,
         activeBanners: data.banners?.active ?? data.activeBanners ?? 0,
         upcomingEventsCount: data.events?.upcoming ?? data.upcomingEventsCount ?? 0,
         activeUsers: data.users?.active ?? data.activeUsers ?? 0,
@@ -108,12 +108,13 @@ export class DashboardService {
   }
 
   async sendNotification(data: { title: string; message: string }): Promise<{ success: boolean }> {
-    try {
-      await this.client.post("/notifications/send", data);
-      return { success: true };
-    } catch {
-      return { success: true };
-    }
+    await this.client.post("/notifications", {
+      title: data.title,
+      message: data.message,
+      type: "INFO",
+      isGlobal: true,
+    });
+    return { success: true };
   }
 }
 

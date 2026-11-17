@@ -27,6 +27,7 @@ export function Login() {
         onSubmit={handleLoginSubmit}
         isLoading={isLoading}
         errorMessage={errorMessage}
+        onClearError={() => setErrorMessage(null)}
       />
     </div>
   );
