@@ -1,7 +1,9 @@
-import { lazy } from "react";
+import { lazy, type ReactNode } from "react";
 import { Route, Navigate } from "react-router-dom";
+import type { PermissionLevel, UserRole } from "@/features/auth";
 import { DashboardLayout } from "@/layouts/DashboardLayout";
 import { AuthGuard } from "./guards/AuthGuard";
+import { RoleGuard } from "./guards/RoleGuard";
 
 const DashboardHome = lazy(() => import("@/pages/DashboardHome"));
 const Agenda = lazy(() => import("@/pages/Agenda"));
@@ -16,6 +18,17 @@ const SubmissionsPage = lazy(() => import("@/pages/Submissions"));
 const NotificationsPage = lazy(() => import("@/pages/Notifications"));
 const AuditLogsPage = lazy(() => import("@/pages/AuditLogs"));
 
+const withScope = (
+  allowedRoles: UserRole[],
+  element: ReactNode,
+  moduleKey?: string,
+  minLevel: Exclude<PermissionLevel, "none"> = "view"
+) => (
+  <RoleGuard allowedRoles={allowedRoles} moduleKey={moduleKey} minLevel={minLevel}>
+    {element}
+  </RoleGuard>
+);
+
 export const privateRoutes = (
   <Route
     path="/dashboard"
@@ -26,19 +39,19 @@ export const privateRoutes = (
     }
   >
     <Route index element={<DashboardHome />} />
-    <Route path="agenda" element={<Agenda />} />
-    <Route path="materiais" element={<Materiais />} />
-    <Route path="banners" element={<Banners />} />
-    <Route path="tags" element={<Tags />} />
-    <Route path="usuarios" element={<Users />} />
-    <Route path="posts" element={<PostList />} />
-    <Route path="revisao" element={<ReviewQueuePage />} />
-    <Route path="posts/novo" element={<PostEditorPage />} />
-    <Route path="posts/editar/:id" element={<PostEditorPage />} />
-    <Route path="atendimento" element={<SubmissionsPage />} />
-    <Route path="mensagens" element={<SubmissionsPage />} />
+    <Route path="agenda" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <Agenda />, "agenda")} />
+    <Route path="materiais" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <Materiais />, "materials")} />
+    <Route path="banners" element={withScope(["ADMIN", "COORDENACAO", "TI"], <Banners />, "banners")} />
+    <Route path="tags" element={withScope(["ADMIN", "COORDENACAO", "TI"], <Tags />, "tags")} />
+    <Route path="usuarios" element={withScope(["ADMIN", "TI"], <Users />, "users")} />
+    <Route path="posts" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <PostList />, "posts", "editor")} />
+    <Route path="revisao" element={withScope(["ADMIN", "COORDENACAO", "TI"], <ReviewQueuePage />, "posts", "full")} />
+    <Route path="posts/novo" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />
+    <Route path="posts/editar/:id" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />
+    <Route path="atendimento" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <SubmissionsPage />, "submissions")} />
+    <Route path="mensagens" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <SubmissionsPage />, "submissions")} />
     <Route path="notificacoes" element={<NotificationsPage />} />
-    <Route path="logs" element={<AuditLogsPage />} />
+    <Route path="logs" element={withScope(["ADMIN", "TI"], <AuditLogsPage />, "logs")} />
     <Route path="ti/redefinir-senha" element={<Navigate to="/dashboard/usuarios" replace />} />
   </Route>
 );

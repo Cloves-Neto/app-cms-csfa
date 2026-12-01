@@ -26,7 +26,7 @@ import {
 export function DashboardLayout() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { logout, user } = useAuth();
+  const { logout, user, hasModuleAccess } = useAuth();
 
   // State for responsive sidebar behavior
   const [isMobile, setIsMobile] = useState<boolean>(false);
@@ -126,22 +126,33 @@ export function DashboardLayout() {
 
   const userRole = (user?.role || "ADMIN").toUpperCase();
 
-  // Navigation items based strictly on RBAC Role
-  const allMenuItems = [
+  // Navigation items based on RBAC Role + granular module scope
+  const allMenuItems: Array<{
+    label: string;
+    path: string;
+    icon: React.ReactNode;
+    roles: string[];
+    moduleKey?: string;
+    minLevel?: "view" | "editor" | "full";
+  }> = [
     { label: "Dashboard", path: "/dashboard", icon: <LayoutDashboard size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "PROFESSOR", "TI"] },
-    { label: "Atendimento & Contatos", path: "/dashboard/atendimento", icon: <Inbox size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "TI"] },
-    { label: "Agenda Escolar", path: "/dashboard/agenda", icon: <Calendar size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "TI"] },
-    { label: "Materiais", path: "/dashboard/materiais", icon: <BookOpen size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "TI"] },
-    { label: "Banners Portal", path: "/dashboard/banners", icon: <ImageIcon size={20} />, roles: ["ADMIN", "COORDENACAO", "TI"] },
-    { label: userRole === "PROFESSOR" ? "Minhas Postagens" : "Postagens", path: "/dashboard/posts", icon: <FileText size={20} />, roles: ["ADMIN", "COORDENACAO", "PROFESSOR", "TI"] },
-    { label: "Fila de Revisão", path: "/dashboard/revisao", icon: <ClipboardCheck size={20} />, roles: ["ADMIN", "COORDENACAO", "TI"] },
-    { label: "Tags & Categorias", path: "/dashboard/tags", icon: <Tag size={20} />, roles: ["ADMIN", "COORDENACAO", "TI"] },
+    { label: "Atendimento & Contatos", path: "/dashboard/atendimento", icon: <Inbox size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], moduleKey: "submissions", minLevel: "view" },
+    { label: "Agenda Escolar", path: "/dashboard/agenda", icon: <Calendar size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], moduleKey: "agenda", minLevel: "view" },
+    { label: "Materiais", path: "/dashboard/materiais", icon: <BookOpen size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], moduleKey: "materials", minLevel: "view" },
+    { label: "Banners Portal", path: "/dashboard/banners", icon: <ImageIcon size={20} />, roles: ["ADMIN", "COORDENACAO", "TI"], moduleKey: "banners", minLevel: "view" },
+    { label: userRole === "PROFESSOR" ? "Minhas Postagens" : "Postagens", path: "/dashboard/posts", icon: <FileText size={20} />, roles: ["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], moduleKey: "posts", minLevel: "editor" },
+    { label: "Fila de Revisão", path: "/dashboard/revisao", icon: <ClipboardCheck size={20} />, roles: ["ADMIN", "COORDENACAO", "TI"], moduleKey: "posts", minLevel: "full" },
+    { label: "Tags & Categorias", path: "/dashboard/tags", icon: <Tag size={20} />, roles: ["ADMIN", "COORDENACAO", "TI"], moduleKey: "tags", minLevel: "view" },
     { label: "Notificações", path: "/dashboard/notificacoes", icon: <Bell size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "PROFESSOR", "TI"] },
-    { label: "Usuários", path: "/dashboard/usuarios", icon: <Users size={20} />, roles: ["ADMIN", "TI"] },
-    { label: "Logs de Auditoria", path: "/dashboard/logs", icon: <Settings size={20} />, roles: ["ADMIN", "TI"] },
+    { label: "Usuários", path: "/dashboard/usuarios", icon: <Users size={20} />, roles: ["ADMIN", "TI"], moduleKey: "users", minLevel: "view" },
+    { label: "Logs de Auditoria", path: "/dashboard/logs", icon: <Settings size={20} />, roles: ["ADMIN", "TI"], moduleKey: "logs", minLevel: "view" },
   ];
 
-  const menuItems = allMenuItems.filter((item) => item.roles.includes(userRole));
+  const menuItems = allMenuItems.filter(
+    (item) =>
+      item.roles.includes(userRole) &&
+      (!item.moduleKey || hasModuleAccess(item.moduleKey, item.minLevel || "view"))
+  );
 
   // Footer navigation items (Suporte, Logout)
   const footerItems = [

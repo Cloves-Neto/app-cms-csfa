@@ -25,3 +25,4 @@ export function AppRoutes() {
 
 export { AuthGuard } from "./guards/AuthGuard";
 export { PublicGuard } from "./guards/PublicGuard";
+export { RoleGuard } from "./guards/RoleGuard";

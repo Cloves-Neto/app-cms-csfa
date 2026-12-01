@@ -1,7 +1,9 @@
 import { useState, useEffect, type FormEvent } from "react";
 import { X, ChevronLeft, ChevronRight, Check, Clock, Globe } from "lucide-react";
+import { useAuth } from "@/features/auth";
 import { StepWizard, type Step } from "@/components/common/StepWizard";
-import type { AccessSchedule, CreateUserInput, ModulePermission, PermissionLevel, UserItem, UserRole, UserStatus } from "../types/user.types";
+import { CONFIGURABLE_MODULES, UserPermissionsStep } from "./UserPermissionsStep";
+import type { AccessSchedule, CreateUserInput, ModuleKey, ModulePermission, PermissionLevel, UserItem, UserRole, UserStatus } from "../types/user.types";
 
 interface UserFormModalProps {
   isOpen: boolean;
@@ -17,15 +19,9 @@ const userModalSteps: Step[] = [
   { id: 3, title: "Módulos & Permissões", subtitle: "Acessos às Funcionalidades" },
 ];
 
-const DEFAULT_MODULES: { key: ModulePermission["moduleKey"]; name: string; description: string }[] = [
-  { key: "agenda", name: "Agenda Escolar & Eventos", description: "Gerenciamento do calendário e programação escolar" },
-  { key: "posts", name: "Postagens & Notícias", description: "Criação de artigos e comunicados do portal" },
-  { key: "banners", name: "Banners do Portal", description: "Carrossel e imagens rotativas da home" },
-  { key: "tags", name: "Tags & Categorias", description: "Organização e rotulagem do conteúdo" },
-  { key: "users", name: "Gestão de Usuários & TI", description: "Controle de acessos, senhas e permissões" },
-];
-
 export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinators = [] }: UserFormModalProps) {
+  const { user: currentUser } = useAuth();
+  const isActorAdmin = String(currentUser?.role || "").toUpperCase() === "ADMIN";
   const [currentStep, setCurrentStep] = useState<number>(1);
 
   // Form State
@@ -61,7 +57,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
       setAccessSchedule("full");
       setCoordinatorId("");
       setPermissions(
-        DEFAULT_MODULES.map((m) => ({
+        CONFIGURABLE_MODULES.map((m) => ({
           moduleKey: m.key,
           moduleName: m.name,
           level: "view",
@@ -73,10 +69,15 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
 
   if (!isOpen) return null;
 
-  const handlePermissionChange = (moduleKey: ModulePermission["moduleKey"], level: PermissionLevel) => {
-    setPermissions((prev) =>
-      prev.map((p) => (p.moduleKey === moduleKey ? { ...p, level } : p))
-    );
+  const handlePermissionChange = (moduleKey: ModuleKey, level: PermissionLevel) => {
+    setPermissions((prev) => {
+      const exists = prev.some((p) => p.moduleKey === moduleKey);
+      if (exists) {
+        return prev.map((p) => (p.moduleKey === moduleKey ? { ...p, level } : p));
+      }
+      const mod = CONFIGURABLE_MODULES.find((m) => m.key === moduleKey);
+      return [...prev, { moduleKey, moduleName: mod?.name || moduleKey, level }];
+    });
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -189,7 +190,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
                     <option value="PROFESSOR">PROFESSOR</option>
                     <option value="COORDENACAO">COORDENAÇÃO</option>
                     <option value="SECRETARIA">SECRETARIA</option>
-                    <option value="ADMIN">Administrador Geral (ADMIN)</option>
+                    {isActorAdmin && <option value="ADMIN">Administrador Geral (ADMIN)</option>}
                     <option value="TI">TI / ADMINISTRADOR</option>
                   </select>
                 </div>
@@ -312,54 +313,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
 
           {/* STEP 3: Módulos & Permissões */}
           {currentStep === 3 && (
-            <div className="space-y-3 animate-in fade-in duration-200">
-              <p className="text-xs text-gray-500">
-                Configure o nível de privilégio que este usuário terá em cada área administrativa:
-              </p>
-              <div className="border border-gray-200 rounded-2xl overflow-hidden">
-                <div className="divide-y divide-gray-100">
-                  {DEFAULT_MODULES.map((mod) => {
-                    const currentLevel =
-                      permissions.find((p) => p.moduleKey === mod.key)?.level || "none";
-
-                    return (
-                      <div
-                        key={mod.key}
-                        className="p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 hover:bg-gray-50/50"
-                      >
-                        <div>
-                          <p className="text-xs font-bold text-[#0f1e36]">{mod.name}</p>
-                          <p className="text-[11px] text-gray-500">{mod.description}</p>
-                        </div>
-
-                        <div className="flex items-center gap-1 shrink-0 self-end sm:self-center">
-                          {(["none", "view", "editor", "full"] as PermissionLevel[]).map((lvl) => (
-                            <button
-                              key={lvl}
-                              type="button"
-                              onClick={() => handlePermissionChange(mod.key, lvl)}
-                              className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase transition-all ${
-                                currentLevel === lvl
-                                  ? lvl === "full"
-                                    ? "bg-purple-600 text-white"
-                                    : lvl === "editor"
-                                    ? "bg-blue-600 text-white"
-                                    : lvl === "view"
-                                    ? "bg-emerald-600 text-white"
-                                    : "bg-gray-600 text-white"
-                                  : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                              }`}
-                            >
-                              {lvl === "none" ? "Nenhum" : lvl === "view" ? "Leitura" : lvl === "editor" ? "Editor" : "Total"}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            <UserPermissionsStep permissions={permissions} onChange={handlePermissionChange} />
           )}
 
           {/* Modal Footer Controls */}

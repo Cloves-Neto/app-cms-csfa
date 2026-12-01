@@ -1,7 +1,15 @@
 import { createContext, useMemo, useEffect, useCallback, useState, type ReactNode } from "react";
+import { httpClient } from "@/core/http";
 import { authService, AuthService } from "../services/auth.service";
 import { useSession, signIn, signOut } from "../services/better-auth.client";
-import type { AuthContextType, LoginInput, UserRole, UserSession } from "../types/auth.types";
+import type {
+  AuthContextType,
+  LoginInput,
+  PermissionLevel,
+  UserPermissionItem,
+  UserRole,
+  UserSession,
+} from "../types/auth.types";
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -11,6 +19,21 @@ interface AuthProviderProps {
 }
 
 const USER_STORAGE_KEY = "csfa_user_session";
+
+const LEVEL_WEIGHT: Record<PermissionLevel, number> = {
+  none: 0,
+  view: 1,
+  editor: 2,
+  full: 3,
+};
+
+const DEFAULT_ROLE_PERMISSIONS: Record<UserRole, Record<string, PermissionLevel>> = {
+  ADMIN: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view" },
+  TI: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view" },
+  COORDENACAO: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "view", materials: "full", submissions: "editor", notifications: "editor", logs: "none" },
+  SECRETARIA: { agenda: "editor", posts: "none", banners: "none", tags: "view", users: "view", materials: "full", submissions: "full", notifications: "editor", logs: "none" },
+  PROFESSOR: { agenda: "view", posts: "editor", banners: "none", tags: "view", users: "none", materials: "view", submissions: "none", notifications: "view", logs: "none" },
+};
 
 function mapBetterAuthUser(raw: Record<string, any> | undefined | null): UserSession | null {
   if (!raw?.id) return null;
@@ -24,15 +47,62 @@ function mapBetterAuthUser(raw: Record<string, any> | undefined | null): UserSes
     firstName,
     lastName,
     role: ((raw.role as string) || "PROFESSOR").toUpperCase() as UserRole,
+    accessSchedule: raw.accessSchedule ? String(raw.accessSchedule) : "FULL",
     imageUrl: raw.imageUrl || raw.image || undefined,
+    permissions: Array.isArray(raw.permissions) ? raw.permissions : undefined,
   };
 }
 
 export function AuthProvider({ children, service = authService }: AuthProviderProps) {
   const { data: sessionData, isPending, refetch } = useSession();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hydratedPermissions, setHydratedPermissions] = useState<UserPermissionItem[] | undefined>(undefined);
+  const [hydratedSchedule, setHydratedSchedule] = useState<string | undefined>(undefined);
 
-  const user = useMemo(() => mapBetterAuthUser(sessionData?.user as any), [sessionData?.user]);
+  const baseUser = useMemo(() => mapBetterAuthUser(sessionData?.user as any), [sessionData?.user]);
+
+  useEffect(() => {
+    if (!baseUser?.id) {
+      setHydratedPermissions(undefined);
+      setHydratedSchedule(undefined);
+      return;
+    }
+
+    let active = true;
+    httpClient
+      .get<any>("/auth/me")
+      .then((res) => {
+        if (!active) return;
+        const me = res?.data || res;
+        if (Array.isArray(me?.permissions)) {
+          setHydratedPermissions(
+            me.permissions.map((p: any) => ({
+              moduleKey: String(p.moduleKey),
+              level: String(p.level || "none").toLowerCase() as PermissionLevel,
+            }))
+          );
+        }
+        if (me?.accessSchedule) {
+          setHydratedSchedule(String(me.accessSchedule));
+        }
+      })
+      .catch(() => {
+        // Mantém fallback da matriz de perfil se /auth/me falhar temporariamente
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [baseUser?.id]);
+
+  const user = useMemo<UserSession | null>(() => {
+    if (!baseUser) return null;
+    return {
+      ...baseUser,
+      accessSchedule: hydratedSchedule || baseUser.accessSchedule,
+      permissions: hydratedPermissions ?? baseUser.permissions,
+    };
+  }, [baseUser, hydratedPermissions, hydratedSchedule]);
 
   useEffect(() => {
     if (user) {
@@ -42,6 +112,21 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
     }
   }, [user, isPending]);
 
+  const hasModuleAccess = useCallback(
+    (moduleKey: string, minLevel: Exclude<PermissionLevel, "none"> = "view"): boolean => {
+      if (!user?.role) return false;
+      const role = user.role;
+      const explicit = user.permissions?.find((p) => p.moduleKey === moduleKey)?.level;
+      const effectiveLevel: PermissionLevel =
+        explicit && explicit in LEVEL_WEIGHT
+          ? explicit
+          : DEFAULT_ROLE_PERMISSIONS[role]?.[moduleKey] ?? "none";
+
+      return LEVEL_WEIGHT[effectiveLevel] >= LEVEL_WEIGHT[minLevel];
+    },
+    [user]
+  );
+
   const logout = useCallback(async () => {
     try {
       await signOut();
@@ -50,6 +135,7 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
     } finally {
       service.removeStoredToken();
       localStorage.removeItem(USER_STORAGE_KEY);
+      setHydratedPermissions(undefined);
     }
   }, [service]);
 
@@ -90,6 +176,7 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
     token: (sessionData?.session as any)?.token ?? null,
     isAuthenticated: Boolean(user),
     isLoading: isPending || isSubmitting,
+    hasModuleAccess,
     login,
     logout,
   };

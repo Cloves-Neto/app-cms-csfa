@@ -8,8 +8,19 @@ export type AccessSchedule = "full" | "business_hours" | "restricted"; // "Livre
 export type PermissionLevel = "none" | "view" | "editor" | "full";
 export type UserRole = "PROFESSOR" | "TI" | "COORDENACAO" | "SECRETARIA" | "ADMIN";
 
+export type ModuleKey =
+  | "agenda"
+  | "posts"
+  | "banners"
+  | "tags"
+  | "users"
+  | "materials"
+  | "submissions"
+  | "notifications"
+  | "logs";
+
 export interface ModulePermission {
-  moduleKey: "agenda" | "posts" | "banners" | "tags" | "users";
+  moduleKey: ModuleKey;
   moduleName: string;
   level: PermissionLevel;
 }

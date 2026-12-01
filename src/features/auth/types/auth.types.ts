@@ -4,6 +4,12 @@
  */
 
 export type UserRole = "PROFESSOR" | "TI" | "COORDENACAO" | "SECRETARIA" | "ADMIN";
+export type PermissionLevel = "none" | "view" | "editor" | "full";
+
+export interface UserPermissionItem {
+  moduleKey: string;
+  level: PermissionLevel;
+}
 
 export interface UserSession {
   id: string;
@@ -11,7 +17,9 @@ export interface UserSession {
   firstName?: string;
   lastName?: string;
   role?: UserRole;
+  accessSchedule?: string;
   imageUrl?: string;
+  permissions?: UserPermissionItem[];
 }
 
 export interface LoginInput {
@@ -52,6 +60,7 @@ export interface AuthContextType {
   token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  hasModuleAccess: (moduleKey: string, minLevel?: Exclude<PermissionLevel, "none">) => boolean;
   login: (credentials: LoginInput) => Promise<void>;
   logout: () => Promise<void> | void;
 }
