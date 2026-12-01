@@ -10,7 +10,7 @@ export interface ContactSubmission {
   subject?: string | null;
   message?: string | null;
   attachmentUrl?: string | null;
-  extraData?: string | null;
+  extraData?: ExtraDataParsed | string | null;
   status: SubmissionStatus;
   notes?: string | null;
   lastHandledById?: string | null;

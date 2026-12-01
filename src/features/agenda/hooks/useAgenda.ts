@@ -25,6 +25,7 @@ export function useAgenda(options: UseAgendaOptions = {}) {
   // Drawer / Modals State
   const [isEventDrawerOpen, setIsEventDrawerOpen] = useState<boolean>(false);
   const [isManageModalOpen, setIsManageModalOpen] = useState<boolean>(false);
+  const [isImportModalOpen, setIsImportModalOpen] = useState<boolean>(false);
 
   const loadEvents = useCallback(async () => {
     setIsLoading(true);
@@ -168,6 +169,18 @@ export function useAgenda(options: UseAgendaOptions = {}) {
     [service]
   );
 
+  const handleDownloadTemplate = useCallback(async () => {
+    try {
+      await service.downloadTemplateCsv();
+    } catch (e) {
+      console.error("Erro ao baixar modelo CSV:", e);
+    }
+  }, [service]);
+
+  const handleImportSuccess = useCallback(() => {
+    loadEvents();
+  }, [loadEvents]);
+
   return {
     currentYear,
     currentMonthIndex,
@@ -179,12 +192,16 @@ export function useAgenda(options: UseAgendaOptions = {}) {
     isLoading,
     isEventDrawerOpen,
     isManageModalOpen,
+    isImportModalOpen,
     setIsEventDrawerOpen,
     setIsManageModalOpen,
+    setIsImportModalOpen,
     handleDayClick,
     handlePrevMonth,
     handleNextMonth,
     handleCreateEvent,
     handleDeleteEvent,
+    handleDownloadTemplate,
+    handleImportSuccess,
   };
 }

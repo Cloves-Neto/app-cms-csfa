@@ -22,7 +22,7 @@ export interface ImportSchoolMaterialCsvResponse {
   };
 }
 
-class SchoolMaterialService {
+export class SchoolMaterialService {
   private client: HttpClient;
 
   constructor(client: HttpClient = httpClient) {

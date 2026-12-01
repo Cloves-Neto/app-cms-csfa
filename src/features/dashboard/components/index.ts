@@ -7,3 +7,4 @@ export { DashboardReviewQueue } from "./DashboardReviewQueue";
 export { DashboardTeacherPosts } from "./DashboardTeacherPosts";
 export { DashboardSkeleton } from "./DashboardSkeleton";
 export { NotifyModal } from "./NotifyModal";
+export { DashboardRolePanels } from "./DashboardRolePanels";

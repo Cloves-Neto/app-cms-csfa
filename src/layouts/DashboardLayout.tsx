@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Outlet, Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/features/auth";
-import type { AppNotification } from "@/features/notifications/services/notification.service";
+import { envConfig } from "@/core/config/env.config";
+import { notificationService, type AppNotification } from "@/features/notifications/services/notification.service";
 import { 
   LayoutDashboard, 
   FileText, 
@@ -58,9 +59,6 @@ export function DashboardLayout() {
     let eventSource: EventSource | null = null;
 
     const setupNotifications = async () => {
-      const { notificationService } = await import("@/features/notifications/services/notification.service");
-      const { envConfig } = await import("@/core/config/env.config");
-
       // Initial Fetch
       const res = await notificationService.getMyNotifications();
       if (!active) return;
@@ -109,7 +107,6 @@ export function DashboardLayout() {
 
   const handleNotificationItemClick = async (notif: AppNotification) => {
     try {
-      const { notificationService } = await import("@/features/notifications/services/notification.service");
       await notificationService.markAsRead(notif.id);
     } catch (e) {
       console.error("Erro ao marcar notificação como lida", e);

@@ -130,6 +130,17 @@ export class PostService {
     return this.normalizePost(response.data || response);
   }
 
+  async uploadCoverImage(file: File): Promise<string | null> {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await this.client.post<any>("/upload/post", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+
+    return (response as any).url || response.data?.url || null;
+  }
+
   /**
    * Normaliza dados vindos da API para o formato esperado pelo frontend.
    */

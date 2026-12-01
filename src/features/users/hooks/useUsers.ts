@@ -149,8 +149,14 @@ export function useUsers(options: UseUsersOptions = {}) {
     [service, closeResetPasswordModal]
   );
 
+  const coordinators = useMemo(
+    () => users.filter((u) => u.systemRole === "COORDENACAO" && u.status === "active"),
+    [users]
+  );
+
   return {
     users,
+    coordinators,
     filteredUsers,
     paginatedUsers,
     stats,

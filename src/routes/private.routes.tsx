@@ -1,19 +1,20 @@
+import { lazy } from "react";
 import { Route, Navigate } from "react-router-dom";
 import { DashboardLayout } from "@/layouts/DashboardLayout";
-import { DashboardHome } from "@/pages/DashboardHome";
-import { Agenda } from "@/pages/Agenda";
-import { Banners } from "@/pages/Banners";
-import { Tags } from "@/pages/Tags";
-import { Users } from "@/pages/Users";
-import { PostList } from "@/pages/posts/PostList";
-import { ReviewQueuePage } from "@/pages/revisao/ReviewQueue";
-import { PostEditorPage } from "@/pages/posts/PostEditor";
-import { NotificationsPage } from "@/pages/Notifications";
-import { AuditLogsPage } from "@/pages/AuditLogs";
-import { SubmissionsPage } from "@/pages/Submissions";
 import { AuthGuard } from "./guards/AuthGuard";
 
-import { Materiais } from "@/pages/Materiais";
+const DashboardHome = lazy(() => import("@/pages/DashboardHome"));
+const Agenda = lazy(() => import("@/pages/Agenda"));
+const Materiais = lazy(() => import("@/pages/Materiais"));
+const Banners = lazy(() => import("@/pages/Banners"));
+const Tags = lazy(() => import("@/pages/Tags"));
+const Users = lazy(() => import("@/pages/Users"));
+const PostList = lazy(() => import("@/pages/posts/PostList"));
+const ReviewQueuePage = lazy(() => import("@/pages/revisao/ReviewQueue"));
+const PostEditorPage = lazy(() => import("@/pages/posts/PostEditor"));
+const SubmissionsPage = lazy(() => import("@/pages/Submissions"));
+const NotificationsPage = lazy(() => import("@/pages/Notifications"));
+const AuditLogsPage = lazy(() => import("@/pages/AuditLogs"));
 
 export const privateRoutes = (
   <Route

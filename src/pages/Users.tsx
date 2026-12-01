@@ -9,85 +9,52 @@ import {
 } from "@/features/users";
 
 export function Users() {
-  const {
-    users,
-    paginatedUsers,
-    filteredUsers,
-    stats,
-    isLoading,
-    searchQuery,
-    statusFilter,
-    roleFilter,
-    currentPage,
-    itemsPerPage,
-    isFormModalOpen,
-    editingUser,
-    isResetPasswordModalOpen,
-    resetPasswordTargetUser,
-    setSearchQuery,
-    setStatusFilter,
-    setRoleFilter,
-    setCurrentPage,
-    openCreateModal,
-    openEditModal,
-    closeFormModal,
-    openResetPasswordModal,
-    closeResetPasswordModal,
-    handleSaveUser,
-    handleDeleteUser,
-    handleToggleStatus,
-    handleResetPassword,
-  } = useUsers();
-
-  const coordinators = users.filter((u) => u.systemRole === "COORDENACAO" && u.status === "active");
+  const u = useUsers();
 
   return (
     <>
       <WrapPages
-        header={<UserHeader onNewUserClick={openCreateModal} />}
+        header={<UserHeader onNewUserClick={u.openCreateModal} />}
         content={
           <div className="space-y-4 w-full h-full flex flex-col min-h-0">
             <UserFilters
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-              statusFilter={statusFilter}
-              onStatusFilterChange={setStatusFilter}
-              roleFilter={roleFilter}
-              onRoleFilterChange={setRoleFilter}
-              stats={stats}
+              searchQuery={u.searchQuery}
+              onSearchChange={u.setSearchQuery}
+              statusFilter={u.statusFilter}
+              onStatusFilterChange={u.setStatusFilter}
+              roleFilter={u.roleFilter}
+              onRoleFilterChange={u.setRoleFilter}
+              stats={u.stats}
             />
-
             <div className="flex-1 bg-white rounded-3xl border border-gray-100 shadow-xs flex flex-col justify-between overflow-hidden p-2 sm:p-4 min-h-0">
               <UserTable
-                users={paginatedUsers}
-                totalFilteredCount={filteredUsers.length}
-                isLoading={isLoading}
-                currentPage={currentPage}
-                itemsPerPage={itemsPerPage}
-                onPageChange={setCurrentPage}
-                onEdit={openEditModal}
-                onResetPassword={openResetPasswordModal}
-                onToggleStatus={handleToggleStatus}
-                onDelete={handleDeleteUser}
+                users={u.paginatedUsers}
+                totalFilteredCount={u.filteredUsers.length}
+                isLoading={u.isLoading}
+                currentPage={u.currentPage}
+                itemsPerPage={u.itemsPerPage}
+                onPageChange={u.setCurrentPage}
+                onEdit={u.openEditModal}
+                onResetPassword={u.openResetPasswordModal}
+                onToggleStatus={u.handleToggleStatus}
+                onDelete={u.handleDeleteUser}
               />
             </div>
           </div>
         }
       />
-
       <UserFormModal
-        isOpen={isFormModalOpen}
-        onClose={closeFormModal}
-        onSave={handleSaveUser}
-        editingUser={editingUser}
-        coordinators={coordinators}
+        isOpen={u.isFormModalOpen}
+        onClose={u.closeFormModal}
+        onSave={u.handleSaveUser}
+        editingUser={u.editingUser}
+        coordinators={u.coordinators}
       />
-
       <ResetPasswordModal
-        isOpen={isResetPasswordModalOpen}
-        onClose={closeResetPasswordModal}
-        user={resetPasswordTargetUser}
-        onConfirmReset={handleResetPassword}
+        isOpen={u.isResetPasswordModalOpen}
+        onClose={u.closeResetPasswordModal}
+        user={u.resetPasswordTargetUser}
+        onConfirmReset={u.handleResetPassword}
       />
     </>
   );

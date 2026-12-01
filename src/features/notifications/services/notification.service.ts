@@ -84,6 +84,28 @@ export class NotificationService {
   async delete(id: string): Promise<void> {
     await this.client.delete(`/notifications/${id}`);
   }
+
+  async uploadAttachment(file: File): Promise<{ url: string; type: "IMAGE" | "PDF" | "DOC" } | null> {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("folder", "documentos");
+
+    const uploadResult = await this.client.post<any>("/upload", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+
+    const uploadedUrl = uploadResult?.data?.url || (uploadResult as any)?.url;
+    if (!uploadedUrl) return null;
+
+    const mime = file.type;
+    const type: "IMAGE" | "PDF" | "DOC" = mime.includes("image")
+      ? "IMAGE"
+      : mime.includes("pdf")
+      ? "PDF"
+      : "DOC";
+
+    return { url: uploadedUrl, type };
+  }
 }
 
 export const notificationService = new NotificationService();

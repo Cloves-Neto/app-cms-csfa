@@ -1,7 +1,9 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import { AuthLayout } from "@/layouts/AuthLayout";
-import { Login } from "@/pages/Login";
 import { PublicGuard } from "./guards/PublicGuard";
+
+const Login = lazy(() => import("@/pages/Login"));
 
 export const publicRoutes = (
   <Route
