@@ -67,10 +67,11 @@ export function DashboardLayout() {
       setUnreadNotifications(unread);
       setNotificationsCount(unread.length);
       
-      // Setup SSE
-      const token = localStorage.getItem(envConfig.auth.tokenStorageKey);
-      if (token) {
-        eventSource = new EventSource(`${envConfig.api.baseURL}/notifications/stream?token=${token}`);
+      // Setup SSE via HttpOnly Session Cookie
+      if (user?.id) {
+        eventSource = new EventSource(`${envConfig.api.baseURL}/notifications/stream`, {
+          withCredentials: true,
+        });
         
         eventSource.onmessage = (event) => {
           if (!active) return;
@@ -99,7 +100,7 @@ export function DashboardLayout() {
         eventSource.close();
       }
     };
-  }, [location.pathname]);
+  }, [user?.id]);
 
   const removeToast = (id: string) => {
     setToasts(prev => prev.filter(t => t.id !== id));
@@ -118,8 +119,8 @@ export function DashboardLayout() {
     navigate("/dashboard/notificacoes");
   };
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate("/login");
   };
 

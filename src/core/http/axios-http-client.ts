@@ -33,6 +33,7 @@ export class AxiosHttpClient implements HttpClient {
     this.client = axios.create({
       baseURL: options.baseURL,
       timeout: options.timeout ?? 15000,
+      withCredentials: true,
       headers: {
         "Content-Type": "application/json",
       },

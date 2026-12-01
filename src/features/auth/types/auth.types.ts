@@ -53,5 +53,5 @@ export interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (credentials: LoginInput) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void> | void;
 }
