@@ -25,7 +25,7 @@ export function RoleGuard({
   const hasRole = Boolean(userRole && allowedRoles.includes(userRole));
   const hasScope = moduleKey ? hasModuleAccess(moduleKey, minLevel) : true;
 
-  if (!hasRole || !hasScope) {
+  if (moduleKey ? !hasScope : !hasRole) {
     return <Navigate to="/dashboard" replace />;
   }
 

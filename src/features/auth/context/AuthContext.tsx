@@ -27,12 +27,12 @@ const LEVEL_WEIGHT: Record<PermissionLevel, number> = {
   full: 3,
 };
 
-const DEFAULT_ROLE_PERMISSIONS: Record<UserRole, Record<string, PermissionLevel>> = {
+export const DEFAULT_ROLE_PERMISSIONS: Record<UserRole, Record<string, PermissionLevel>> = {
   ADMIN: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view" },
   TI: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view" },
   COORDENACAO: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "view", materials: "full", submissions: "editor", notifications: "editor", logs: "none" },
-  SECRETARIA: { agenda: "editor", posts: "none", banners: "none", tags: "view", users: "view", materials: "full", submissions: "full", notifications: "editor", logs: "none" },
-  PROFESSOR: { agenda: "view", posts: "editor", banners: "none", tags: "view", users: "none", materials: "view", submissions: "none", notifications: "view", logs: "none" },
+  SECRETARIA: { agenda: "editor", posts: "none", banners: "none", tags: "none", users: "view", materials: "full", submissions: "full", notifications: "editor", logs: "none" },
+  PROFESSOR: { agenda: "none", posts: "editor", banners: "none", tags: "none", users: "none", materials: "none", submissions: "none", notifications: "view", logs: "none" },
 };
 
 function mapBetterAuthUser(raw: Record<string, any> | undefined | null): UserSession | null {

@@ -9,6 +9,7 @@ const DashboardHome = lazy(() => import("@/pages/DashboardHome"));
 const Agenda = lazy(() => import("@/pages/Agenda"));
 const Materiais = lazy(() => import("@/pages/Materiais"));
 const Banners = lazy(() => import("@/pages/Banners"));
+const GaleriaPage = lazy(() => import("@/pages/Galeria"));
 const Tags = lazy(() => import("@/pages/Tags"));
 const Users = lazy(() => import("@/pages/Users"));
 const PostList = lazy(() => import("@/pages/posts/PostList"));
@@ -42,8 +43,9 @@ export const privateRoutes = (
     <Route path="agenda" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <Agenda />, "agenda")} />
     <Route path="materiais" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <Materiais />, "materials")} />
     <Route path="banners" element={withScope(["ADMIN", "COORDENACAO", "TI"], <Banners />, "banners")} />
+    <Route path="galeria" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <GaleriaPage />, "posts", "editor")} />
     <Route path="tags" element={withScope(["ADMIN", "COORDENACAO", "TI"], <Tags />, "tags")} />
-    <Route path="usuarios" element={withScope(["ADMIN", "TI"], <Users />, "users")} />
+    <Route path="usuarios" element={withScope(["ADMIN", "TI"], <Users />, "users", "full")} />
     <Route path="posts" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <PostList />, "posts", "editor")} />
     <Route path="revisao" element={withScope(["ADMIN", "COORDENACAO", "TI"], <ReviewQueuePage />, "posts", "full")} />
     <Route path="posts/novo" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />

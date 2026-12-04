@@ -140,18 +140,19 @@ export function DashboardLayout() {
     { label: "Agenda Escolar", path: "/dashboard/agenda", icon: <Calendar size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], moduleKey: "agenda", minLevel: "view" },
     { label: "Materiais", path: "/dashboard/materiais", icon: <BookOpen size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], moduleKey: "materials", minLevel: "view" },
     { label: "Banners Portal", path: "/dashboard/banners", icon: <ImageIcon size={20} />, roles: ["ADMIN", "COORDENACAO", "TI"], moduleKey: "banners", minLevel: "view" },
+    { label: "Galeria de Fotos", path: "/dashboard/galeria", icon: <ImageIcon size={20} />, roles: ["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], moduleKey: "posts", minLevel: "editor" },
     { label: userRole === "PROFESSOR" ? "Minhas Postagens" : "Postagens", path: "/dashboard/posts", icon: <FileText size={20} />, roles: ["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], moduleKey: "posts", minLevel: "editor" },
     { label: "Fila de Revisão", path: "/dashboard/revisao", icon: <ClipboardCheck size={20} />, roles: ["ADMIN", "COORDENACAO", "TI"], moduleKey: "posts", minLevel: "full" },
     { label: "Tags & Categorias", path: "/dashboard/tags", icon: <Tag size={20} />, roles: ["ADMIN", "COORDENACAO", "TI"], moduleKey: "tags", minLevel: "view" },
     { label: "Notificações", path: "/dashboard/notificacoes", icon: <Bell size={20} />, roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "PROFESSOR", "TI"] },
-    { label: "Usuários", path: "/dashboard/usuarios", icon: <Users size={20} />, roles: ["ADMIN", "TI"], moduleKey: "users", minLevel: "view" },
+    { label: "Usuários", path: "/dashboard/usuarios", icon: <Users size={20} />, roles: ["ADMIN", "TI"], moduleKey: "users", minLevel: "full" },
     { label: "Logs de Auditoria", path: "/dashboard/logs", icon: <Settings size={20} />, roles: ["ADMIN", "TI"], moduleKey: "logs", minLevel: "view" },
   ];
 
-  const menuItems = allMenuItems.filter(
-    (item) =>
-      item.roles.includes(userRole) &&
-      (!item.moduleKey || hasModuleAccess(item.moduleKey, item.minLevel || "view"))
+  const menuItems = allMenuItems.filter((item) =>
+    item.moduleKey
+      ? hasModuleAccess(item.moduleKey, item.minLevel || "view")
+      : item.roles.includes(userRole)
   );
 
   // Footer navigation items (Suporte, Logout)
