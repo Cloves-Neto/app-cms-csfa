@@ -11,6 +11,18 @@ interface BannerFormModalProps {
   editingBanner?: Banner | null;
 }
 
+function toDateInputValue(raw?: string): string {
+  if (!raw) return new Date().toISOString().split("T")[0];
+  const trimmed = raw.trim();
+  const brMatch = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(trimmed);
+  if (brMatch) return `${brMatch[3]}-${brMatch[2]}-${brMatch[1]}`;
+  if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) return trimmed.slice(0, 10);
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime())
+    ? new Date().toISOString().split("T")[0]
+    : parsed.toISOString().split("T")[0];
+}
+
 export function BannerFormModal({
   isOpen,
   onClose,
@@ -36,14 +48,14 @@ export function BannerFormModal({
       setTitle(editingBanner.title);
       setImageUrl(editingBanner.imageUrl);
       setTargetUrl(editingBanner.targetUrl);
-      setPublishDate(editingBanner.publishDate);
+      setPublishDate(toDateInputValue(editingBanner.publishDate));
       setIsActive(editingBanner.isActive);
       setSelectedTemplateId("");
     } else {
       setTitle("");
       setImageUrl("");
       setTargetUrl("");
-      setPublishDate(new Date().toLocaleDateString("pt-BR"));
+      setPublishDate(toDateInputValue());
       setIsActive(true);
       setSelectedTemplateId("");
     }
@@ -208,6 +220,18 @@ export function BannerFormModal({
                 placeholder="https://csfa.com.br/pagina-destino"
               />
             </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+              Data de Publicação / Agendamento
+            </label>
+            <input
+              type="date"
+              value={publishDate}
+              onChange={(e) => setPublishDate(e.target.value)}
+              className="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/40 text-sm text-[#0f1e36]"
+            />
           </div>
 
           <div className="flex items-center justify-between pt-2">
