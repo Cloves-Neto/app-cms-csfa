@@ -7,8 +7,11 @@ interface DashboardHeaderProps {
 }
 
 export function DashboardHeader({ onOpenNotifyModal }: DashboardHeaderProps) {
-  const { user } = useAuth();
+  const { user, hasModuleAccess } = useAuth();
   const userName = user?.firstName ?? "Administrador";
+  const canCreatePost = hasModuleAccess("posts", "editor");
+  const canSendNotification = hasModuleAccess("notifications", "editor");
+  const canManageUsers = hasModuleAccess("users", "full");
 
   const currentDateStr = new Date().toLocaleDateString("pt-BR", {
     weekday: "long",
@@ -30,29 +33,35 @@ export function DashboardHeader({ onOpenNotifyModal }: DashboardHeaderProps) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 justify-start shrink-0 w-full sm:w-auto">
-        <Link
-          to="/dashboard/posts/novo"
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#0f1e36] text-white text-xs font-bold hover:bg-[#0f1e36]/90 transition-all shadow-xs"
-        >
-          <FilePlus size={14} className="text-[#44abff]" />
-          <span>Nova Postagem</span>
-        </Link>
+        {canCreatePost && (
+          <Link
+            to="/dashboard/posts/novo"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#0f1e36] text-white text-xs font-bold hover:bg-[#0f1e36]/90 transition-all shadow-xs"
+          >
+            <FilePlus size={14} className="text-[#44abff]" />
+            <span>Nova Postagem</span>
+          </Link>
+        )}
 
-        <button
-          onClick={onOpenNotifyModal}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white border border-gray-200 text-[#0f1e36] text-xs font-bold hover:bg-gray-50 transition-all shadow-xs"
-        >
-          <BellRing size={14} className="text-[#44abff]" />
-          <span>Disparar Notificação</span>
-        </button>
+        {canSendNotification && (
+          <button
+            onClick={onOpenNotifyModal}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white border border-gray-200 text-[#0f1e36] text-xs font-bold hover:bg-gray-50 transition-all shadow-xs"
+          >
+            <BellRing size={14} className="text-[#44abff]" />
+            <span>Disparar Notificação</span>
+          </button>
+        )}
 
-        <Link
-          to="/dashboard/usuarios"
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white border border-gray-200 text-[#0f1e36] text-xs font-bold hover:bg-gray-50 transition-all shadow-xs"
-        >
-          <UserPlus size={14} className="text-[#44abff]" />
-          <span>Novo Usuário</span>
-        </Link>
+        {canManageUsers && (
+          <Link
+            to="/dashboard/usuarios"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white border border-gray-200 text-[#0f1e36] text-xs font-bold hover:bg-gray-50 transition-all shadow-xs"
+          >
+            <UserPlus size={14} className="text-[#44abff]" />
+            <span>Novo Usuário</span>
+          </Link>
+        )}
       </div>
     </nav>
   );
