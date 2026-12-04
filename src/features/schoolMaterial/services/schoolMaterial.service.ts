@@ -30,7 +30,8 @@ export class SchoolMaterialService {
   }
 
   async getAll(params?: { academicYear?: number; segment?: string }): Promise<ISchoolMaterial[]> {
-    return this.client.get<ISchoolMaterial[]>("/school-materials", { params });
+    const res = await this.client.get<any>("/school-materials/admin", { params });
+    return Array.isArray(res) ? res : res?.data || [];
   }
 
   async create(data: Omit<ISchoolMaterial, "id" | "createdAt" | "isActive">): Promise<ISchoolMaterial> {

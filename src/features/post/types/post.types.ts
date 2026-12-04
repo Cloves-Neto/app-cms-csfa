@@ -21,6 +21,13 @@ export interface Post {
   excerpt?: string | null;
   coverImageId?: string | null;
   isEvent?: boolean | null;
+  albumId?: string | null;
+  album?: {
+    id: string;
+    title: string;
+    slug: string;
+    photos: Array<{ id: string; url: string; caption?: string | null }>;
+  } | null;
   author: string;
   authorId?: string;
   authorObj?: PostAuthor;
@@ -49,15 +56,21 @@ export interface CreatePostDTO {
   coverImageId?: string;
   published?: boolean;
   isEvent?: boolean;
+  albumId?: string | null;
+  tagIds?: string[];
 }
 
 export interface UpdatePostDTO {
   title?: string;
   content?: string;
+  slug?: string;
   excerpt?: string;
   category?: string;
   coverImageId?: string;
   published?: boolean;
+  isEvent?: boolean;
+  albumId?: string | null;
+  tagIds?: string[];
 }
 
 export type PostFilterStatus = "all" | "published" | "draft" | "pending_review" | "returned";

@@ -14,7 +14,7 @@ export function useSchoolMaterials(service: SchoolMaterialService = schoolMateri
 
   const [title, setTitle] = useState("");
   const [academicYear, setAcademicYear] = useState<number>(new Date().getFullYear());
-  const [segment, setSegment] = useState("ENSINO_FUNDAMENTAL_I");
+  const [segment, setSegment] = useState("FUNDAMENTAL_1");
   const [grade, setGrade] = useState("");
   const [fileUrl, setFileUrl] = useState("");
   const [isUploading, setIsUploading] = useState(false);

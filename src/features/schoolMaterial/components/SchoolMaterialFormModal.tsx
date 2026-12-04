@@ -69,8 +69,8 @@ export function SchoolMaterialFormModal(props: SchoolMaterialFormModalProps) {
                 className="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/40 text-xs text-[#0f1e36] font-semibold"
               >
                 <option value="EDUCACAO_INFANTIL">Educação Infantil</option>
-                <option value="ENSINO_FUNDAMENTAL_I">Ensino Fundamental I</option>
-                <option value="ENSINO_FUNDAMENTAL_II">Ensino Fundamental II</option>
+                <option value="FUNDAMENTAL_1">Ensino Fundamental I</option>
+                <option value="FUNDAMENTAL_2">Ensino Fundamental II</option>
                 <option value="ENSINO_MEDIO">Ensino Médio</option>
               </select>
             </div>

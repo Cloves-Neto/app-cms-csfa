@@ -47,9 +47,16 @@ export function ReviewPreviewModal({
               {post.excerpt}
             </div>
           )}
-          <div className="text-xs text-[#0f1e36] whitespace-pre-wrap leading-relaxed">
-            {post.content || "Sem conteúdo cadastrado."}
-          </div>
+          {/<[a-z][\s\S]*>/i.test(post.content || "") ? (
+            <div
+              className="prose max-w-none text-xs text-[#0f1e36] leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: post.content || "" }}
+            />
+          ) : (
+            <div className="text-xs text-[#0f1e36] whitespace-pre-wrap leading-relaxed">
+              {post.content || "Sem conteúdo cadastrado."}
+            </div>
+          )}
         </div>
 
         <div className="p-4 border-t border-gray-100 flex items-center justify-end gap-2 bg-gray-50/50">

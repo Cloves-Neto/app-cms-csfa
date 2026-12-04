@@ -1,5 +1,4 @@
 import { httpClient, type HttpClient } from "@/core/http";
-import { envConfig } from "@/core/config/env.config";
 import type { CreateEventInput, SchoolEvent } from "../types/agenda.types";
 
 export interface ImportCsvResponse {
@@ -141,9 +140,10 @@ export class AgendaService {
    * Baixa o arquivo modelo CSV de exemplo formatado para importação em lote.
    */
   async downloadTemplateCsv(): Promise<void> {
-    const response = await fetch(`${envConfig.api.baseURL}/agenda/template-csv`);
-    const blob = await response.blob();
-    const url = window.URL.createObjectURL(blob);
+    const response = await this.client.get<Blob>("/agenda/template-csv", {
+      responseType: "blob",
+    });
+    const url = window.URL.createObjectURL(new Blob([response as any]));
     const a = document.createElement("a");
     a.href = url;
     a.download = "modelo_agenda_csfa.csv";
@@ -160,21 +160,12 @@ export class AgendaService {
     const formData = new FormData();
     formData.append("file", file);
 
-    const token = localStorage.getItem(envConfig.auth.tokenStorageKey) || localStorage.getItem("csfa_auth_token");
-    const response = await fetch(`${envConfig.api.baseURL}/agenda/import-csv`, {
-      method: "POST",
+    return this.client.post<ImportCsvResponse>("/agenda/import-csv", formData, {
       headers: {
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        "Content-Type": "multipart/form-data",
       },
-      body: formData,
+      timeout: 60000,
     });
-
-    const result = await response.json();
-    if (!response.ok) {
-      throw new Error(result.error || result.message || "Falha ao importar arquivo CSV.");
-    }
-
-    return result;
   }
 }
 

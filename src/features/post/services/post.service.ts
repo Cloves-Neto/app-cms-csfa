@@ -141,6 +141,22 @@ export class PostService {
     return (response as any).url || response.data?.url || null;
   }
 
+  async uploadGalleryImage(file: File, collection?: string): Promise<string | null> {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const safeCollection = collection
+      ? collection.toLowerCase().replace(/[^a-z0-9-_]/g, "-").slice(0, 50)
+      : "";
+    const endpoint = safeCollection ? `/upload/gallery/${safeCollection}` : "/upload/gallery";
+
+    const response = await this.client.post<any>(endpoint, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+
+    return (response as any).url || response.data?.url || null;
+  }
+
   /**
    * Normaliza dados vindos da API para o formato esperado pelo frontend.
    */
@@ -160,6 +176,8 @@ export class PostService {
       excerpt: raw.excerpt,
       coverImageId: raw.coverImageId,
       isEvent: Boolean(raw.isEvent),
+      albumId: raw.albumId ?? raw.album?.id ?? null,
+      album: raw.album ?? null,
       author: authorName,
       authorId: raw.authorId,
       authorObj: raw.author,

@@ -4,6 +4,15 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { TableSkeleton } from "@/components/common/Skeleton";
 import type { ISchoolMaterial } from "../services/schoolMaterial.service";
 
+const SEGMENT_LABELS: Record<string, string> = {
+  EDUCACAO_INFANTIL: "Educação Infantil",
+  FUNDAMENTAL_1: "Ensino Fundamental I",
+  FUNDAMENTAL_2: "Ensino Fundamental II",
+  ENSINO_FUNDAMENTAL_I: "Ensino Fundamental I",
+  ENSINO_FUNDAMENTAL_II: "Ensino Fundamental II",
+  ENSINO_MEDIO: "Ensino Médio",
+};
+
 interface SchoolMaterialTableProps {
   materials: ISchoolMaterial[];
   isLoading: boolean;
@@ -67,7 +76,7 @@ export function SchoolMaterialTable({
                       </div>
                     </div>
                   </td>
-                  <td className="py-4 px-4 text-sm text-gray-600 font-medium">{mat.segment.replace(/_/g, " ")}</td>
+                  <td className="py-4 px-4 text-sm text-gray-600 font-medium">{SEGMENT_LABELS[mat.segment] || mat.segment.replace(/_/g, " ")}</td>
                   <td className="py-4 px-4 text-sm text-gray-600 font-medium">{mat.grade}</td>
                   <td className="py-4 px-4 text-sm text-gray-600 font-medium">{mat.academicYear}</td>
                   <td className="py-4 px-4 text-sm">

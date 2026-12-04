@@ -1,9 +1,22 @@
 import { useState, useEffect, type FormEvent } from "react";
 import { X, ChevronLeft, ChevronRight, Check, Clock, Globe } from "lucide-react";
-import { useAuth } from "@/features/auth";
+import { DEFAULT_ROLE_PERMISSIONS, useAuth } from "@/features/auth";
 import { StepWizard, type Step } from "@/components/common/StepWizard";
 import { CONFIGURABLE_MODULES, UserPermissionsStep } from "./UserPermissionsStep";
 import type { AccessSchedule, CreateUserInput, ModuleKey, ModulePermission, PermissionLevel, UserItem, UserRole, UserStatus } from "../types/user.types";
+
+function buildPermissionsForRole(targetRole: UserRole, overrides?: ModulePermission[]): ModulePermission[] {
+  const roleDefaults = DEFAULT_ROLE_PERMISSIONS[targetRole] ?? {};
+  return CONFIGURABLE_MODULES.map((mod) => {
+    const explicit = overrides?.find((p) => p.moduleKey === mod.key)?.level;
+    const defaultLevel = roleDefaults[mod.key] ?? "none";
+    return {
+      moduleKey: mod.key,
+      moduleName: mod.name,
+      level: explicit || defaultLevel,
+    };
+  });
+}
 
 interface UserFormModalProps {
   isOpen: boolean;
@@ -38,15 +51,16 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
 
   useEffect(() => {
     if (editingUser) {
+      const targetRole = editingUser.systemRole || "PROFESSOR";
       setName(editingUser.name);
       setEmail(editingUser.email);
       setPassword("");
       setRole(editingUser.role);
-      setSystemRole(editingUser.systemRole || "PROFESSOR");
+      setSystemRole(targetRole);
       setStatus(editingUser.status);
       setAccessSchedule(editingUser.accessSchedule);
       setCoordinatorId(editingUser.coordinatorId ? String(editingUser.coordinatorId) : "");
-      setPermissions(editingUser.permissions || []);
+      setPermissions(buildPermissionsForRole(targetRole, editingUser.permissions));
     } else {
       setName("");
       setEmail("");
@@ -56,13 +70,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
       setStatus("active");
       setAccessSchedule("full");
       setCoordinatorId("");
-      setPermissions(
-        CONFIGURABLE_MODULES.map((m) => ({
-          moduleKey: m.key,
-          moduleName: m.name,
-          level: "view",
-        }))
-      );
+      setPermissions(buildPermissionsForRole("PROFESSOR"));
     }
     setCurrentStep(1);
   }, [editingUser, isOpen]);
@@ -82,6 +90,10 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (currentStep < 3) {
+      setCurrentStep((prev) => prev + 1);
+      return;
+    }
     if (!editingUser && password && password.length < 6) {
       alert("A senha inicial deve ter no mínimo 6 caracteres.");
       return;
@@ -151,7 +163,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
 
               <div>
                 <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                  E-mail Institucional (@csfa.com.br)
+                  E-mail Institucional (@colsaofrancisco.com.br)
                 </label>
                 <input
                   type="email"
@@ -159,7 +171,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/40 text-sm text-[#0f1e36]"
-                  placeholder="carlos.eduardo@csfa.com.br"
+                  placeholder="carlos.eduardo@colsaofrancisco.com.br"
                 />
               </div>
 
@@ -184,7 +196,11 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
                   </label>
                   <select
                     value={systemRole}
-                    onChange={(e) => setSystemRole(e.target.value as UserRole)}
+                    onChange={(e) => {
+                      const nextRole = e.target.value as UserRole;
+                      setSystemRole(nextRole);
+                      setPermissions(buildPermissionsForRole(nextRole));
+                    }}
                     className="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/40 text-sm text-[#0f1e36] font-semibold"
                   >
                     <option value="PROFESSOR">PROFESSOR</option>
@@ -333,8 +349,12 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
 
             {currentStep < 3 ? (
               <button
+                key="btn-next-step"
                 type="button"
-                onClick={() => setCurrentStep((prev) => prev + 1)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCurrentStep((prev) => prev + 1);
+                }}
                 className="px-5 py-2.5 rounded-xl bg-[#0f1e36] text-white text-xs font-bold hover:bg-[#0f1e36]/90 flex items-center gap-1.5 shadow-xs"
               >
                 Próximo
@@ -342,6 +362,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
               </button>
             ) : (
               <button
+                key="btn-submit-user"
                 type="submit"
                 disabled={isSubmitting}
                 className="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 flex items-center gap-1.5 shadow-md shadow-emerald-600/20 disabled:opacity-60"
