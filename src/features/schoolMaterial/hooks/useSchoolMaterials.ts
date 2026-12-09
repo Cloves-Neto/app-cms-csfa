@@ -14,11 +14,17 @@ export function useSchoolMaterials(service: SchoolMaterialService = schoolMateri
 
   const [title, setTitle] = useState("");
   const [academicYear, setAcademicYear] = useState<number>(new Date().getFullYear());
-  const [segment, setSegment] = useState("FUNDAMENTAL_1");
+  const [segment, setSegmentState] = useState("anos-iniciais");
   const [grade, setGrade] = useState("");
   const [fileUrl, setFileUrl] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+
+  const setSegment = useCallback((value: string) => {
+    setSegmentState(value);
+    setGrade("");
+    setFileUrl("");
+  }, []);
 
   const fetchMaterials = useCallback(async () => {
     try {
@@ -50,21 +56,31 @@ export function useSchoolMaterials(service: SchoolMaterialService = schoolMateri
   const handleFileUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!segment || !grade) {
+      alert("Selecione o segmento e a série antes de enviar o arquivo.");
+      e.target.value = "";
+      return;
+    }
     try {
       setIsUploading(true);
-      const url = await service.uploadFile(file);
+      const url = await service.uploadFile(file, segment, grade);
       if (url) setFileUrl(url);
-    } catch {
-      alert("Erro ao fazer upload do arquivo de material.");
+    } catch (error: any) {
+      alert(
+        error?.response?.data?.error ||
+          error?.message ||
+          "Erro ao fazer upload do arquivo de material."
+      );
     } finally {
       setIsUploading(false);
+      e.target.value = "";
     }
   };
 
   const handleCreateSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || !grade.trim() || !fileUrl.trim()) {
-      alert("Por favor, preencha todos os campos e envie ou informe o link do arquivo PDF.");
+    if (!title.trim() || !segment || !grade || !fileUrl.trim()) {
+      alert("Por favor, preencha todos os campos, selecione segmento/série e envie ou informe o link do arquivo PDF.");
       return;
     }
     try {
@@ -81,8 +97,12 @@ export function useSchoolMaterials(service: SchoolMaterialService = schoolMateri
       setGrade("");
       setFileUrl("");
       fetchMaterials();
-    } catch {
-      alert("Erro ao cadastrar lista de materiais.");
+    } catch (error: any) {
+      alert(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Erro ao cadastrar lista de materiais."
+      );
     } finally {
       setIsSaving(false);
     }

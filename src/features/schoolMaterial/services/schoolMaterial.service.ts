@@ -42,9 +42,15 @@ export class SchoolMaterialService {
     await this.client.delete(`/school-materials/${id}`);
   }
 
-  async uploadFile(file: File): Promise<string> {
+  async uploadFile(file: File, segment: string, grade: string): Promise<string> {
+    if (!segment || !grade) {
+      throw new Error("Selecione o segmento e a série antes de enviar o arquivo.");
+    }
+
     const formData = new FormData();
     formData.append("file", file);
+    formData.append("segment", segment);
+    formData.append("grade", grade);
     const res = await this.client.post<any>("/upload/school-material", formData, {
       headers: {
         "Content-Type": "multipart/form-data",
