@@ -25,7 +25,7 @@ export default function WrapPages({
   content: ReactNode;
 }) {
   return (
-    <div className="w-full h-full p-2.5 gap-4 flex flex-col min-h-0">
+    <div className="w-full min-h-full min-[900px]:h-full min-[900px]:overflow-hidden gap-3 flex flex-col min-h-0">
       <WrapHeader header={header} />
       <WrapActions actions={actions} />
       <WrapContent content={content} />

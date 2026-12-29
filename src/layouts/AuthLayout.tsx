@@ -1,47 +1,104 @@
 import { Outlet } from "react-router-dom";
+import { GraduationCap } from "lucide-react";
 
 /**
- * Layout de Autenticação Split-Screen.
- * Lado esquerdo: Formulário institucional clean com logo e cores da marca.
- * Lado direito: Imagem de ambientação educacional CSFA.
+ * Layout de Autenticação Split-Screen (Design System CSFA CMS).
+ * Painel Esquerdo: Identidade institucional marinho (#0f1e36) limpa.
+ * Painel Direito: Fundo branco limpo com formulário direto (sem card).
  */
 export function AuthLayout() {
   return (
-    <div className="min-h-screen w-full flex bg-[#f8fafc] overflow-hidden">
-      {/* Lado Esquerdo: Formulário de Login */}
-      <div className="w-full lg:w-[48%] xl:w-[45%] flex flex-col justify-center items-center px-6 sm:px-12 md:px-16 py-10 bg-white relative z-10">
-        <div className="w-full max-w-md">
-          {/* Topo: Círculo Blue-Brand com Logo White */}
-          <div className="flex flex-col items-center mb-6 text-center">
-            <div className="w-42 h-42 rounded-full bg-csfa-navy shadow-lg shadow-[#44abff]/25 flex items-center justify-center p-3 mb-3 hover:scale-105 transition-transform duration-200">
-              <img
-                src="/logo-white.svg"
-                alt="Logo CSFA"
-                className="w-full h-full object-cover scale-130 mb-4 mr-1 filter drop-shadow-sm"
-              />
-            </div>
-            <h1 className="text-xl font-bold text-[#0f1e36] tracking-tight">
-              Colégio São Francisco de Assis
-            </h1>
-            <p className="text-xs text-gray-500 mt-1 max-w-[280px]">
-              Olá! Entre com as mesmas informações que você usa no Portal.
-            </p>
-          </div>
+    <div className="min-h-screen w-full flex bg-white text-[#0f1e36]">
+      {/* Painel Esquerdo: Institucional CSFA */}
+      <div className="hidden lg:flex lg:w-[45%] relative overflow-hidden bg-[#0f1e36] text-white flex-col justify-between p-12 xl:p-16">
+        {/* Acentos geométricos sutis em ciano */}
+        <div
+          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#44abff]/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-32 -right-20 w-[420px] h-[420px] rounded-full bg-[#44abff]/10 blur-3xl"
+          aria-hidden="true"
+        />
 
-          {/* Renderização do Formulário de Login */}
-          <Outlet />
+        {/* Topo: Logo CSFA */}
+        <div className="relative z-10 flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-lg bg-white/10 border border-[#44abff]/30 flex items-center justify-center shadow-lg shadow-black/15 shrink-0">
+            <img
+              src="/logo-white.svg"
+              alt="Logo CSFA"
+              className="w-8 h-8 object-contain"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+            <GraduationCap
+              size={24}
+              className="text-[#44abff] hidden [img[style*='display: none']~&]:block"
+            />
+          </div>
+          <div>
+            <span className="font-black text-lg tracking-tight block leading-none">CSFA</span>
+            <span className="text-xs font-semibold text-[#44abff] tracking-wide block mt-1">
+              Colégio São Francisco de Assis
+            </span>
+          </div>
+        </div>
+
+        {/* Centro: Mensagem Institucional */}
+        <div className="relative z-10 max-w-md space-y-4">
+          <h1 className="text-3xl xl:text-4xl font-black tracking-tight leading-tight">
+            Painel Administrativo CSFA
+          </h1>
+          <p className="text-sm xl:text-base text-slate-300 leading-relaxed">
+            Gestão editorial, agenda escolar, atendimento e comunicação integrada do Colégio São
+            Francisco de Assis em um ambiente seguro e unificado.
+          </p>
+        </div>
+
+        {/* Espaçador inferior para equilíbrio vertical */}
+        <div className="relative z-10 text-xs text-slate-400">
+          © {new Date().getFullYear()} Colégio São Francisco de Assis
         </div>
       </div>
 
-      {/* Lado Direito: Imagem da Estudante em Sala de Aula */}
-      <div className="hidden lg:block lg:w-[52%] xl:w-[55%] relative overflow-hidden bg-[#0f1e36]">
-        <img
-          src="/student-login.jpg"
-          alt="Estudante do Colégio São Francisco de Assis"
-          className="absolute inset-0 w-full h-full object-cover object-center scale-100 hover:scale-[1.02] transition-transform duration-700 ease-out"
-        />
-        {/* Overlay sutil de iluminação e vinheta */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0f1e36]/30 via-transparent to-black/10 pointer-events-none" />
+      {/* Painel Direito: Formulário direto sobre fundo branco */}
+      <div className="flex-1 flex flex-col justify-center items-center px-6 sm:px-10 py-10 bg-white">
+        {/* Marca compacta em telas menores (< lg) */}
+        <div className="flex lg:hidden items-center gap-3 mb-8">
+          <div className="w-11 h-11 rounded-lg bg-[#0f1e36] border border-[#44abff]/30 flex items-center justify-center shadow-md">
+            <img src="/logo-white.svg" alt="Logo CSFA" className="w-7 h-7 object-contain" />
+          </div>
+          <div>
+            <span className="font-black text-base text-[#0f1e36] block leading-none">CSFA CMS</span>
+            <span className="text-xs font-semibold text-[#64748b]">
+              Colégio São Francisco de Assis
+            </span>
+          </div>
+        </div>
+
+        <div className="w-full max-w-sm">
+          <div className="mb-7">
+            <h2 className="text-2xl font-black tracking-tight text-[#0f1e36]">Entrar no CMS</h2>
+            <p className="text-sm text-[#64748b] mt-1.5">
+              Use suas credenciais institucionais para acessar o painel.
+            </p>
+          </div>
+
+          <Outlet />
+
+          <div className="mt-8 pt-5 border-t border-slate-100 text-center">
+            <p className="text-xs text-[#64748b]">
+              Problemas no acesso? Contate o suporte de TI:{" "}
+              <a
+                href="mailto:suporte@csfa.com.br"
+                className="font-semibold text-[#0f1e36] hover:text-[#2993ed] transition-colors"
+              >
+                suporte@csfa.com.br
+              </a>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
