@@ -29,7 +29,7 @@ export function StepWizard({
     <div className="space-y-4">
       
       {/* STEPPER HEADER TRAIL */}
-      <div className="flex items-center justify-between relative bg-gray-50/90 p-3 rounded-2xl border border-gray-200/80">
+      <div className="flex items-center justify-between relative bg-gray-50/90 p-3 rounded-lg border border-gray-200/80">
         
         {/* Connecting line */}
         <div className="absolute top-1/2 left-8 right-8 -translate-y-1/2 h-0.5 bg-gray-200 z-0 pointer-events-none" />
