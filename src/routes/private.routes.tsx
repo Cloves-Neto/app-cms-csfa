@@ -40,16 +40,16 @@ export const privateRoutes = (
     }
   >
     <Route index element={<DashboardHome />} />
-    <Route path="agenda" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <Agenda />, "agenda")} />
+    <Route path="agenda" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "MARKETING", "TI"], <Agenda />, "agenda")} />
     <Route path="materiais" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <Materiais />, "materials")} />
-    <Route path="banners" element={withScope(["ADMIN", "COORDENACAO", "TI"], <Banners />, "banners")} />
-    <Route path="galeria" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <GaleriaPage />, "posts", "editor")} />
-    <Route path="tags" element={withScope(["ADMIN", "COORDENACAO", "TI"], <Tags />, "tags")} />
+    <Route path="banners" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "TI"], <Banners />, "banners")} />
+    <Route path="galeria" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "PROFESSOR", "TI"], <GaleriaPage />, "posts", "editor")} />
+    <Route path="tags" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "TI"], <Tags />, "tags")} />
     <Route path="usuarios" element={withScope(["ADMIN", "TI"], <Users />, "users", "full")} />
-    <Route path="posts" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <PostList />, "posts", "editor")} />
+    <Route path="posts" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "PROFESSOR", "TI"], <PostList />, "posts", "editor")} />
     <Route path="revisao" element={withScope(["ADMIN", "COORDENACAO", "TI"], <ReviewQueuePage />, "posts", "full")} />
-    <Route path="posts/novo" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />
-    <Route path="posts/editar/:id" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />
+    <Route path="posts/novo" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />
+    <Route path="posts/editar/:id" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />
     <Route path="atendimento" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <SubmissionsPage />, "submissions")} />
     <Route path="mensagens" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <SubmissionsPage />, "submissions")} />
     <Route path="notificacoes" element={<NotificationsPage />} />

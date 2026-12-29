@@ -96,7 +96,7 @@ export function UserTableRow({
 
           <button
             onClick={() => onDelete(user.id)}
-            className="p-2 rounded-xl text-gray-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+            className="p-2 rounded-xl text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors"
             title="Excluir Usuário"
           >
             <Trash2 size={15} />

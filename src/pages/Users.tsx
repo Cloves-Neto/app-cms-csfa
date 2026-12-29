@@ -26,7 +26,7 @@ export function Users() {
               onRoleFilterChange={u.setRoleFilter}
               stats={u.stats}
             />
-            <div className="flex-1 bg-white rounded-3xl border border-gray-100 shadow-xs flex flex-col justify-between overflow-hidden p-2 sm:p-4 min-h-0">
+            <div className="flex-1 bg-white rounded-xl border border-[#e2e8f0] shadow-xs flex flex-col justify-between overflow-hidden p-2 sm:p-4 min-h-0">
               <UserTable
                 users={u.paginatedUsers}
                 totalFilteredCount={u.filteredUsers.length}
@@ -34,6 +34,7 @@ export function Users() {
                 currentPage={u.currentPage}
                 itemsPerPage={u.itemsPerPage}
                 onPageChange={u.setCurrentPage}
+                onItemsPerPageChange={u.setItemsPerPage}
                 onEdit={u.openEditModal}
                 onResetPassword={u.openResetPasswordModal}
                 onToggleStatus={u.handleToggleStatus}

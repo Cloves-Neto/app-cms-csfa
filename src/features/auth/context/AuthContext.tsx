@@ -33,6 +33,7 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<UserRole, Record<string, Permissio
   COORDENACAO: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "view", materials: "full", submissions: "editor", notifications: "editor", logs: "none" },
   SECRETARIA: { agenda: "editor", posts: "none", banners: "none", tags: "none", users: "view", materials: "full", submissions: "full", notifications: "editor", logs: "none" },
   PROFESSOR: { agenda: "none", posts: "editor", banners: "none", tags: "none", users: "none", materials: "none", submissions: "none", notifications: "view", logs: "none" },
+  MARKETING: { agenda: "view", posts: "editor", banners: "full", tags: "view", users: "none", materials: "none", submissions: "none", notifications: "view", logs: "none" },
 };
 
 function mapBetterAuthUser(raw: Record<string, any> | undefined | null): UserSession | null {

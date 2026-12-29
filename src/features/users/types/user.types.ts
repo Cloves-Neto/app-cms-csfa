@@ -6,7 +6,7 @@
 export type UserStatus = "active" | "inactive" | "blocked";
 export type AccessSchedule = "full" | "business_hours" | "restricted"; // "Livre 24h" vs "Durante Expediente" vs "Restrito"
 export type PermissionLevel = "none" | "view" | "editor" | "full";
-export type UserRole = "PROFESSOR" | "TI" | "COORDENACAO" | "SECRETARIA" | "ADMIN";
+export type UserRole = "PROFESSOR" | "TI" | "COORDENACAO" | "SECRETARIA" | "MARKETING" | "ADMIN";
 
 export type ModuleKey =
   | "agenda"

@@ -51,11 +51,11 @@ export function ResetPasswordModal({
 
   return (
     <div className="fixed inset-0 bg-[#0f1e36]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-md w-full border border-gray-100 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-xl max-w-md w-full border border-[#e2e8f0] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+        <div className="p-6 border-b border-[#e2e8f0] flex items-center justify-between bg-gray-50/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#0f1e36] text-[#44abff] flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-[#0f1e36] text-[#44abff] flex items-center justify-center shadow-xs">
               <KeyRound size={18} />
             </div>
             <div>
@@ -65,7 +65,7 @@ export function ResetPasswordModal({
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="p-2 rounded-full text-[#64748b] hover:text-gray-600 hover:bg-gray-100 transition-colors"
           >
             <X size={18} />
           </button>
@@ -85,7 +85,7 @@ export function ResetPasswordModal({
               Nova Senha
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748b]">
                 <Lock size={15} />
               </div>
               <input
@@ -99,7 +99,7 @@ export function ResetPasswordModal({
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600"
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#64748b] hover:text-gray-600"
               >
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
               </button>
@@ -111,7 +111,7 @@ export function ResetPasswordModal({
               Confirmar Nova Senha
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748b]">
                 <Lock size={15} />
               </div>
               <input
@@ -131,7 +131,7 @@ export function ResetPasswordModal({
             </div>
           )}
 
-          <div className="pt-3 flex items-center justify-end gap-2 border-t border-gray-100">
+          <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#e2e8f0]">
             <button
               type="button"
               onClick={onClose}

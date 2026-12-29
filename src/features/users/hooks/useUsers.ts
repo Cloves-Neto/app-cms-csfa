@@ -9,7 +9,7 @@ interface UseUsersOptions {
 
 export function useUsers(options: UseUsersOptions = {}) {
   const service = options.service ?? userService;
-  const itemsPerPage = options.itemsPerPage ?? 5;
+  const [itemsPerPage, setItemsPerPageState] = useState<number>(options.itemsPerPage ?? 5);
 
   const [users, setUsers] = useState<UserItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -185,6 +185,10 @@ export function useUsers(options: UseUsersOptions = {}) {
       setCurrentPage(1);
     },
     setCurrentPage,
+    setItemsPerPage: (count: number) => {
+      setItemsPerPageState(count);
+      setCurrentPage(1);
+    },
     refetch: loadUsers,
     openCreateModal,
     openEditModal,

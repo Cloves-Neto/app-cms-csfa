@@ -23,7 +23,7 @@ export function UserPermissionsStep({ permissions, onChange }: UserPermissionsSt
       <p className="text-xs text-gray-500">
         Configure o nível de privilégio explícito deste usuário em cada módulo (prevalece sobre o perfil base):
       </p>
-      <div className="border border-gray-200 rounded-2xl overflow-hidden">
+      <div className="border border-gray-200 rounded-lg overflow-hidden">
         <div className="divide-y divide-gray-100">
           {CONFIGURABLE_MODULES.map((mod) => {
             const currentLevel =
@@ -45,7 +45,7 @@ export function UserPermissionsStep({ permissions, onChange }: UserPermissionsSt
                       key={lvl}
                       type="button"
                       onClick={() => onChange(mod.key, lvl)}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase transition-all ${
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase transition-all ${
                         currentLevel === lvl
                           ? lvl === "full"
                             ? "bg-purple-600 text-white"

@@ -118,9 +118,9 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
 
   return (
     <div className="fixed inset-0 bg-[#0f1e36]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-2xl w-full border border-gray-100 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white rounded-xl max-w-2xl w-full border border-[#e2e8f0] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+        <div className="p-6 border-b border-[#e2e8f0] flex items-center justify-between">
           <div>
             <h2 className="text-lg font-black text-[#0f1e36]">
               {editingUser ? "Editar Cadastro de Usuário" : "Novo Usuário do Sistema"}
@@ -131,14 +131,14 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="p-2 rounded-full text-[#64748b] hover:text-gray-600 hover:bg-gray-100 transition-colors"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Wizard Steps Navigation */}
-        <div className="px-6 pt-4 pb-2 bg-gray-50/50 border-b border-gray-100">
+        <div className="px-6 pt-4 pb-2 bg-gray-50/50 border-b border-[#e2e8f0]">
           <StepWizard steps={userModalSteps} currentStep={currentStep} onStepClick={setCurrentStep} />
         </div>
 
@@ -206,6 +206,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
                     <option value="PROFESSOR">PROFESSOR</option>
                     <option value="COORDENACAO">COORDENAÇÃO</option>
                     <option value="SECRETARIA">SECRETARIA</option>
+                    <option value="MARKETING">MARKETING</option>
                     {isActorAdmin && <option value="ADMIN">Administrador Geral (ADMIN)</option>}
                     <option value="TI">TI / ADMINISTRADOR</option>
                   </select>
@@ -264,7 +265,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
                   <button
                     type="button"
                     onClick={() => setAccessSchedule("full")}
-                    className={`p-4 rounded-2xl border text-left flex items-start gap-3 transition-all ${
+                    className={`p-4 rounded-lg border text-left flex items-start gap-3 transition-all ${
                       accessSchedule === "full"
                         ? "border-[#44abff] bg-[#44abff]/5 ring-2 ring-[#44abff]/20"
                         : "border-gray-200 hover:bg-gray-50"
@@ -284,7 +285,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
                   <button
                     type="button"
                     onClick={() => setAccessSchedule("business_hours")}
-                    className={`p-4 rounded-2xl border text-left flex items-start gap-3 transition-all ${
+                    className={`p-4 rounded-lg border text-left flex items-start gap-3 transition-all ${
                       accessSchedule === "business_hours"
                         ? "border-[#44abff] bg-[#44abff]/5 ring-2 ring-[#44abff]/20"
                         : "border-gray-200 hover:bg-gray-50"
@@ -333,7 +334,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
           )}
 
           {/* Modal Footer Controls */}
-          <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+          <div className="pt-4 border-t border-[#e2e8f0] flex items-center justify-between">
             {currentStep > 1 ? (
               <button
                 type="button"

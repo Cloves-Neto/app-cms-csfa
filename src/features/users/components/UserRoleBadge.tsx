@@ -30,7 +30,7 @@ export function UserRoleBadge({ role, permissions = [] }: UserRoleBadgeProps) {
         <span>{role}</span>
       </span>
       {permissions.length > 0 && (
-        <span className="px-2 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-[10px] font-bold text-gray-600 inline-block">
+        <span className="px-2 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-[11px] font-bold text-gray-600 inline-block">
           {activePermissionsCount === permissions.length
             ? "Acesso Total (5/5)"
             : `${activePermissionsCount}/${permissions.length} módulos`}

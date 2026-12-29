@@ -3,7 +3,7 @@
  * Alinhado com as rotas do backend Express em `api-csfa/src/routers/AuthRouter.ts`.
  */
 
-export type UserRole = "PROFESSOR" | "TI" | "COORDENACAO" | "SECRETARIA" | "ADMIN";
+export type UserRole = "PROFESSOR" | "TI" | "COORDENACAO" | "SECRETARIA" | "MARKETING" | "ADMIN";
 export type PermissionLevel = "none" | "view" | "editor" | "full";
 
 export interface UserPermissionItem {
