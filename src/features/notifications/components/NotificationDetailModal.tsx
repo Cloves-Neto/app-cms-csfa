@@ -12,15 +12,15 @@ export function NotificationDetailModal({ notification, onClose }: NotificationD
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-[#0f1e36]/40 backdrop-blur-xs" onClick={onClose} />
-      <div className="relative bg-white rounded-3xl shadow-2xl border border-gray-100 w-full max-w-lg max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
+      <div className="relative bg-white rounded-xl shadow-2xl border border-[#e2e8f0] w-full max-w-lg max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between p-6 border-b border-gray-50 bg-gray-50/50 rounded-t-3xl shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white border border-gray-100 shadow-xs flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-white border border-[#e2e8f0] shadow-xs flex items-center justify-center shrink-0">
               {getNotificationTypeIcon(notification.type)}
             </div>
             <div>
               <h3 className="font-black text-[#0f1e36]">{notification.title}</h3>
-              <p className="text-xs text-gray-400 font-medium">
+              <p className="text-xs text-[#64748b] font-medium">
                 Enviado em {new Date(notification.createdAt).toLocaleString("pt-BR")}
               </p>
             </div>
@@ -31,12 +31,12 @@ export function NotificationDetailModal({ notification, onClose }: NotificationD
           {notification.message}
 
           {notification.attachmentUrl && (
-            <div className="mt-6 pt-4 border-t border-gray-100">
+            <div className="mt-6 pt-4 border-t border-[#e2e8f0]">
               <h4 className="text-xs font-bold text-[#0f1e36] mb-2 flex items-center gap-2">
                 📎 Anexo ({notification.attachmentType || "Arquivo"})
               </h4>
               {notification.attachmentType === "IMAGE" ? (
-                <img src={notification.attachmentUrl} alt="Anexo" className="max-w-full rounded-2xl border border-gray-200 shadow-sm" />
+                <img src={notification.attachmentUrl} alt="Anexo" className="max-w-full rounded-lg border border-gray-200 shadow-sm" />
               ) : (
                 <a
                   href={notification.attachmentUrl}
@@ -56,7 +56,7 @@ export function NotificationDetailModal({ notification, onClose }: NotificationD
                 href={notification.actionUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-full px-6 py-3 bg-[#0f1e36] text-white font-bold text-sm rounded-2xl hover:bg-[#0f1e36]/90 transition-colors shadow-md"
+                className="inline-flex items-center justify-center w-full px-6 py-3 bg-[#0f1e36] text-white font-bold text-sm rounded-lg hover:bg-[#0f1e36]/90 transition-colors shadow-md"
               >
                 Acessar Link Adicional
               </a>

@@ -1,5 +1,6 @@
 export { PostHeader } from "./PostHeader";
 export { PostStatsCards } from "./PostStatsCards";
+export { PostListStats } from "./PostListStats";
 export { PostFilters } from "./PostFilters";
 export { PostStatusBadge } from "./PostStatusBadge";
 export { PostTableRow } from "./PostTableRow";

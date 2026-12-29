@@ -1,4 +1,5 @@
 import { Tag as TagIcon } from "lucide-react";
+import { useAuth } from "@/features/auth";
 
 export interface SelectableTag {
   id: string;
@@ -17,6 +18,9 @@ export function PostTagSelector({
   selectedTagIds,
   onToggleTag,
 }: PostTagSelectorProps) {
+  const { hasModuleAccess } = useAuth();
+  const canManageTags = hasModuleAccess("tags", "view");
+
   return (
     <div className="space-y-2">
       <label className="text-xs font-bold text-[#0f1e36] flex items-center gap-1.5">
@@ -24,8 +28,10 @@ export function PostTagSelector({
         Tags / Categorias da Matéria
       </label>
       {availableTags.length === 0 ? (
-        <p className="text-[11px] text-gray-400">
-          Nenhuma tag cadastrada. Crie tags em "Tags & Categorias" para classificar suas matérias.
+        <p className="text-[11px] text-[#64748b]">
+          {canManageTags
+            ? 'Nenhuma tag cadastrada. Crie tags em "Tags & Categorias" para classificar suas matérias.'
+            : "Nenhuma tag disponível no momento. Solicite à Coordenação."}
         </p>
       ) : (
         <div className="flex flex-wrap gap-2">

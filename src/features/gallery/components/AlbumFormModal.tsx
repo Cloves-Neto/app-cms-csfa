@@ -72,14 +72,14 @@ export function AlbumFormModal({
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-gray-100 overflow-hidden text-left"
+        className="bg-white rounded-xl max-w-lg w-full shadow-2xl border border-[#e2e8f0] overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/60">
+        <div className="px-6 py-4 border-b border-[#e2e8f0] flex items-center justify-between bg-gray-50/60">
           <h3 className="text-sm font-black text-[#0f1e36]">
             {editingAlbum ? "Editar Álbum" : "Novo Álbum de Fotos"}
           </h3>
-          <button type="button" onClick={onClose} className="p-1.5 rounded-full text-gray-400 hover:bg-gray-100">
+          <button type="button" onClick={onClose} className="p-1.5 rounded-full text-[#64748b] hover:bg-gray-100">
             <X size={16} />
           </button>
         </div>
@@ -93,7 +93,7 @@ export function AlbumFormModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ex: Festa Junina CSFA 2026"
-              className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:border-[#44abff]"
+              className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#44abff]"
             />
           </div>
 
@@ -103,7 +103,7 @@ export function AlbumFormModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full text-xs p-3 rounded-2xl border border-gray-200 bg-white focus:outline-none focus:border-[#44abff]"
+                className="w-full text-xs p-3 rounded-lg border border-gray-200 bg-white focus:outline-none focus:border-[#44abff]"
               >
                 <option value="Eventos">Eventos</option>
                 <option value="Pedagógico">Pedagógico</option>
@@ -119,7 +119,7 @@ export function AlbumFormModal({
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:border-[#44abff]"
+                className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#44abff]"
               />
             </div>
           </div>
@@ -131,11 +131,11 @@ export function AlbumFormModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Breve descrição que aparecerá na galeria do site..."
-              className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:border-[#44abff]"
+              className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:border-[#44abff]"
             />
           </div>
 
-          <label className="flex items-center justify-between p-3 rounded-2xl border border-dashed border-sky-300 bg-sky-50/60 cursor-pointer">
+          <label className="flex items-center justify-between p-3 rounded-lg border border-dashed border-sky-300 bg-sky-50/60 cursor-pointer">
             <span className="flex items-center gap-2 text-xs font-bold text-[#0f1e36]">
               <ImagePlus size={16} className="text-[#44abff]" />
               {selectedFiles.length > 0

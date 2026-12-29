@@ -22,7 +22,7 @@ export function ReviewReturnModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0f1e36]/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl border border-gray-100 animate-in fade-in zoom-in duration-200 text-left">
+      <div className="bg-white rounded-xl p-6 max-w-lg w-full shadow-2xl border border-[#e2e8f0] animate-in fade-in zoom-in duration-200 text-left">
         <div className="flex items-center gap-2.5 text-amber-600 mb-3">
           <AlertTriangle size={22} />
           <h3 className="font-bold text-base text-[#0f1e36]">Devolver Postagem para Ajustes</h3>
@@ -38,7 +38,7 @@ export function ReviewReturnModal({
           placeholder="Ex: Favor ajustar a imagem de capa e reformular o título para seguir o padrão institucional..."
           rows={5}
           required
-          className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] mb-4 text-[#0f1e36]"
+          className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] mb-4 text-[#0f1e36]"
         />
 
         <div className="flex items-center justify-end gap-2">

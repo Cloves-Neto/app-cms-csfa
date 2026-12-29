@@ -27,10 +27,10 @@ export function PostHtmlGuideModal({ isOpen, onClose }: PostHtmlGuideModalProps)
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-gray-100 overflow-hidden text-left"
+        className="bg-white rounded-xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-[#e2e8f0] overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/70">
+        <div className="px-6 py-4 border-b border-[#e2e8f0] flex items-center justify-between bg-gray-50/70">
           <div>
             <h3 className="text-sm font-black text-[#0f1e36]">
               Guia Rápido de Tags HTML para Artigos
@@ -42,7 +42,7 @@ export function PostHtmlGuideModal({ isOpen, onClose }: PostHtmlGuideModalProps)
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100"
+            className="p-1.5 rounded-full text-[#64748b] hover:text-gray-700 hover:bg-gray-100"
           >
             <X size={18} />
           </button>
@@ -52,7 +52,7 @@ export function PostHtmlGuideModal({ isOpen, onClose }: PostHtmlGuideModalProps)
           {HTML_TAGS_GUIDE.map((item) => (
             <div
               key={item.tag}
-              className="p-3 rounded-2xl border border-gray-100 bg-gray-50/60 flex flex-col gap-1.5"
+              className="p-3 rounded-lg border border-[#e2e8f0] bg-gray-50/60 flex flex-col gap-1.5"
             >
               <p className="text-xs font-semibold text-[#0f1e36]">{item.desc}</p>
               <pre className="text-[11px] font-mono bg-white border border-gray-200 rounded-xl px-3 py-2 text-sky-700 overflow-x-auto">
@@ -61,7 +61,7 @@ export function PostHtmlGuideModal({ isOpen, onClose }: PostHtmlGuideModalProps)
             </div>
           ))}
 
-          <div className="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-[#0f1e36] leading-relaxed">
+          <div className="p-3.5 rounded-lg bg-sky-50 border border-sky-200 text-xs text-[#0f1e36] leading-relaxed">
             <strong>Dica para Eventos:</strong> Ao marcar a opção{" "}
             <em>&ldquo;Esta postagem é a cobertura de um Evento Escolar&rdquo;</em>, você pode enviar várias fotos pela{" "}
             <strong>Biblioteca de Imagens do Evento</strong> logo abaixo — o sistema gera automaticamente a galeria com miniaturas no site.

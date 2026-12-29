@@ -25,7 +25,7 @@ export function PostTableRow({ post, onToggleStatus, onDelete }: PostTableRowPro
       <td className="py-3.5 sm:py-4 px-4 sm:px-5">
         <div className="space-y-1">
           <span className="text-gray-600 font-semibold flex items-center gap-1 text-xs">
-            <User size={13} className="text-gray-400" />
+            <User size={13} className="text-[#64748b]" />
             {post.author}
           </span>
           <span className="px-2.5 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-xs font-bold text-[#0f1e36] inline-block">
@@ -37,7 +37,7 @@ export function PostTableRow({ post, onToggleStatus, onDelete }: PostTableRowPro
       {/* Date */}
       <td className="py-3.5 sm:py-4 px-4 sm:px-5 text-gray-500 font-medium">
         <div className="flex items-center gap-1.5 text-xs sm:text-sm">
-          <Calendar size={13} className="text-gray-400" />
+          <Calendar size={13} className="text-[#64748b]" />
           <span>{post.date}</span>
         </div>
       </td>
@@ -45,7 +45,7 @@ export function PostTableRow({ post, onToggleStatus, onDelete }: PostTableRowPro
       {/* Views */}
       <td className="py-3.5 sm:py-4 px-4 sm:px-5 text-center font-semibold text-[#0f1e36]">
         <div className="flex items-center justify-center gap-1 text-xs sm:text-sm">
-          <Eye size={13} className="text-gray-400" />
+          <Eye size={13} className="text-[#64748b]" />
           <span>{post.views}</span>
         </div>
       </td>
@@ -68,7 +68,7 @@ export function PostTableRow({ post, onToggleStatus, onDelete }: PostTableRowPro
 
           <button
             onClick={() => onDelete(post.id)}
-            className="p-2 rounded-xl text-gray-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+            className="p-2 rounded-xl text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors"
             title="Excluir Postagem"
           >
             <Trash2 size={16} />

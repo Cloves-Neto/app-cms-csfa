@@ -19,7 +19,7 @@ export function SubmissionExtraInfo({ item }: { item: ContactSubmission }) {
       {item.extraData && (
         <div className="space-y-2">
           <h4 className="text-xs font-bold text-[#0f1e36] uppercase tracking-wider">Informações Adicionais</h4>
-          <div className="bg-blue-50/50 border border-blue-100 p-4 rounded-2xl text-xs space-y-2">
+          <div className="bg-blue-50/50 border border-blue-100 p-4 rounded-lg text-xs space-y-2">
             {extra.studentName && (
               <div className="flex justify-between">
                 <span className="text-gray-500">Nome do Aluno:</span>
@@ -61,7 +61,7 @@ export function SubmissionExtraInfo({ item }: { item: ContactSubmission }) {
       )}
 
       {item.history && item.history.length > 0 && (
-        <div className="space-y-3 pt-4 border-t border-gray-100">
+        <div className="space-y-3 pt-4 border-t border-[#e2e8f0]">
           <h4 className="text-xs font-bold text-[#0f1e36] uppercase tracking-wider">Histórico de Atendimento</h4>
           <div className="space-y-4">
             {item.history.map((hist, idx) => (
@@ -72,9 +72,9 @@ export function SubmissionExtraInfo({ item }: { item: ContactSubmission }) {
                 </div>
                 <div className="pb-1">
                   <div className="text-xs font-bold text-[#0f1e36]">
-                    {hist.userName} <span className="text-gray-400 font-normal">({hist.userRole})</span>
+                    {hist.userName} <span className="text-[#64748b] font-normal">({hist.userRole})</span>
                   </div>
-                  <div className="text-[10px] text-gray-400 font-medium">
+                  <div className="text-[11px] text-[#64748b] font-medium">
                     {new Date(hist.createdAt).toLocaleString("pt-BR")}
                   </div>
                   <div className="mt-1 flex items-center gap-2">
@@ -91,14 +91,14 @@ export function SubmissionExtraInfo({ item }: { item: ContactSubmission }) {
       {item.message && (
         <div className="space-y-1.5">
           <h4 className="text-xs font-bold text-[#0f1e36] uppercase tracking-wider">Mensagem / Observação</h4>
-          <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 text-xs text-gray-700 whitespace-pre-line leading-relaxed">
+          <div className="p-4 rounded-lg bg-gray-50 border border-[#e2e8f0] text-xs text-gray-700 whitespace-pre-line leading-relaxed">
             {item.message}
           </div>
         </div>
       )}
 
       {item.attachmentUrl && (
-        <div className="p-3 bg-purple-50 border border-purple-200 rounded-2xl flex items-center justify-between">
+        <div className="p-3 bg-purple-50 border border-purple-200 rounded-lg flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold text-purple-900">
             <FileText size={16} className="text-purple-600" />
             <span>Currículo / Anexo</span>

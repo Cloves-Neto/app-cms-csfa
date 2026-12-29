@@ -23,7 +23,7 @@ export function Tags() {
               onFilterChange={t.setFilterStatus}
               stats={t.stats}
             />
-            <div className="flex-1 bg-white rounded-3xl border border-gray-100 shadow-xs flex flex-col justify-between overflow-hidden p-2 sm:p-4 min-h-0">
+            <div className="flex-1 bg-white rounded-xl border border-[#e2e8f0] shadow-xs flex flex-col justify-between overflow-hidden p-2 sm:p-4 min-h-0">
               <TagTable
                 tags={t.paginatedTags}
                 totalFilteredCount={t.filteredTags.length}
@@ -31,6 +31,7 @@ export function Tags() {
                 currentPage={t.currentPage}
                 itemsPerPage={t.itemsPerPage}
                 onPageChange={t.setCurrentPage}
+                onItemsPerPageChange={t.setItemsPerPage}
                 onEdit={t.openEditModal}
                 onDelete={t.handleDeleteTag}
                 onToggleStatus={t.handleToggleStatus}

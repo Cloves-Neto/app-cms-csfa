@@ -84,16 +84,16 @@ export function AgendaFormModal({
 
   return (
     <div className="fixed inset-0 bg-[#0f1e36]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-lg w-full border border-gray-100 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-xl max-w-lg w-full border border-[#e2e8f0] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+        <div className="p-6 border-b border-[#e2e8f0] flex items-center justify-between bg-gray-50/50">
           <div>
             <h2 className="text-base font-black text-[#0f1e36]">Novo Evento Escolar</h2>
             <p className="text-xs text-gray-500">Adicione uma atividade à agenda.</p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+            className="p-2 rounded-full text-[#64748b] hover:text-gray-600 hover:bg-gray-100"
           >
             <X size={18} />
           </button>
@@ -184,7 +184,7 @@ export function AgendaFormModal({
                 <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                   Descrição / Pauta (Opcional)
                 </label>
-                <span className={`text-[10px] font-bold ${description.length >= 500 ? 'text-red-500' : 'text-gray-400'}`}>
+                <span className={`text-[11px] font-bold ${description.length >= 500 ? 'text-red-500' : 'text-[#64748b]'}`}>
                   {description.length} / 500
                 </span>
               </div>
@@ -198,7 +198,7 @@ export function AgendaFormModal({
               />
             </div>
 
-            <div className="pt-3 border-t border-gray-100 flex items-center justify-end gap-2">
+            <div className="pt-3 border-t border-[#e2e8f0] flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={onClose}

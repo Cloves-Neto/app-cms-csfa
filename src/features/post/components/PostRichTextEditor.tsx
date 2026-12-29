@@ -106,7 +106,7 @@ export function PostRichTextEditor({ value, onChange }: PostRichTextEditorProps)
       </div>
 
       {viewMode !== "preview" && (
-        <div className="flex flex-wrap items-center gap-1 p-2 rounded-2xl bg-gray-50 border border-gray-200">
+        <div className="flex flex-wrap items-center gap-1 p-2 rounded-lg bg-gray-50 border border-gray-200">
           {toolbarActions.map((action) => {
             const IconComp = action.icon;
             return (
@@ -134,13 +134,13 @@ export function PostRichTextEditor({ value, onChange }: PostRichTextEditorProps)
             placeholder="Use os botões acima para formatar ou escreva seu texto em HTML..."
             rows={13}
             required
-            className="w-full text-xs p-4 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] leading-relaxed font-mono text-[#0f1e36] bg-white"
+            className="w-full text-xs p-4 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] leading-relaxed font-mono text-[#0f1e36] bg-white"
           />
         )}
 
         {viewMode !== "edit" && (
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 min-h-[18rem] max-h-[26rem] overflow-y-auto">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2 pb-1.5 border-b border-gray-100">
+          <div className="rounded-lg border border-gray-200 bg-white p-4 min-h-[18rem] max-h-[26rem] overflow-y-auto">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748b] mb-2 pb-1.5 border-b border-[#e2e8f0]">
               Pré-visualização do Artigo
             </div>
             {previewHtml.trim() ? (
@@ -149,7 +149,7 @@ export function PostRichTextEditor({ value, onChange }: PostRichTextEditorProps)
                 dangerouslySetInnerHTML={{ __html: previewHtml }}
               />
             ) : (
-              <p className="text-xs text-gray-400 italic py-8 text-center">
+              <p className="text-xs text-[#64748b] italic py-8 text-center">
                 O preview do seu artigo aparecerá aqui em tempo real.
               </p>
             )}

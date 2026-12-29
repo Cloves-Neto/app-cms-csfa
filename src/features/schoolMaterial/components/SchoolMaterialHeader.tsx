@@ -10,7 +10,7 @@ export function SchoolMaterialHeader({ onImportCsvClick, onNewMaterialClick }: S
   return (
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 w-full">
       <div className="flex items-center gap-4">
-        <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center border border-gray-100 shadow-xs text-[#44abff]">
+        <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center border border-[#e2e8f0] shadow-xs text-[#44abff]">
           <BookOpen size={24} strokeWidth={1.5} />
         </div>
         <div>

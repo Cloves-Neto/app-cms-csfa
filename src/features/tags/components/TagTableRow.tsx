@@ -22,7 +22,7 @@ export function TagTableRow({ tag, onEdit, onDelete, onToggleStatus }: TagTableR
       {/* Slug */}
       <td className="py-3.5 px-4 text-xs font-mono text-gray-500">
         <span className="flex items-center gap-1">
-          <Hash size={12} className="text-gray-400" />
+          <Hash size={12} className="text-[#64748b]" />
           {tag.slug}
         </span>
       </td>
@@ -66,7 +66,7 @@ export function TagTableRow({ tag, onEdit, onDelete, onToggleStatus }: TagTableR
           </button>
           <button
             onClick={() => onDelete(tag.id)}
-            className="p-1.5 rounded-xl text-gray-400 hover:text-rose-600 hover:bg-rose-50"
+            className="p-1.5 rounded-xl text-[#64748b] hover:text-rose-600 hover:bg-rose-50"
             title="Excluir Tag"
           >
             <Trash2 size={15} />

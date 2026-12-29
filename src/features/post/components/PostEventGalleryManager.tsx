@@ -29,7 +29,7 @@ export function PostEventGalleryManager({
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-sky-200 bg-sky-50/50 space-y-4">
+    <div className="p-5 rounded-lg border border-sky-200 bg-sky-50/50 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-xs font-black text-[#0f1e36]">
@@ -91,7 +91,7 @@ export function PostEventGalleryManager({
           {selectedAlbum.photos.map((photo) => (
             <div
               key={photo.id}
-              className="bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col"
+              className="bg-white rounded-lg border border-gray-200 overflow-hidden flex flex-col"
             >
               <div className="relative h-24 bg-gray-100">
                 <img
@@ -118,7 +118,7 @@ export function PostEventGalleryManager({
                     }
                   }}
                   placeholder="Legenda da foto..."
-                  className="w-full text-[11px] px-2 py-1 rounded-lg border border-gray-100 focus:outline-none focus:border-[#44abff] text-[#0f1e36]"
+                  className="w-full text-[11px] px-2 py-1 rounded-lg border border-[#e2e8f0] focus:outline-none focus:border-[#44abff] text-[#0f1e36]"
                 />
               </div>
             </div>

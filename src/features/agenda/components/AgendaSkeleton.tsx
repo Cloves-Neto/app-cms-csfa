@@ -7,7 +7,7 @@ export function AgendaSkeleton() {
   return (
     <div className="flex-1 min-h-0 flex flex-col justify-between overflow-hidden animate-pulse">
       {/* Month Navigation Skeleton */}
-      <div className="flex items-center justify-between pb-3 border-b border-gray-100 shrink-0">
+      <div className="flex items-center justify-between pb-3 border-b border-[#e2e8f0] shrink-0">
         <div className="h-6 w-32 bg-gray-200 rounded-md" />
 
         <div className="flex items-center gap-1">
@@ -34,7 +34,7 @@ export function AgendaSkeleton() {
         {SKELETON_DAYS.map((_, idx) => (
           <div
             key={idx}
-            className="p-2 rounded-2xl border border-gray-100 bg-gray-50 flex flex-col justify-between text-left min-h-14 sm:min-h-18"
+            className="p-2 rounded-lg border border-[#e2e8f0] bg-gray-50 flex flex-col justify-between text-left min-h-14 sm:min-h-18"
           >
             <div className="h-3 w-4 bg-gray-200 rounded-md" />
             <div className="hidden sm:flex mt-1">

@@ -25,13 +25,13 @@ export function SchoolMaterialFormModal(props: SchoolMaterialFormModalProps) {
 
   return (
     <div className="fixed inset-0 bg-[#0f1e36]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-lg w-full border border-gray-100 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-left">
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+      <div className="bg-white rounded-xl max-w-lg w-full border border-[#e2e8f0] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-left">
+        <div className="p-6 border-b border-[#e2e8f0] flex items-center justify-between bg-gray-50/50">
           <div>
             <h2 className="text-base font-black text-[#0f1e36]">Nova Lista de Material</h2>
             <p className="text-xs text-gray-500">Cadastre individualmente uma lista de material escolar.</p>
           </div>
-          <button onClick={props.onClose} className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100">
+          <button onClick={props.onClose} className="p-2 rounded-full text-[#64748b] hover:text-gray-600 hover:bg-gray-100">
             <X size={18} />
           </button>
         </div>
@@ -107,7 +107,7 @@ export function SchoolMaterialFormModal(props: SchoolMaterialFormModalProps) {
             />
           </div>
 
-          <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-2">
+          <div className="pt-4 border-t border-[#e2e8f0] flex items-center justify-end gap-2">
             <button type="button" onClick={props.onClose} className="px-4 py-2 rounded-xl text-xs font-bold text-gray-600 hover:bg-gray-100">
               Cancelar
             </button>

@@ -1,5 +1,14 @@
 import { Link } from "react-router-dom";
-import { FileText, Image as ImageIcon, Calendar, Users, ArrowUpRight, Inbox } from "lucide-react";
+import {
+  FileText,
+  LayoutTemplate,
+  Calendar,
+  Users,
+  ArrowUpRight,
+  Inbox,
+  ClipboardCheck,
+} from "lucide-react";
+import { useAuth } from "@/features/auth";
 import type { DashboardMetrics } from "../types/dashboard.types";
 
 interface DashboardSummaryCardsProps {
@@ -7,127 +16,159 @@ interface DashboardSummaryCardsProps {
 }
 
 export function DashboardSummaryCards({ metrics }: DashboardSummaryCardsProps) {
+  const { user, hasModuleAccess } = useAuth();
+  const role = (user?.role || "ADMIN").toUpperCase();
+  const hasPending = metrics.pendingSubmissions > 0;
+
+  const isProfessor = role === "PROFESSOR";
+  const canPosts = hasModuleAccess("posts", "editor");
+  const canReview = hasModuleAccess("posts", "full");
+  const canBanners = hasModuleAccess("banners", "view");
+  const canAgenda = hasModuleAccess("agenda", "view");
+  const canUsers = hasModuleAccess("users", "full");
+  const canSubmissions = hasModuleAccess("submissions", "view");
+
+  const cards = [
+    ...(canPosts
+      ? [
+          {
+            label: isProfessor ? "Minhas Postagens" : "Postagens",
+            value: metrics.totalPosts,
+            meta: isProfessor ? "No portal" : "Publicadas",
+            to: "/dashboard/posts",
+            icon: <FileText size={16} />,
+            accent: "text-[#00629e] bg-[#44abff]/10",
+            highlight: false,
+          },
+        ]
+      : []),
+    ...(canReview && role === "COORDENACAO"
+      ? [
+          {
+            label: "Revisão",
+            value: "Fila",
+            meta: "Aprovar matérias",
+            to: "/dashboard/revisao",
+            icon: <ClipboardCheck size={16} />,
+            accent: "text-[#00629e] bg-[#44abff]/10",
+            highlight: false,
+          },
+        ]
+      : []),
+    ...(canBanners && role !== "COORDENACAO"
+      ? [
+          {
+            label: "Banners",
+            value: metrics.activeBanners,
+            meta: "Ativos",
+            to: "/dashboard/banners",
+            icon: <LayoutTemplate size={16} />,
+            accent: "text-emerald-700 bg-emerald-50",
+            highlight: false,
+          },
+        ]
+      : []),
+    ...(canAgenda || isProfessor
+      ? [
+          {
+            label: "Eventos",
+            value: metrics.upcomingEventsCount,
+            meta: "Agenda escolar",
+            to: canAgenda ? "/dashboard/agenda" : undefined,
+            icon: <Calendar size={16} />,
+            accent: "text-[#0f1e36] bg-slate-100",
+            highlight: false,
+          },
+        ]
+      : []),
+    ...(canUsers
+      ? [
+          {
+            label: "Usuários",
+            value: metrics.activeUsers,
+            meta: "Com acesso",
+            to: "/dashboard/usuarios",
+            icon: <Users size={16} />,
+            accent: "text-[#0f1e36] bg-slate-100",
+            highlight: false,
+          },
+        ]
+      : []),
+    ...(canSubmissions
+      ? [
+          {
+            label: "Atendimentos",
+            value: metrics.pendingSubmissions,
+            meta: hasPending ? "Ação necessária" : "Tudo em dia",
+            to: "/dashboard/atendimento",
+            icon: <Inbox size={16} />,
+            accent: hasPending ? "text-amber-700 bg-amber-50" : "text-emerald-700 bg-emerald-50",
+            highlight: hasPending,
+          },
+        ]
+      : []),
+  ];
+
+  const desktopColsClass =
+    cards.length <= 2
+      ? "min-[900px]:grid-cols-2"
+      : cards.length === 3
+        ? "min-[900px]:grid-cols-3"
+        : cards.length === 4
+          ? "min-[900px]:grid-cols-4"
+          : "min-[900px]:grid-cols-5";
+
   return (
-    <nav className="grid grid-cols-2 lg:grid-cols-5 sm:gap-4 md:gap-6 w-full h-full">
-      {/* Posts */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between group hover:border-[#44abff]/50 transition-all">
-        <div className="flex items-center justify-between">
-          <div className="w-10 h-10 rounded-2xl bg-[#44abff]/10 text-[#44abff] flex items-center justify-center border border-[#44abff]/30 shadow-xs">
-            <FileText size={18} />
-          </div>
-          <Link
-            to="/dashboard/posts"
-            className="p-1.5 rounded-xl text-gray-400 group-hover:text-[#44abff] group-hover:bg-[#44abff]/10 transition-all"
-            title="Ver Todas as Postagens"
-          >
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-        <div className="mt-3">
-          <span className="text-xl sm:text-2xl font-black text-[#0f1e36]">
-            {metrics.totalPosts}
-          </span>
-          <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mt-0.5">
-            Postagens Publicadas
-          </span>
-        </div>
-      </div>
+    <nav
+      aria-label="Indicadores principais"
+      className={`grid grid-cols-2 ${desktopColsClass} gap-2.5 w-full`}
+    >
+      {cards.map((card, idx) => {
+        const isLastOddMobile = cards.length % 2 === 1 && idx === cards.length - 1;
+        const spanClass = isLastOddMobile ? "col-span-2 min-[900px]:col-span-1" : "";
+        const cardClasses = `${spanClass} relative bg-white px-3.5 py-2.5 rounded-xl border transition-all flex flex-col justify-between gap-1.5 group ${
+          card.highlight
+            ? "border-amber-300/90 hover:border-amber-400 shadow-xs"
+            : "border-[#e2e8f0] hover:border-[#44abff]/70 shadow-[0_1px_2px_rgba(15,30,54,0.03)]"
+        }`;
 
-      {/* Banners */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between group hover:border-emerald-300 transition-all">
-        <div className="flex items-center justify-between">
-          <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200 shadow-xs">
-            <ImageIcon size={18} />
-          </div>
-          <Link
-            to="/dashboard/banners"
-            className="p-1.5 rounded-xl text-gray-400 group-hover:text-emerald-600 group-hover:bg-emerald-50 transition-all"
-            title="Gerenciar Banners"
-          >
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-        <div className="mt-3">
-          <span className="text-xl sm:text-2xl font-black text-emerald-700">
-            {metrics.activeBanners}
-          </span>
-          <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider block mt-0.5">
-            Banners Ativos na Home
-          </span>
-        </div>
-      </div>
+        const inner = (
+          <>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[#64748b] truncate">{card.label}</span>
+              <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${card.accent}`}>
+                {card.icon}
+              </div>
+            </div>
 
-      {/* Agenda */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between group hover:border-purple-300 transition-all">
-        <div className="flex items-center justify-between">
-          <div className="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-200 shadow-xs">
-            <Calendar size={18} />
-          </div>
-          <Link
-            to="/dashboard/agenda"
-            className="p-1.5 rounded-xl text-gray-400 group-hover:text-purple-600 group-hover:bg-purple-50 transition-all"
-            title="Ver Calendário Escolar"
-          >
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-        <div className="mt-3">
-          <span className="text-xl sm:text-2xl font-black text-purple-700">
-            {metrics.upcomingEventsCount}
-          </span>
-          <span className="text-[10px] font-bold text-purple-600 uppercase tracking-wider block mt-0.5">
-            Eventos Programados
-          </span>
-        </div>
-      </div>
+            <div className="flex items-baseline justify-between gap-1.5">
+              <span className="text-xl font-bold tracking-tight text-[#0f1e36] tabular-nums leading-none">
+                {card.value}
+              </span>
+              <span
+                className={`text-[11px] font-medium flex items-center gap-0.5 truncate ${
+                  card.highlight ? "text-amber-700" : "text-[#64748b] group-hover:text-[#0f1e36]"
+                }`}
+              >
+                <span className="truncate">{card.meta}</span>
+                {card.to && (
+                  <ArrowUpRight size={11} className="shrink-0 opacity-60 group-hover:opacity-100" />
+                )}
+              </span>
+            </div>
+          </>
+        );
 
-      {/* Users */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between group hover:border-blue-300 transition-all">
-        <div className="flex items-center justify-between">
-          <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200 shadow-xs">
-            <Users size={18} />
-          </div>
-          <Link
-            to="/dashboard/usuarios"
-            className="p-1.5 rounded-xl text-gray-400 group-hover:text-blue-600 group-hover:bg-blue-50 transition-all"
-            title="Gerenciar Usuários"
-          >
-            <ArrowUpRight size={16} />
+        return card.to ? (
+          <Link key={card.label} to={card.to} className={cardClasses}>
+            {inner}
           </Link>
-        </div>
-        <div className="mt-3">
-          <span className="text-xl sm:text-2xl font-black text-blue-700">
-            {metrics.activeUsers}
-          </span>
-          <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider block mt-0.5">
-            Usuários com Acesso
-          </span>
-        </div>
-      </div>
-
-      {/* Atendimentos Pendentes */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between group hover:border-amber-300 transition-all">
-        <div className="flex items-center justify-between">
-          <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200 shadow-xs">
-            <Inbox size={18} />
+        ) : (
+          <div key={card.label} className={cardClasses}>
+            {inner}
           </div>
-          <Link
-            to="/dashboard/atendimento"
-            className="p-1.5 rounded-xl text-gray-400 group-hover:text-amber-600 group-hover:bg-amber-50 transition-all"
-            title="Ver Atendimentos"
-          >
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-        <div className="mt-3">
-          <span className={`text-xl sm:text-2xl font-black ${metrics.pendingSubmissions > 0 ? "text-amber-600" : "text-amber-700"}`}>
-            {metrics.pendingSubmissions}
-          </span>
-          <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider block mt-0.5">
-            Leads Pendentes
-          </span>
-        </div>
-      </div>
+        );
+      })}
     </nav>
   );
 }

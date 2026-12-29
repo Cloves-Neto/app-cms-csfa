@@ -14,7 +14,7 @@ interface SubmissionListProps {
 
 export function SubmissionList({ submissions, isLoading, onOpenDetail, onDelete }: SubmissionListProps) {
   return (
-    <div className="flex-1 bg-white rounded-3xl border border-gray-100 shadow-xs overflow-hidden flex flex-col min-h-0">
+    <div className="flex-1 bg-white rounded-xl border border-[#e2e8f0] shadow-xs overflow-hidden flex flex-col min-h-0">
       {isLoading ? (
         <div className="pt-2">
           <TableSkeleton rows={7} />

@@ -17,12 +17,12 @@ export function NotificationHeader() {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-2xl bg-[#0f1e36] text-white flex items-center justify-center">
+        <div className="w-10 h-10 rounded-lg bg-[#0f1e36] text-white flex items-center justify-center">
           <Bell size={20} className="text-[#44abff]" />
         </div>
         <div>
           <h2 className="text-lg font-black text-[#0f1e36] tracking-tight">Central de Notificações</h2>
-          <p className="text-xs text-gray-400 font-medium">Comunicação e avisos institucionais</p>
+          <p className="text-xs text-[#64748b] font-medium">Comunicação e avisos institucionais</p>
         </div>
       </div>
     </div>

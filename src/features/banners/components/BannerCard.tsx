@@ -11,7 +11,7 @@ interface BannerCardProps {
 
 export function BannerCard({ banner, onEdit, onDelete, onToggleStatus, onReorder }: BannerCardProps) {
   return (
-    <div className="bg-white rounded-3xl border border-gray-200/80 shadow-xs overflow-hidden flex flex-col justify-between hover:shadow-md transition-all group">
+    <div className="bg-white rounded-xl border border-gray-200/80 shadow-xs overflow-hidden flex flex-col justify-between hover:shadow-md transition-all group">
       {/* Image Container with Badges */}
       <div className="relative aspect-16/8 overflow-hidden bg-gray-100">
         <img
@@ -64,18 +64,18 @@ export function BannerCard({ banner, onEdit, onDelete, onToggleStatus, onReorder
         </div>
 
         {/* Card Footer Actions */}
-        <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
+        <div className="pt-3 border-t border-[#e2e8f0] flex items-center justify-between">
           <div className="flex items-center gap-1">
             <button
               onClick={() => onReorder(banner.id, "up")}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-[#0f1e36] hover:bg-gray-100 transition-colors"
+              className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f1e36] hover:bg-gray-100 transition-colors"
               title="Mover para cima"
             >
               <ArrowUp size={14} />
             </button>
             <button
               onClick={() => onReorder(banner.id, "down")}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-[#0f1e36] hover:bg-gray-100 transition-colors"
+              className="p-1.5 rounded-lg text-[#64748b] hover:text-[#0f1e36] hover:bg-gray-100 transition-colors"
               title="Mover para baixo"
             >
               <ArrowDown size={14} />
@@ -92,7 +92,7 @@ export function BannerCard({ banner, onEdit, onDelete, onToggleStatus, onReorder
             </button>
             <button
               onClick={() => onDelete(banner.id)}
-              className="p-1.5 rounded-xl text-gray-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+              className="p-1.5 rounded-xl text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors"
               title="Excluir Banner"
             >
               <Trash2 size={15} />

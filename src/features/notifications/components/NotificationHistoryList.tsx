@@ -31,11 +31,11 @@ export function NotificationHistoryList({
   return (
     <div className="space-y-3 text-left">
       {history.map((item) => (
-        <div key={item.id} className="p-4 rounded-2xl border border-gray-100 bg-gray-50/50 space-y-1">
+        <div key={item.id} className="p-4 rounded-lg border border-[#e2e8f0] bg-gray-50/50 space-y-1">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-[#0f1e36]">{item.title}</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-600">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-600">
                 {item.isGlobal
                   ? "Destino: Todos"
                   : item.targetRoles && item.targetRoles.length > 0
@@ -46,7 +46,7 @@ export function NotificationHistoryList({
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-[10px] text-gray-400">
+              <span className="text-[11px] text-[#64748b]">
                 {new Date(item.createdAt).toLocaleDateString("pt-BR")}
               </span>
               <div className="flex items-center gap-2">
@@ -61,7 +61,7 @@ export function NotificationHistoryList({
           </div>
           <p className="text-xs text-gray-600 leading-relaxed">{item.message}</p>
           {item.attachmentUrl && (
-            <div className="mt-2 text-[10px] text-blue-500 font-bold">📎 Anexo ({item.attachmentType})</div>
+            <div className="mt-2 text-[11px] text-blue-500 font-bold">📎 Anexo ({item.attachmentType})</div>
           )}
         </div>
       ))}

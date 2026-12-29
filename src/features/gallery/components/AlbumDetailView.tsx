@@ -30,7 +30,7 @@ export function AlbumDetailView({
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-gray-100 p-4 sm:p-6 w-full h-full overflow-y-auto space-y-5 text-left">
+    <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 sm:p-6 w-full h-full overflow-y-auto space-y-5 text-left">
       {/* Zona de Upload Múltiplo (Drag & Drop + Seleção) */}
       <label
         onDragOver={(e) => {
@@ -39,7 +39,7 @@ export function AlbumDetailView({
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed transition-colors cursor-pointer ${
+        className={`flex flex-col items-center justify-center gap-2 p-6 rounded-lg border-2 border-dashed transition-colors cursor-pointer ${
           isDragging
             ? "border-[#44abff] bg-sky-50"
             : "border-gray-200 bg-gray-50/70 hover:border-[#44abff]"
@@ -58,7 +58,7 @@ export function AlbumDetailView({
             <span className="text-xs font-bold text-[#0f1e36]">
               Arraste várias imagens aqui ou clique para selecionar de uma vez
             </span>
-            <span className="text-[11px] text-gray-400">
+            <span className="text-[11px] text-[#64748b]">
               Suporta JPG, PNG e WebP (envio em lote automático)
             </span>
           </>
@@ -80,7 +80,7 @@ export function AlbumDetailView({
 
       {/* Grade de fotos do álbum */}
       {album.photos.length === 0 ? (
-        <p className="py-12 text-center text-xs text-gray-400">
+        <p className="py-12 text-center text-xs text-[#64748b]">
           Este álbum ainda não possui fotos. Selecione várias imagens acima para começar.
         </p>
       ) : (
@@ -90,7 +90,7 @@ export function AlbumDetailView({
             return (
               <div
                 key={photo.id}
-                className="group rounded-2xl border border-gray-200 overflow-hidden bg-white flex flex-col"
+                className="group rounded-lg border border-gray-200 overflow-hidden bg-white flex flex-col"
               >
                 <div className="relative aspect-[4/3] bg-gray-100">
                   <img
@@ -103,7 +103,7 @@ export function AlbumDetailView({
                       type="button"
                       onClick={() => onSetCover(album.id, photo.url)}
                       title="Definir como capa do álbum"
-                      className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-xs cursor-pointer ${
+                      className={`px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 shadow-xs cursor-pointer ${
                         isCover
                           ? "bg-[#44abff] text-white"
                           : "bg-white/90 text-gray-700 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -133,7 +133,7 @@ export function AlbumDetailView({
                       }
                     }}
                     placeholder="Adicionar legenda..."
-                    className="w-full text-[11px] px-2.5 py-1.5 rounded-lg border border-gray-100 focus:border-[#44abff] focus:outline-none text-[#0f1e36]"
+                    className="w-full text-[11px] px-2.5 py-1.5 rounded-lg border border-[#e2e8f0] focus:border-[#44abff] focus:outline-none text-[#0f1e36]"
                   />
                 </div>
               </div>

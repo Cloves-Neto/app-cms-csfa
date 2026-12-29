@@ -36,7 +36,7 @@ export function NotificationSendForm(props: NotificationSendFormProps) {
   return (
     <form onSubmit={props.onSubmit} className="max-w-2xl mx-auto space-y-4 text-left">
       {props.statusMessage && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-2xl font-bold">
+        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-lg font-bold">
           {props.statusMessage}
         </div>
       )}
@@ -76,7 +76,7 @@ export function NotificationSendForm(props: NotificationSendFormProps) {
           onChange={(e) => props.onTitleChange(e.target.value)}
           placeholder="Ex: Reunião Pedagógica Geral do Trimestre"
           required
-          className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36]"
+          className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36]"
         />
       </div>
 
@@ -88,7 +88,7 @@ export function NotificationSendForm(props: NotificationSendFormProps) {
           placeholder="Digite o conteúdo detalhado da notificação..."
           rows={4}
           required
-          className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36]"
+          className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36]"
         />
       </div>
 
@@ -100,7 +100,7 @@ export function NotificationSendForm(props: NotificationSendFormProps) {
           value={props.actionUrl}
           onChange={(e) => props.onActionUrlChange(e.target.value)}
           placeholder="Ex: https://csfa.edu.br/documento"
-          className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36]"
+          className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36]"
         />
       </div>
 
@@ -111,7 +111,7 @@ export function NotificationSendForm(props: NotificationSendFormProps) {
           id="attachmentFile"
           accept="image/*,.pdf,.doc,.docx"
           onChange={(e) => props.onAttachmentChange(e.target.files?.[0] || null)}
-          className="w-full text-xs p-2 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36] bg-white file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#44abff]/10 file:text-[#44abff] hover:file:bg-[#44abff]/20"
+          className="w-full text-xs p-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36] bg-white file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#44abff]/10 file:text-[#44abff] hover:file:bg-[#44abff]/20"
         />
       </div>
 
@@ -119,7 +119,7 @@ export function NotificationSendForm(props: NotificationSendFormProps) {
         <button
           type="submit"
           disabled={props.isSending}
-          className="px-6 py-2.5 rounded-2xl bg-[#0f1e36] text-white font-bold text-xs hover:bg-[#0f1e36]/90 transition-all shadow-md flex items-center gap-2"
+          className="px-6 py-2.5 rounded-lg bg-[#0f1e36] text-white font-bold text-xs hover:bg-[#0f1e36]/90 transition-all shadow-md flex items-center gap-2"
         >
           <Send size={14} className="text-[#44abff]" />
           {props.isSending ? "Enviando..." : "Disparar Notificação"}

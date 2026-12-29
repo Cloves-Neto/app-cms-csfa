@@ -27,14 +27,14 @@ export function BannerTableRow({
           <div className="flex flex-col">
             <button
               onClick={() => onReorder(banner.id, "up")}
-              className="text-gray-400 hover:text-[#0f1e36]"
+              className="text-[#64748b] hover:text-[#0f1e36]"
               title="Subir"
             >
               <ArrowUp size={11} />
             </button>
             <button
               onClick={() => onReorder(banner.id, "down")}
-              className="text-gray-400 hover:text-[#0f1e36]"
+              className="text-[#64748b] hover:text-[#0f1e36]"
               title="Descer"
             >
               <ArrowDown size={11} />
@@ -103,7 +103,7 @@ export function BannerTableRow({
           </button>
           <button
             onClick={() => onDelete(banner.id)}
-            className="p-1.5 rounded-xl text-gray-400 hover:text-rose-600 hover:bg-rose-50"
+            className="p-1.5 rounded-xl text-[#64748b] hover:text-rose-600 hover:bg-rose-50"
             title="Excluir Banner"
           >
             <Trash2 size={15} />

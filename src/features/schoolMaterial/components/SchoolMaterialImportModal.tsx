@@ -96,11 +96,11 @@ export function SchoolMaterialImportModal({ isOpen, onClose, onImportSuccess }: 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-      <div className="bg-white w-full max-w-lg rounded-3xl border border-gray-100 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white w-full max-w-lg rounded-xl border border-[#e2e8f0] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#e2e8f0]">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#44abff]/15 flex items-center justify-center text-[#44abff]">
+            <div className="w-10 h-10 rounded-lg bg-[#44abff]/15 flex items-center justify-center text-[#44abff]">
               <FileSpreadsheet size={20} />
             </div>
             <div>
@@ -114,7 +114,7 @@ export function SchoolMaterialImportModal({ isOpen, onClose, onImportSuccess }: 
             type="button"
             onClick={handleClose}
             disabled={isLoading}
-            className="text-gray-400 hover:text-gray-600 p-1.5 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
+            className="text-[#64748b] hover:text-gray-600 p-1.5 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -123,7 +123,7 @@ export function SchoolMaterialImportModal({ isOpen, onClose, onImportSuccess }: 
         {/* Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto">
           {/* Card de Download do Modelo */}
-          <div className="p-3.5 bg-blue-50/70 border border-blue-100 rounded-2xl flex items-center justify-between gap-3">
+          <div className="p-3.5 bg-blue-50/70 border border-blue-100 rounded-lg flex items-center justify-between gap-3">
             <div className="text-xs text-blue-900">
               <p className="font-bold">Ainda não tem a planilha preenchida?</p>
               <p className="text-blue-700/80 text-[11px] mt-0.5">
@@ -146,7 +146,7 @@ export function SchoolMaterialImportModal({ isOpen, onClose, onImportSuccess }: 
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
+            className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
               isDragging
                 ? "border-[#44abff] bg-[#44abff]/5"
                 : selectedFile
@@ -164,7 +164,7 @@ export function SchoolMaterialImportModal({ isOpen, onClose, onImportSuccess }: 
 
             {selectedFile ? (
               <>
-                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
                   <FileSpreadsheet size={24} />
                 </div>
                 <div>
@@ -177,14 +177,14 @@ export function SchoolMaterialImportModal({ isOpen, onClose, onImportSuccess }: 
               </>
             ) : (
               <>
-                <div className="w-12 h-12 rounded-2xl bg-[#0f1e36]/5 text-[#0f1e36] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg bg-[#0f1e36]/5 text-[#0f1e36] flex items-center justify-center">
                   <UploadCloud size={24} className="text-[#44abff]" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-gray-800">Arraste o arquivo CSV aqui</p>
                   <p className="text-xs text-gray-500 mt-0.5">ou clique para selecionar do seu computador</p>
                 </div>
-                <span className="text-[11px] text-gray-400 font-medium">
+                <span className="text-[11px] text-[#64748b] font-medium">
                   Suporta arquivos .CSV de até 150MB
                 </span>
               </>
@@ -201,7 +201,7 @@ export function SchoolMaterialImportModal({ isOpen, onClose, onImportSuccess }: 
 
           {/* Feedback de Sucesso */}
           {result && (
-            <div className="p-4 bg-emerald-50 text-emerald-800 text-xs rounded-2xl border border-emerald-200/80 space-y-1.5 animate-in fade-in">
+            <div className="p-4 bg-emerald-50 text-emerald-800 text-xs rounded-lg border border-emerald-200/80 space-y-1.5 animate-in fade-in">
               <div className="flex items-center gap-2 font-bold text-emerald-900 text-sm">
                 <CheckCircle2 size={18} className="text-emerald-600" />
                 <span>Importação Concluída com Sucesso!</span>

@@ -60,7 +60,7 @@ export function NotificationTargetSelector({
         <select
           value={targetUserId}
           onChange={(e) => onTargetUserChange(e.target.value)}
-          className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] bg-white text-[#0f1e36]"
+          className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] bg-white text-[#0f1e36]"
         >
           <option value="">Nenhum (usar regras acima)</option>
           {usersList.map((u) => (

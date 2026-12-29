@@ -20,10 +20,10 @@ export function ReviewPreviewModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0f1e36]/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gray-100 animate-in fade-in zoom-in duration-200 text-left overflow-hidden">
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+      <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-[#e2e8f0] animate-in fade-in zoom-in duration-200 text-left overflow-hidden">
+        <div className="p-6 border-b border-[#e2e8f0] flex items-center justify-between bg-gray-50/50">
           <div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700">
               Pré-visualização para Revisão
             </span>
             <h3 className="font-black text-base text-[#0f1e36] mt-1">{post.title}</h3>
@@ -31,19 +31,19 @@ export function ReviewPreviewModal({
               Por <strong>{post.author}</strong> • {post.date}
             </p>
           </div>
-          <button onClick={onClose} className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100">
+          <button onClick={onClose} className="p-2 rounded-full text-[#64748b] hover:text-gray-600 hover:bg-gray-100">
             <X size={18} />
           </button>
         </div>
 
         <div className="p-6 overflow-y-auto space-y-4 flex-1">
           {post.coverImageId && (
-            <div className="rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 max-h-64">
+            <div className="rounded-lg overflow-hidden border border-gray-200 bg-gray-50 max-h-64">
               <img src={post.coverImageId} alt={post.title} className="w-full h-full object-cover" />
             </div>
           )}
           {post.excerpt && (
-            <div className="p-3.5 rounded-2xl bg-gray-50 border border-gray-100 text-xs font-semibold text-gray-600 italic">
+            <div className="p-3.5 rounded-lg bg-gray-50 border border-[#e2e8f0] text-xs font-semibold text-gray-600 italic">
               {post.excerpt}
             </div>
           )}
@@ -59,7 +59,7 @@ export function ReviewPreviewModal({
           )}
         </div>
 
-        <div className="p-4 border-t border-gray-100 flex items-center justify-end gap-2 bg-gray-50/50">
+        <div className="p-4 border-t border-[#e2e8f0] flex items-center justify-end gap-2 bg-gray-50/50">
           <button type="button" onClick={onClose} className="px-4 py-2 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100">
             Fechar
           </button>

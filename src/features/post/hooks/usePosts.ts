@@ -13,7 +13,7 @@ interface UsePostsOptions {
  */
 export function usePosts(options: UsePostsOptions = {}) {
   const service = options.service ?? postService;
-  const itemsPerPage = options.itemsPerPage ?? 5;
+  const [itemsPerPage, setItemsPerPage] = useState<number>(options.itemsPerPage ?? 5);
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -99,6 +99,11 @@ export function usePosts(options: UsePostsOptions = {}) {
     setCurrentPage(1);
   }, []);
 
+  const handleItemsPerPageChange = useCallback((count: number) => {
+    setItemsPerPage(count);
+    setCurrentPage(1);
+  }, []);
+
   const handleToggleStatus = useCallback(
     async (id: string | number) => {
       try {
@@ -138,6 +143,7 @@ export function usePosts(options: UsePostsOptions = {}) {
     refetch: loadPosts,
     handleSearchChange,
     handleFilterChange,
+    handleItemsPerPageChange,
     setCurrentPage,
     handleToggleStatus,
     handleDeletePost,

@@ -27,7 +27,7 @@ export function DayEventsDrawer({
     <div className="fixed inset-0 bg-[#0f1e36]/40 backdrop-blur-xs z-50 flex justify-end">
       <div className="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between p-6 animate-in slide-in-from-right duration-300">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-gray-100">
+        <div className="flex items-center justify-between pb-4 border-b border-[#e2e8f0]">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-[#44abff] uppercase tracking-wider">
               <Calendar size={14} />
@@ -39,7 +39,7 @@ export function DayEventsDrawer({
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+            className="p-2 rounded-full text-[#64748b] hover:text-gray-600 hover:bg-gray-100"
           >
             <X size={18} />
           </button>
@@ -61,10 +61,10 @@ export function DayEventsDrawer({
             events.map((ev) => (
               <div
                 key={ev.id}
-                className="p-4 rounded-2xl border border-gray-200/80 bg-gray-50/50 hover:bg-gray-50 transition-all space-y-2 relative group"
+                className="p-4 rounded-lg border border-gray-200/80 bg-gray-50/50 hover:bg-gray-50 transition-all space-y-2 relative group"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-[#0f1e36] text-white text-[10px] font-bold uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#0f1e36] text-white text-[11px] font-bold uppercase tracking-wider">
                     {ev.category}
                   </span>
                   <button
@@ -88,7 +88,7 @@ export function DayEventsDrawer({
                     {ev.time}
                   </span>
                   <span className="flex items-center gap-1">
-                    <MapPin size={13} className="text-gray-400" />
+                    <MapPin size={13} className="text-[#64748b]" />
                     {ev.location}
                   </span>
                 </div>
@@ -98,7 +98,7 @@ export function DayEventsDrawer({
         </div>
 
         {/* Footer */}
-        <div className="pt-4 border-t border-gray-100">
+        <div className="pt-4 border-t border-[#e2e8f0]">
           <button
             onClick={onClose}
             className="w-full bg-[#0f1e36] text-white py-2.5 rounded-xl text-xs font-bold hover:bg-[#0f1e36]/90 transition-colors"

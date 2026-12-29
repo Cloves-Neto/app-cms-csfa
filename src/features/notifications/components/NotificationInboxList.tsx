@@ -28,9 +28,9 @@ export function NotificationInboxList({ notifications, isLoading, onSelect }: No
         <div
           key={item.id}
           onClick={() => onSelect(item)}
-          className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 text-left group ${
+          className={`p-4 rounded-lg border transition-all cursor-pointer flex items-start gap-3.5 text-left group ${
             item.isRead
-              ? "bg-white border-gray-100 text-gray-600 hover:border-gray-200"
+              ? "bg-white border-[#e2e8f0] text-gray-600 hover:border-gray-200"
               : "bg-blue-50/40 border-[#44abff]/30 text-[#0f1e36] hover:bg-blue-50 hover:shadow-xs"
           }`}
         >
@@ -41,7 +41,7 @@ export function NotificationInboxList({ notifications, isLoading, onSelect }: No
                 {item.sender.lastName ? item.sender.lastName.charAt(0) : ""}
               </div>
             ) : (
-              <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+              <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-[#64748b]">
                 {getNotificationTypeIcon(item.type)}
               </div>
             )}
@@ -54,7 +54,7 @@ export function NotificationInboxList({ notifications, isLoading, onSelect }: No
               <span className="text-[11px] font-bold text-gray-700">
                 {item.sender?.firstName ? `${item.sender.firstName} ${item.sender.lastName || ""}` : "Sistema CSFA"}
               </span>
-              <span className="text-[10px] text-gray-400">
+              <span className="text-[11px] text-[#64748b]">
                 • {new Date(item.createdAt).toLocaleDateString("pt-BR")}
               </span>
             </div>

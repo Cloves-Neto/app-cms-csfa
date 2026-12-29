@@ -31,14 +31,14 @@ export function SubmissionRow({ item, onOpen, onDelete }: SubmissionRowProps) {
               </span>
             )}
           </div>
-          <div className="flex items-center gap-3 text-[11px] text-gray-400 flex-wrap">
+          <div className="flex items-center gap-3 text-[11px] text-[#64748b] flex-wrap">
             <span className="flex items-center gap-1">
-              <Phone size={11} className="text-gray-400" />
+              <Phone size={11} className="text-[#64748b]" />
               {item.phone}
             </span>
             <span>•</span>
             <span className="flex items-center gap-1">
-              <Mail size={11} className="text-gray-400" />
+              <Mail size={11} className="text-[#64748b]" />
               {item.email}
             </span>
             {extra.studentName && (
@@ -90,7 +90,7 @@ export function SubmissionRow({ item, onOpen, onDelete }: SubmissionRowProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="p-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors flex items-center gap-1 text-[10px] font-bold"
+              className="p-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors flex items-center gap-1 text-[11px] font-bold"
               title={`Abrir ${extra.linkType}`}
             >
               <ExternalLink size={14} />
@@ -107,25 +107,25 @@ export function SubmissionRow({ item, onOpen, onDelete }: SubmissionRowProps) {
           <div className="relative group/menu">
             <button
               onClick={(e) => e.stopPropagation()}
-              className="p-2 rounded-xl text-gray-400 hover:bg-gray-50 hover:text-[#0f1e36] transition-colors"
+              className="p-2 rounded-xl text-[#64748b] hover:bg-gray-50 hover:text-[#0f1e36] transition-colors"
               title="Ver Histórico Rápido"
             >
               <MoreVertical size={14} />
             </button>
             <div
-              className="absolute right-0 top-full mt-1 w-64 bg-white border border-gray-100 rounded-2xl shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible transition-all z-10 p-3 flex flex-col gap-2 cursor-default"
+              className="absolute right-0 top-full mt-1 w-64 bg-white border border-[#e2e8f0] rounded-lg shadow-xl opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible transition-all z-10 p-3 flex flex-col gap-2 cursor-default"
               onClick={(e) => e.stopPropagation()}
             >
-              <h5 className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Histórico Rápido</h5>
+              <h5 className="text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1">Histórico Rápido</h5>
               {item.history && item.history.length > 0 ? (
                 <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                   {item.history.slice(0, 3).map((h) => (
                     <div key={h.id} className="text-left border-b border-gray-50 pb-2 last:border-0 last:pb-0">
                       <div className="flex items-center justify-between mb-0.5">
                         <p className="text-[11px] font-bold text-[#0f1e36] truncate">{h.userName}</p>
-                        <span className="text-[9px] text-gray-400">{new Date(h.createdAt).toLocaleDateString("pt-BR")}</span>
+                        <span className="text-[9px] text-[#64748b]">{new Date(h.createdAt).toLocaleDateString("pt-BR")}</span>
                       </div>
-                      <p className="text-[10px] text-gray-500 italic line-clamp-2">{h.note || "Sem anotação"}</p>
+                      <p className="text-[11px] text-gray-500 italic line-clamp-2">{h.note || "Sem anotação"}</p>
                       <div className="mt-1">
                         <SubmissionStatusBadge status={h.status} />
                       </div>
@@ -133,7 +133,7 @@ export function SubmissionRow({ item, onOpen, onDelete }: SubmissionRowProps) {
                   ))}
                 </div>
               ) : (
-                <p className="text-[10px] text-gray-400">Nenhum histórico registrado.</p>
+                <p className="text-[11px] text-[#64748b]">Nenhum histórico registrado.</p>
               )}
             </div>
           </div>

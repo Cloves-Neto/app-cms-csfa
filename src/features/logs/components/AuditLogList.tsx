@@ -31,7 +31,7 @@ export function AuditLogList({
   onPageChange,
 }: AuditLogListProps) {
   return (
-    <div className="flex-1 bg-white rounded-3xl border border-gray-100 shadow-xs overflow-hidden flex flex-col min-h-0">
+    <div className="flex-1 bg-white rounded-xl border border-[#e2e8f0] shadow-xs overflow-hidden flex flex-col min-h-0">
       {isLoading ? (
         <div className="pt-2">
           <TableSkeleton rows={8} />
@@ -61,20 +61,20 @@ export function AuditLogList({
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badge.color}`}>
+                      <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badge.color}`}>
                         {badge.label}
                       </span>
                       <span className="text-xs font-bold text-[#0f1e36]">{log.details || log.module}</span>
                     </div>
-                    <div className="flex items-center gap-4 text-[11px] text-gray-400">
+                    <div className="flex items-center gap-4 text-[11px] text-[#64748b]">
                       <span className="flex items-center gap-1 font-medium">
                         <User size={12} />
                         {log.user ? `${log.user.firstName || log.user.email} (${log.user.role})` : "Ação de Sistema"}
                       </span>
-                      {log.ipAddress && <span className="text-[10px] text-gray-400">IP: {log.ipAddress}</span>}
+                      {log.ipAddress && <span className="text-[11px] text-[#64748b]">IP: {log.ipAddress}</span>}
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 text-[11px] text-gray-400 shrink-0 self-end sm:self-center font-medium">
+                  <div className="flex items-center gap-1 text-[11px] text-[#64748b] shrink-0 self-end sm:self-center font-medium">
                     <Clock size={12} />
                     {new Date(log.createdAt).toLocaleString("pt-BR")}
                   </div>
@@ -82,7 +82,7 @@ export function AuditLogList({
               );
             })}
           </div>
-          <div className="p-4 border-t border-gray-100 flex items-center justify-between bg-gray-50/50 shrink-0">
+          <div className="p-4 border-t border-[#e2e8f0] flex items-center justify-between bg-gray-50/50 shrink-0">
             <span className="text-xs text-gray-500 font-medium">
               Página <strong>{page}</strong> de <strong>{totalPages}</strong>
             </span>

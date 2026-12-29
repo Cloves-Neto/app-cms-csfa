@@ -36,7 +36,7 @@ export function NotificationsPage() {
               searchQuery={n.searchQuery}
               onSearchChange={n.setSearchQuery}
             />
-            <div className="flex-1 bg-white rounded-3xl border border-gray-100 p-6 shadow-xs overflow-y-auto min-h-0">
+            <div className="flex-1 bg-white rounded-xl border border-[#e2e8f0] p-6 shadow-xs overflow-y-auto min-h-0">
               {n.activeTab === "INBOX" && (
                 <NotificationInboxList notifications={n.filteredNotifications} isLoading={n.isLoading} onSelect={n.handleOpenNotification} />
               )}

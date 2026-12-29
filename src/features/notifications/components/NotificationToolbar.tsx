@@ -27,7 +27,7 @@ export function NotificationToolbar({
   onSearchChange,
 }: NotificationToolbarProps) {
   return (
-    <div className="bg-white rounded-3xl border border-gray-100 p-4 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 shrink-0">
+    <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 shrink-0">
       <div className="flex items-center gap-1.5 overflow-x-auto pb-2 xl:pb-0">
         <button
           onClick={() => onTabChange("INBOX")}
@@ -37,7 +37,7 @@ export function NotificationToolbar({
         >
           Caixa de Entrada
           <span
-            className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+            className={`text-[11px] px-1.5 py-0.5 rounded-full ${
               activeTab === "INBOX" ? "bg-[#44abff] text-[#0f1e36]" : "bg-gray-200 text-gray-700"
             }`}
           >
@@ -89,7 +89,7 @@ export function NotificationToolbar({
           />
 
           <div className="relative w-full sm:w-64">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748b]" />
             <input
               type="text"
               value={searchQuery}

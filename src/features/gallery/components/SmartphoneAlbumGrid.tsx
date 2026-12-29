@@ -19,7 +19,7 @@ export function SmartphoneAlbumGrid(props: SmartphoneAlbumGridProps) {
   return (
     <div className="space-y-4 w-full h-full flex flex-col min-h-0 text-left">
       {/* Barra de filtros e busca */}
-      <div className="bg-white rounded-3xl border border-gray-100 p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+      <div className="bg-white rounded-xl border border-[#e2e8f0] p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
         <div className="flex flex-wrap items-center gap-1.5">
           {props.categories.map((cat) => (
             <button
@@ -38,7 +38,7 @@ export function SmartphoneAlbumGrid(props: SmartphoneAlbumGridProps) {
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748b]" />
           <input
             type="text"
             value={props.searchQuery}
@@ -50,9 +50,9 @@ export function SmartphoneAlbumGrid(props: SmartphoneAlbumGridProps) {
       </div>
 
       {/* Grade de Álbuns estilo Smartphone */}
-      <div className="flex-1 bg-white rounded-3xl border border-gray-100 p-4 sm:p-5 overflow-y-auto min-h-0">
+      <div className="flex-1 bg-white rounded-xl border border-[#e2e8f0] p-4 sm:p-5 overflow-y-auto min-h-0">
         {props.isLoading ? (
-          <div className="py-16 text-center text-xs text-gray-400">Carregando álbuns...</div>
+          <div className="py-16 text-center text-xs text-[#64748b]">Carregando álbuns...</div>
         ) : props.albums.length === 0 ? (
           <div className="py-16 flex flex-col items-center justify-center text-center gap-3">
             <Images size={36} className="text-gray-300" />
@@ -75,7 +75,7 @@ export function SmartphoneAlbumGrid(props: SmartphoneAlbumGridProps) {
                 <div key={album.id} className="group flex flex-col gap-2">
                   <div
                     onClick={() => props.onOpenAlbum(album.id)}
-                    className="relative aspect-square rounded-2xl overflow-hidden bg-gray-100 border border-gray-200/80 cursor-pointer shadow-xs hover:border-[#44abff] transition-all"
+                    className="relative aspect-square rounded-lg overflow-hidden bg-gray-100 border border-gray-200/80 cursor-pointer shadow-xs hover:border-[#44abff] transition-all"
                   >
                     {cover ? (
                       <img
@@ -86,12 +86,12 @@ export function SmartphoneAlbumGrid(props: SmartphoneAlbumGridProps) {
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center text-gray-300 gap-1">
                         <Images size={28} />
-                        <span className="text-[10px] font-semibold">Vazio</span>
+                        <span className="text-[11px] font-semibold">Vazio</span>
                       </div>
                     )}
 
                     {!album.published && (
-                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-gray-900/75 text-white text-[10px] font-bold flex items-center gap-1">
+                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-gray-900/75 text-white text-[11px] font-bold flex items-center gap-1">
                         <EyeOff size={10} /> Oculto
                       </span>
                     )}
@@ -118,7 +118,7 @@ export function SmartphoneAlbumGrid(props: SmartphoneAlbumGridProps) {
                       </button>
                     </div>
 
-                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white text-[10px] font-bold">
+                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white text-[11px] font-bold">
                       {album.photos.length}
                     </span>
                   </div>
@@ -131,7 +131,7 @@ export function SmartphoneAlbumGrid(props: SmartphoneAlbumGridProps) {
                     >
                       {album.title}
                     </button>
-                    <p className="text-[11px] text-gray-400">
+                    <p className="text-[11px] text-[#64748b]">
                       {album.category} • {album.photos.length} foto(s)
                     </p>
                   </div>

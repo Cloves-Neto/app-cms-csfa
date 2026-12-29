@@ -34,38 +34,38 @@ export function SubmissionDetailModal({
 
   return (
     <div className="fixed inset-0 bg-[#0f1e36]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-gray-100 space-y-6 text-left animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-4">
+      <div className="bg-white rounded-xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-[#e2e8f0] space-y-6 text-left animate-in fade-in zoom-in-95 duration-200">
+        <div className="flex items-start justify-between gap-4 border-b border-[#e2e8f0] pb-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <SubmissionTypeBadge type={selectedItem.type} />
               <SubmissionStatusBadge status={selectedItem.status} />
             </div>
             <h3 className="text-lg font-black text-[#0f1e36]">{selectedItem.name}</h3>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-[#64748b]">
               Recebido em {new Date(selectedItem.createdAt).toLocaleString("pt-BR")}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-gray-400 hover:text-[#0f1e36] hover:bg-gray-100 transition-colors"
+            className="p-2 rounded-xl text-[#64748b] hover:text-[#0f1e36] hover:bg-gray-100 transition-colors"
           >
             <X size={18} />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-gray-50 p-4 rounded-2xl border border-gray-100 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-gray-50 p-4 rounded-lg border border-[#e2e8f0] text-xs">
           <div>
-            <span className="text-gray-400 font-medium block">Telefone / WhatsApp</span>
+            <span className="text-[#64748b] font-medium block">Telefone / WhatsApp</span>
             <span className="font-bold text-[#0f1e36]">{selectedItem.phone}</span>
           </div>
           <div>
-            <span className="text-gray-400 font-medium block">E-mail</span>
+            <span className="text-[#64748b] font-medium block">E-mail</span>
             <span className="font-bold text-[#0f1e36]">{selectedItem.email}</span>
           </div>
           {selectedItem.subject && (
             <div className="sm:col-span-2">
-              <span className="text-gray-400 font-medium block">Assunto / Interesse</span>
+              <span className="text-[#64748b] font-medium block">Assunto / Interesse</span>
               <span className="font-bold text-[#0f1e36]">{selectedItem.subject}</span>
             </div>
           )}
@@ -73,7 +73,7 @@ export function SubmissionDetailModal({
 
         <SubmissionExtraInfo item={selectedItem} />
 
-        <div className="space-y-3 pt-2 border-t border-gray-100">
+        <div className="space-y-3 pt-2 border-t border-[#e2e8f0]">
           <h4 className="text-xs font-bold text-[#0f1e36] uppercase tracking-wider">
             Atualizar Status do Atendimento
           </h4>
@@ -101,25 +101,25 @@ export function SubmissionDetailModal({
               value={internalNotes}
               onChange={(e) => onInternalNotesChange(e.target.value)}
               placeholder="Registre detalhes do contato (ex: Ligado dia 15/09, agendada visita para 18/09 com a secretaria)..."
-              className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 text-[#0f1e36]"
+              className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 text-[#0f1e36]"
             />
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-gray-100">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#e2e8f0]">
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <a
               href={getWhatsAppLink(selectedItem.phone, selectedItem.name)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md"
             >
               <MessageCircle size={14} />
               Chamar no WhatsApp
             </a>
             <a
               href={`mailto:${selectedItem.email}?subject=Colégio%20São%20Francisco%20de%20Assis`}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-2xl bg-[#0f1e36] hover:bg-[#0f1e36]/90 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-[#0f1e36] hover:bg-[#0f1e36]/90 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md"
             >
               <Mail size={14} className="text-[#44abff]" />
               Responder E-mail
@@ -128,7 +128,7 @@ export function SubmissionDetailModal({
           <button
             onClick={onSaveNotes}
             disabled={isUpdating}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-[#44abff] hover:bg-[#44abff]/90 text-[#0f1e36] font-black text-xs transition-colors shadow-md shadow-[#44abff]/20 disabled:opacity-50"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[#44abff] hover:bg-[#44abff]/90 text-[#0f1e36] font-black text-xs transition-colors shadow-md shadow-[#44abff]/20 disabled:opacity-50"
           >
             {isUpdating ? "Salvando..." : "Salvar Anotações"}
           </button>

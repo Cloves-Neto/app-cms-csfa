@@ -14,52 +14,58 @@ export function DashboardHeader({ onOpenNotifyModal }: DashboardHeaderProps) {
   const canManageUsers = hasModuleAccess("users", "full");
 
   const currentDateStr = new Date().toLocaleDateString("pt-BR", {
-    weekday: "long",
     day: "numeric",
-    month: "long",
-    year: "numeric"
+    month: "short",
+    year: "numeric",
   });
-  const formattedDate = currentDateStr.charAt(0).toUpperCase() + currentDateStr.slice(1);
 
   return (
-    <nav className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 w-full h-full">
-      <div className="w-full sm:w-auto">
-        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0f1e36]">
-          Olá, {userName}! 👋
+    <nav className="flex items-center justify-between gap-3 w-full">
+      <div className="min-w-0">
+        <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#0f1e36] truncate">
+          Olá, {userName}
         </h1>
-        <p className="text-xs text-gray-500 font-normal mt-0.5">
-          {formattedDate} — Painel Geral CSFA
+        <p className="text-xs text-[#64748b] font-medium mt-0.5 truncate capitalize">
+          {currentDateStr}
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 justify-start shrink-0 w-full sm:w-auto">
+      {/* Área de clique >= 42px no mobile com gap-3 para evitar toques acidentais */}
+      <div className="flex items-center gap-3 sm:gap-2.5 shrink-0">
         {canCreatePost && (
           <Link
             to="/dashboard/posts/novo"
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-[#0f1e36] text-white text-xs font-bold hover:bg-[#0f1e36]/90 transition-all shadow-xs"
+            title="Nova Postagem"
+            aria-label="Nova Postagem"
+            className="min-h-[42px] min-w-[42px] sm:min-h-[36px] sm:min-w-0 flex items-center justify-center gap-2 px-3 sm:px-3.5 py-2 rounded-lg bg-[#0f1e36] text-white text-xs font-semibold hover:bg-[#1a3154] transition-colors shadow-xs"
           >
-            <FilePlus size={14} className="text-[#44abff]" />
-            <span>Nova Postagem</span>
+            <FilePlus size={17} className="text-[#44abff] sm:w-4 sm:h-4" />
+            <span className="hidden sm:inline">Nova Postagem</span>
           </Link>
         )}
 
         {canSendNotification && (
           <button
+            type="button"
             onClick={onOpenNotifyModal}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white border border-gray-200 text-[#0f1e36] text-xs font-bold hover:bg-gray-50 transition-all shadow-xs"
+            title="Enviar Aviso"
+            aria-label="Enviar Aviso"
+            className="min-h-[42px] min-w-[42px] sm:min-h-[36px] sm:min-w-0 flex items-center justify-center gap-2 px-3 sm:px-3.5 py-2 rounded-lg bg-white border border-[#e2e8f0] text-[#0f1e36] text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
           >
-            <BellRing size={14} className="text-[#44abff]" />
-            <span>Disparar Notificação</span>
+            <BellRing size={17} className="text-[#2993ed] sm:w-4 sm:h-4" />
+            <span className="hidden sm:inline">Aviso</span>
           </button>
         )}
 
         {canManageUsers && (
           <Link
             to="/dashboard/usuarios"
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white border border-gray-200 text-[#0f1e36] text-xs font-bold hover:bg-gray-50 transition-all shadow-xs"
+            title="Novo Usuário"
+            aria-label="Novo Usuário"
+            className="min-h-[42px] min-w-[42px] sm:min-h-[36px] sm:min-w-0 flex items-center justify-center gap-2 px-3 sm:px-3.5 py-2 rounded-lg bg-white border border-[#e2e8f0] text-[#0f1e36] text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs"
           >
-            <UserPlus size={14} className="text-[#44abff]" />
-            <span>Novo Usuário</span>
+            <UserPlus size={17} className="text-[#2993ed] sm:w-4 sm:h-4" />
+            <span className="hidden sm:inline">Usuário</span>
           </Link>
         )}
       </div>

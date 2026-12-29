@@ -25,7 +25,7 @@ export function Agenda() {
         }
         actions={<AgendaStatsCards stats={a.stats} />}
         content={
-          <div className="w-full h-full bg-white p-4 sm:p-6 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
+          <div className="w-full h-full bg-white p-4 sm:p-6 rounded-xl border border-gray-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
             {a.isLoading ? (
               <AgendaSkeleton />
             ) : (

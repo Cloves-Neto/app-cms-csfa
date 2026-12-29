@@ -74,8 +74,8 @@ export function TagFormModal({
 
   return (
     <div className="fixed inset-0 bg-[#0f1e36]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-md w-full border border-gray-100 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+      <div className="bg-white rounded-xl max-w-md w-full border border-[#e2e8f0] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
+        <div className="p-6 border-b border-[#e2e8f0] flex items-center justify-between bg-gray-50/50">
           <div>
             <h2 className="text-base font-black text-[#0f1e36]">
               {editingTag ? "Editar Categoria / Tag" : "Nova Tag de Conteúdo"}
@@ -84,7 +84,7 @@ export function TagFormModal({
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+            className="p-2 rounded-full text-[#64748b] hover:text-gray-600 hover:bg-gray-100"
           >
             <X size={18} />
           </button>
@@ -110,7 +110,7 @@ export function TagFormModal({
               Slug da URL
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748b]">
                 <Hash size={14} />
               </div>
               <input
@@ -159,7 +159,7 @@ export function TagFormModal({
             />
           </div>
 
-          <div className="pt-3 border-t border-gray-100 flex items-center justify-end gap-2">
+          <div className="pt-3 border-t border-[#e2e8f0] flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}

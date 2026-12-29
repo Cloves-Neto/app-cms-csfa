@@ -25,7 +25,7 @@ export function CalendarMonthView({
   return (
     <div className="flex-1 min-h-0 flex flex-col justify-between overflow-hidden">
       {/* Month Navigation */}
-      <div className="flex items-center justify-between pb-3 border-b border-gray-100 shrink-0">
+      <div className="flex items-center justify-between pb-3 border-b border-[#e2e8f0] shrink-0">
         <div className="flex items-center gap-2">
           <h2 className="text-base sm:text-lg font-black text-[#0f1e36]">
             {currentMonthName} {year}
@@ -51,7 +51,7 @@ export function CalendarMonthView({
       </div>
 
       {/* Weekdays Header */}
-      <div className="grid grid-cols-7 gap-1 pt-2 text-center text-[11px] font-bold text-gray-400 uppercase tracking-wider shrink-0">
+      <div className="grid grid-cols-7 gap-1 pt-2 text-center text-[11px] font-bold text-[#64748b] uppercase tracking-wider shrink-0">
         {WEEKDAYS.map((wd) => (
           <div key={wd} className="py-1">
             {wd}
@@ -69,9 +69,9 @@ export function CalendarMonthView({
               key={idx}
               onClick={() => onDayClick(day.dayNum, day.isCurrentMonth)}
               disabled={!day.isCurrentMonth}
-              className={`p-2 rounded-2xl border transition-all flex flex-col justify-between text-left min-h-14 sm:min-h-18 ${
+              className={`p-2 rounded-lg border transition-all flex flex-col justify-between text-left min-h-14 sm:min-h-18 ${
                 !day.isCurrentMonth
-                  ? "opacity-30 bg-gray-50 border-gray-100 cursor-not-allowed"
+                  ? "opacity-30 bg-gray-50 border-[#e2e8f0] cursor-not-allowed"
                   : isSelected
                   ? "border-[#44abff] bg-[#44abff]/10 ring-2 ring-[#44abff]/30 shadow-xs"
                   : day.hasEvent
@@ -86,7 +86,7 @@ export function CalendarMonthView({
                       ? "text-[#0f1e36]"
                       : day.isCurrentMonth
                       ? "text-gray-700"
-                      : "text-gray-400"
+                      : "text-[#64748b]"
                   }`}
                 >
                   {day.dayNum}
@@ -99,7 +99,7 @@ export function CalendarMonthView({
 
               {day.hasEvent && day.eventsCount && day.eventsCount > 0 && (
                 <div className="hidden sm:flex items-center gap-1 mt-1">
-                  <span className="text-[10px] font-bold text-[#44abff] bg-blue-50 px-1.5 py-0.5 rounded-md truncate max-w-full">
+                  <span className="text-[11px] font-bold text-[#44abff] bg-blue-50 px-1.5 py-0.5 rounded-md truncate max-w-full">
                     {day.eventsCount} {day.eventsCount === 1 ? "evento" : "eventos"}
                   </span>
                 </div>

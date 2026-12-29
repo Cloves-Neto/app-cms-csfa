@@ -2,14 +2,13 @@ import WrapPages from "@/layouts/WrapPages";
 import {
   usePosts,
   PostHeader,
+  PostListStats,
   PostFilters,
   PostTable,
 } from "@/features/post";
 
 /**
- * Página de Postagens & Comunicados.
- * Atua puramente como orquestradora e compositora de microcomponentes de domínio.
- * Zero acoplamento com chamadas HTTP diretas ou cálculos de estado interno.
+ * Página de Postagens & Comunicados (Alinhada ao modelo Stitch).
  */
 export function PostList() {
   const {
@@ -23,6 +22,7 @@ export function PostList() {
     itemsPerPage,
     handleSearchChange,
     handleFilterChange,
+    handleItemsPerPageChange,
     setCurrentPage,
     handleToggleStatus,
     handleDeletePost,
@@ -31,6 +31,7 @@ export function PostList() {
   return (
     <WrapPages
       header={<PostHeader />}
+      actions={<PostListStats stats={stats} />}
       content={
         <div className="space-y-4 w-full h-full flex flex-col min-h-0">
           <PostFilters
@@ -41,7 +42,7 @@ export function PostList() {
             stats={stats}
           />
 
-          <div className="flex-1 bg-white rounded-3xl border border-gray-100 shadow-xs flex flex-col justify-between overflow-hidden p-2 sm:p-4 min-h-0">
+          <div className="flex-1 bg-white rounded-xl border border-[#e2e8f0] shadow-xs flex flex-col justify-between overflow-hidden p-2 sm:p-4 min-h-0">
             <PostTable
               posts={paginatedPosts}
               totalFilteredCount={filteredPosts.length}
@@ -49,6 +50,7 @@ export function PostList() {
               currentPage={currentPage}
               itemsPerPage={itemsPerPage}
               onPageChange={setCurrentPage}
+              onItemsPerPageChange={handleItemsPerPageChange}
               onToggleStatus={handleToggleStatus}
               onDelete={handleDeletePost}
             />

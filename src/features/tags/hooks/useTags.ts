@@ -9,7 +9,7 @@ interface UseTagsOptions {
 
 export function useTags(options: UseTagsOptions = {}) {
   const service = options.service ?? tagService;
-  const itemsPerPage = options.itemsPerPage ?? 6;
+  const [itemsPerPage, setItemsPerPageState] = useState<number>(options.itemsPerPage ?? 5);
 
   const [tags, setTags] = useState<TagItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -140,6 +140,10 @@ export function useTags(options: UseTagsOptions = {}) {
       setCurrentPage(1);
     },
     setCurrentPage,
+    setItemsPerPage: (count: number) => {
+      setItemsPerPageState(count);
+      setCurrentPage(1);
+    },
     refetch: loadTags,
     openCreateModal,
     openEditModal,

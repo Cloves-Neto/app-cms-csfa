@@ -9,7 +9,7 @@ interface UseBannersOptions {
 
 export function useBanners(options: UseBannersOptions = {}) {
   const service = options.service ?? bannerService;
-  const itemsPerPage = options.itemsPerPage ?? 6;
+  const [itemsPerPage, setItemsPerPageState] = useState<number>(options.itemsPerPage ?? 5);
 
   const [banners, setBanners] = useState<Banner[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -155,6 +155,10 @@ export function useBanners(options: UseBannersOptions = {}) {
     },
     setViewMode,
     setCurrentPage,
+    setItemsPerPage: (count: number) => {
+      setItemsPerPageState(count);
+      setCurrentPage(1);
+    },
     refetch: loadBanners,
     openCreateModal,
     openEditModal,

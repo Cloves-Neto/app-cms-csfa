@@ -21,10 +21,10 @@ export function SubmissionStatusPromptModal({
 
   return (
     <div className="fixed inset-0 bg-[#0f1e36]/50 backdrop-blur-xs z-[60] flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 space-y-4 animate-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-xl max-w-sm w-full p-6 shadow-2xl border border-[#e2e8f0] space-y-4 animate-in zoom-in-95 duration-200">
         <div className="flex justify-between items-center">
           <h3 className="text-sm font-black text-[#0f1e36]">Anotação Obrigatória</h3>
-          <button onClick={onClose} className="p-1 rounded-full text-gray-400 hover:bg-gray-100">
+          <button onClick={onClose} className="p-1 rounded-full text-[#64748b] hover:bg-gray-100">
             <X size={16} />
           </button>
         </div>
@@ -34,12 +34,12 @@ export function SubmissionStatusPromptModal({
         <textarea
           autoFocus
           rows={3}
-          className="w-full text-xs p-3 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 text-[#0f1e36]"
+          className="w-full text-xs p-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 text-[#0f1e36]"
           placeholder="O que foi conversado? Por que o status mudou?"
           value={note}
           onChange={(e) => onNoteChange(e.target.value)}
         />
-        <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
+        <div className="flex justify-end gap-2 pt-2 border-t border-[#e2e8f0]">
           <button onClick={onClose} className="px-4 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100 rounded-xl">
             Cancelar
           </button>
@@ -60,7 +60,7 @@ export function SubmissionToast({ message }: { message: string | null }) {
   if (!message) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 bg-[#0f1e36] text-white px-5 py-3 rounded-2xl shadow-xl border border-gray-700 flex items-center gap-3 animate-in slide-in-from-bottom-5 fade-in duration-300 z-[100]">
+    <div className="fixed bottom-6 right-6 bg-[#0f1e36] text-white px-5 py-3 rounded-lg shadow-xl border border-gray-700 flex items-center gap-3 animate-in slide-in-from-bottom-5 fade-in duration-300 z-[100]">
       <CheckCircle2 size={16} className="text-[#44abff]" />
       <span className="text-xs font-bold">{message}</span>
     </div>

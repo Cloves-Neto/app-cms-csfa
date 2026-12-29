@@ -107,9 +107,9 @@ export function BannerFormModal({
 
   return (
     <div className="fixed inset-0 bg-[#0f1e36]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-lg w-full border border-gray-100 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-xl max-w-lg w-full border border-[#e2e8f0] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+        <div className="p-6 border-b border-[#e2e8f0] flex items-center justify-between bg-gray-50/50">
           <div>
             <h2 className="text-base font-black text-[#0f1e36]">
               {editingBanner ? "Editar Banner" : "Novo Banner do Portal"}
@@ -118,7 +118,7 @@ export function BannerFormModal({
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+            className="p-2 rounded-full text-[#64748b] hover:text-gray-600 hover:bg-gray-100"
           >
             <X size={18} />
           </button>
@@ -178,7 +178,7 @@ export function BannerFormModal({
               </label>
             </div>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748b]">
                 <ImageIcon size={15} />
               </div>
               <input
@@ -209,7 +209,7 @@ export function BannerFormModal({
               Link de Redirecionamento (CTA)
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748b]">
                 <LinkIcon size={15} />
               </div>
               <input
@@ -254,7 +254,7 @@ export function BannerFormModal({
           </div>
 
           {/* Footer */}
-          <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+          <div className="pt-4 border-t border-[#e2e8f0] flex items-center justify-between">
             {onSaveAsTemplate ? (
               <button
                 type="button"
