@@ -80,7 +80,7 @@ export function LoginForm({
       {activeError && (
         <div
           role="alert"
-          className="p-3.5 bg-rose-50 text-rose-800 text-xs rounded-lg border border-rose-200/80 flex items-start gap-2.5"
+          className="p-3.5 bg-rose-50 text-rose-800 text-xs rounded-xl border border-rose-200/80 flex items-start gap-2.5"
         >
           <AlertCircle size={17} className="text-rose-600 shrink-0 mt-0.5" />
           <div className="flex-1">
@@ -106,11 +106,11 @@ export function LoginForm({
 
       {/* E-mail Institucional */}
       <div className="space-y-1.5">
-        <label htmlFor="login-email" className="block text-sm font-semibold text-[#0f1e36]">
+        <label htmlFor="login-email" className="block text-xs font-bold uppercase tracking-wider text-slate-600">
           E-mail institucional
         </label>
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748b]">
+        <div className="relative group">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#44abff] transition-colors">
             <Mail size={17} />
           </div>
           <input
@@ -125,11 +125,11 @@ export function LoginForm({
               }
             }}
             autoComplete="email"
-            className={`w-full bg-white pl-10 pr-4 py-3 border rounded-lg text-sm transition-all text-[#0f1e36] placeholder-[#94a3b8] focus:outline-none focus:ring-2 ${
+            className={`w-full pl-10 pr-4 py-3 border rounded-xl text-sm font-medium transition-all text-[#0f1e36] placeholder-slate-400 focus:outline-none focus:ring-2 ${
               fieldErrors.email
-                ? "border-rose-400 focus:ring-rose-400/30 focus:border-rose-500 bg-rose-50/20"
-                : "border-[#e2e8f0] focus:ring-[#44abff]/30 focus:border-[#44abff]"
-            } ${isLoading ? "opacity-60 cursor-not-allowed bg-slate-50" : ""}`}
+                ? "border-rose-400 focus:ring-rose-400/25 focus:border-rose-500 bg-rose-50/30"
+                : "border-gray-200/80 bg-slate-50/70 focus:bg-white focus:ring-[#44abff]/25 focus:border-[#44abff]"
+            } ${isLoading ? "opacity-60 cursor-not-allowed bg-slate-100" : ""}`}
             placeholder="nome@csfa.com.br"
             disabled={isLoading}
           />
@@ -143,11 +143,11 @@ export function LoginForm({
 
       {/* Senha */}
       <div className="space-y-1.5">
-        <label htmlFor="login-password" className="block text-sm font-semibold text-[#0f1e36]">
+        <label htmlFor="login-password" className="block text-xs font-bold uppercase tracking-wider text-slate-600">
           Senha
         </label>
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748b]">
+        <div className="relative group">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#44abff] transition-colors">
             <Lock size={17} />
           </div>
           <input
@@ -162,11 +162,11 @@ export function LoginForm({
               }
             }}
             autoComplete="current-password"
-            className={`w-full bg-white pl-10 pr-11 py-3 border rounded-lg text-sm transition-all text-[#0f1e36] placeholder-[#94a3b8] focus:outline-none focus:ring-2 ${
+            className={`w-full pl-10 pr-11 py-3 border rounded-xl text-sm font-medium transition-all text-[#0f1e36] placeholder-slate-400 focus:outline-none focus:ring-2 ${
               fieldErrors.password
-                ? "border-rose-400 focus:ring-rose-400/30 focus:border-rose-500 bg-rose-50/20"
-                : "border-[#e2e8f0] focus:ring-[#44abff]/30 focus:border-[#44abff]"
-            } ${isLoading ? "opacity-60 cursor-not-allowed bg-slate-50" : ""}`}
+                ? "border-rose-400 focus:ring-rose-400/25 focus:border-rose-500 bg-rose-50/30"
+                : "border-gray-200/80 bg-slate-50/70 focus:bg-white focus:ring-[#44abff]/25 focus:border-[#44abff]"
+            } ${isLoading ? "opacity-60 cursor-not-allowed bg-slate-100" : ""}`}
             placeholder="••••••••"
             disabled={isLoading}
           />
@@ -174,7 +174,7 @@ export function LoginForm({
             type="button"
             onClick={() => setShowPassword(!showPassword)}
             disabled={isLoading}
-            className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#64748b] hover:text-[#0f1e36] transition-colors cursor-pointer"
+            className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#0f1e36] transition-colors cursor-pointer"
             aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
           >
             {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -191,7 +191,7 @@ export function LoginForm({
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full bg-[#0f1e36] hover:bg-[#1a3154] active:bg-[#091324] text-white py-3.5 rounded-lg font-bold text-sm transition-all duration-200 shadow-md shadow-[#0f1e36]/15 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2 cursor-pointer"
+        className="w-full bg-[#0f1e36] hover:bg-[#172e52] active:bg-[#091324] text-white py-3.5 rounded-xl font-bold text-sm transition-all duration-200 shadow-lg shadow-[#0f1e36]/15 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2 cursor-pointer"
       >
         {isLoading ? (
           <>

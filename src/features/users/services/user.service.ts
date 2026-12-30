@@ -51,7 +51,20 @@ export class UserService {
       systemRole: rawRole,
       status: statusMap[raw.status] || "active",
       accessSchedule: scheduleMap[raw.accessSchedule] || "full",
-      coordinatorId: raw.coordinatorId || null,
+      coordinatorId: raw.coordinatorId || raw.coordinator?.id || null,
+      coordinator: raw.coordinator
+        ? {
+            id: String(raw.coordinator.id),
+            name:
+              raw.coordinator.name ||
+              `${raw.coordinator.firstName || ""} ${raw.coordinator.lastName || ""}`.trim() ||
+              undefined,
+            firstName: raw.coordinator.firstName,
+            lastName: raw.coordinator.lastName,
+            email: raw.coordinator.email,
+            imageUrl: raw.coordinator.imageUrl ?? null,
+          }
+        : null,
       lastAccess: raw.lastLogin ? new Date(raw.lastLogin).toLocaleString("pt-BR") : raw.lastAccess || "Recente",
       createdAt: raw.createdAt ? new Date(raw.createdAt).toLocaleDateString("pt-BR") : new Date().toLocaleDateString("pt-BR"),
       permissions: Array.isArray(raw.permissions)
@@ -76,6 +89,25 @@ export class UserService {
       console.error("Erro ao buscar usuários:", error);
       return [];
     }
+  }
+
+  async getMySubordinates(): Promise<UserItem[]> {
+    try {
+      const response = await this.client.get<any>("/users/my-subordinates");
+      const list = Array.isArray(response) ? response : response?.data || [];
+      if (Array.isArray(list)) {
+        return list.map((u) => this.normalizeUser(u));
+      }
+      return [];
+    } catch (error) {
+      console.error("Erro ao buscar professores vinculados:", error);
+      return [];
+    }
+  }
+
+  async assignCoordinator(id: string | number, coordinatorId: string | null): Promise<UserItem> {
+    const response = await this.client.patch<any>(`/users/${id}/coordinator`, { coordinatorId });
+    return this.normalizeUser(response?.data || response);
   }
 
   async getById(id: string | number): Promise<UserItem> {

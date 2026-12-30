@@ -25,6 +25,15 @@ export interface ModulePermission {
   level: PermissionLevel;
 }
 
+export interface UserCoordinatorSummary {
+  id: string;
+  name?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  imageUrl?: string | null;
+}
+
 export interface UserItem {
   id: string | number;
   name: string;
@@ -37,6 +46,7 @@ export interface UserItem {
   status: UserStatus;
   accessSchedule: AccessSchedule;
   coordinatorId?: string | null;
+  coordinator?: UserCoordinatorSummary | null;
   lastAccess: string;
   createdAt: string;
   permissions: ModulePermission[];

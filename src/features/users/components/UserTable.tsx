@@ -14,6 +14,7 @@ interface UserTableProps {
   users: UserItem[];
   totalFilteredCount: number;
   isLoading: boolean;
+  readOnly?: boolean;
   currentPage: number;
   itemsPerPage: number;
   onPageChange: (page: number) => void;
@@ -28,6 +29,7 @@ export function UserTable({
   users,
   totalFilteredCount,
   isLoading,
+  readOnly = false,
   currentPage,
   itemsPerPage,
   onPageChange,
@@ -97,14 +99,16 @@ export function UserTable({
                 <p className="text-xs text-[#64748b] truncate">{user.email}</p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setContextUser(user)}
-                className="min-h-[44px] min-w-[44px] -mr-1.5 flex items-center justify-center rounded-lg text-[#64748b] hover:text-[#0f1e36] hover:bg-slate-200/70 transition-colors shrink-0 cursor-pointer"
-                aria-label={`Ações para ${user.name}`}
-              >
-                <MoreVertical size={18} />
-              </button>
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={() => setContextUser(user)}
+                  className="min-h-[44px] min-w-[44px] -mr-1.5 flex items-center justify-center rounded-lg text-[#64748b] hover:text-[#0f1e36] hover:bg-slate-200/70 transition-colors shrink-0 cursor-pointer"
+                  aria-label={`Ações para ${user.name}`}
+                >
+                  <MoreVertical size={18} />
+                </button>
+              )}
             </div>
           );
         })}
@@ -119,8 +123,8 @@ export function UserTable({
               <th className="py-3.5 px-4">Cargo & Permissões</th>
               <th className="py-3.5 px-4">Horário de Acesso</th>
               <th className="py-3.5 px-4">Último Acesso</th>
-              <th className="py-3.5 px-4 text-center">Status</th>
-              <th className="py-3.5 px-4 text-right rounded-r-lg">Ações</th>
+              <th className={`py-3.5 px-4 text-center ${readOnly ? "rounded-r-lg" : ""}`}>Status</th>
+              {!readOnly && <th className="py-3.5 px-4 text-right rounded-r-lg">Ações</th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
@@ -128,6 +132,7 @@ export function UserTable({
               <UserTableRow
                 key={user.id}
                 user={user}
+                readOnly={readOnly}
                 onEdit={onEdit}
                 onResetPassword={onResetPassword}
                 onToggleStatus={onToggleStatus}

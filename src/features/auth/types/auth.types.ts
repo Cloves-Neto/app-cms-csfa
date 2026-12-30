@@ -11,6 +11,15 @@ export interface UserPermissionItem {
   level: PermissionLevel;
 }
 
+export interface UserCoordinatorSummary {
+  id: string;
+  name?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  imageUrl?: string | null;
+}
+
 export interface UserSession {
   id: string;
   email: string;
@@ -19,6 +28,7 @@ export interface UserSession {
   role?: UserRole;
   accessSchedule?: string;
   imageUrl?: string;
+  coordinator?: UserCoordinatorSummary | null;
   permissions?: UserPermissionItem[];
 }
 

@@ -6,6 +6,7 @@ import type {
   AuthContextType,
   LoginInput,
   PermissionLevel,
+  UserCoordinatorSummary,
   UserPermissionItem,
   UserRole,
   UserSession,
@@ -28,12 +29,12 @@ const LEVEL_WEIGHT: Record<PermissionLevel, number> = {
 };
 
 export const DEFAULT_ROLE_PERMISSIONS: Record<UserRole, Record<string, PermissionLevel>> = {
-  ADMIN: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view" },
-  TI: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view" },
-  COORDENACAO: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "view", materials: "full", submissions: "editor", notifications: "editor", logs: "none" },
-  SECRETARIA: { agenda: "editor", posts: "none", banners: "none", tags: "none", users: "view", materials: "full", submissions: "full", notifications: "editor", logs: "none" },
-  PROFESSOR: { agenda: "none", posts: "editor", banners: "none", tags: "none", users: "none", materials: "none", submissions: "none", notifications: "view", logs: "none" },
-  MARKETING: { agenda: "view", posts: "editor", banners: "full", tags: "view", users: "none", materials: "none", submissions: "none", notifications: "view", logs: "none" },
+  ADMIN: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view", exams: "full", questions: "full" },
+  TI: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view", exams: "full", questions: "full" },
+  COORDENACAO: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "view", materials: "full", submissions: "editor", notifications: "editor", logs: "none", exams: "full", questions: "full" },
+  SECRETARIA: { agenda: "editor", posts: "none", banners: "none", tags: "none", users: "view", materials: "full", submissions: "full", notifications: "editor", logs: "none", exams: "none", questions: "none" },
+  PROFESSOR: { agenda: "none", posts: "editor", banners: "none", tags: "none", users: "none", materials: "none", submissions: "none", notifications: "view", logs: "none", exams: "editor", questions: "editor" },
+  MARKETING: { agenda: "view", posts: "editor", banners: "full", tags: "view", users: "none", materials: "none", submissions: "none", notifications: "view", logs: "none", exams: "none", questions: "none" },
 };
 
 function mapBetterAuthUser(raw: Record<string, any> | undefined | null): UserSession | null {
@@ -59,6 +60,7 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hydratedPermissions, setHydratedPermissions] = useState<UserPermissionItem[] | undefined>(undefined);
   const [hydratedSchedule, setHydratedSchedule] = useState<string | undefined>(undefined);
+  const [hydratedCoordinator, setHydratedCoordinator] = useState<UserCoordinatorSummary | null | undefined>(undefined);
 
   const baseUser = useMemo(() => mapBetterAuthUser(sessionData?.user as any), [sessionData?.user]);
 
@@ -66,6 +68,7 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
     if (!baseUser?.id) {
       setHydratedPermissions(undefined);
       setHydratedSchedule(undefined);
+      setHydratedCoordinator(undefined);
       return;
     }
 
@@ -86,6 +89,9 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
         if (me?.accessSchedule) {
           setHydratedSchedule(String(me.accessSchedule));
         }
+        if ("coordinator" in (me || {})) {
+          setHydratedCoordinator(me.coordinator ?? null);
+        }
       })
       .catch(() => {
         // Mantém fallback da matriz de perfil se /auth/me falhar temporariamente
@@ -101,9 +107,10 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
     return {
       ...baseUser,
       accessSchedule: hydratedSchedule || baseUser.accessSchedule,
+      coordinator: hydratedCoordinator !== undefined ? hydratedCoordinator : baseUser.coordinator,
       permissions: hydratedPermissions ?? baseUser.permissions,
     };
-  }, [baseUser, hydratedPermissions, hydratedSchedule]);
+  }, [baseUser, hydratedPermissions, hydratedSchedule, hydratedCoordinator]);
 
   useEffect(() => {
     if (user) {

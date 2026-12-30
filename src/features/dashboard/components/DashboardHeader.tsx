@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FilePlus, BellRing, UserPlus } from "lucide-react";
+import { FilePlus, BellRing, UserPlus, UserCheck } from "lucide-react";
 import { useAuth } from "@/features/auth";
 
 interface DashboardHeaderProps {
@@ -9,6 +9,10 @@ interface DashboardHeaderProps {
 export function DashboardHeader({ onOpenNotifyModal }: DashboardHeaderProps) {
   const { user, hasModuleAccess } = useAuth();
   const userName = user?.firstName ?? "Administrador";
+  const isProfessor = user?.role === "PROFESSOR";
+  const coordinatorName =
+    user?.coordinator?.name ||
+    [user?.coordinator?.firstName, user?.coordinator?.lastName].filter(Boolean).join(" ").trim();
   const canCreatePost = hasModuleAccess("posts", "editor");
   const canSendNotification = hasModuleAccess("notifications", "editor");
   const canManageUsers = hasModuleAccess("users", "full");
@@ -25,9 +29,23 @@ export function DashboardHeader({ onOpenNotifyModal }: DashboardHeaderProps) {
         <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#0f1e36] truncate">
           Olá, {userName}
         </h1>
-        <p className="text-xs text-[#64748b] font-medium mt-0.5 truncate capitalize">
-          {currentDateStr}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
+          <p className="text-xs text-[#64748b] font-medium truncate capitalize">
+            {currentDateStr}
+          </p>
+          {isProfessor && (
+            <span
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 border border-[#e2e8f0] text-[11px] font-semibold text-[#0f1e36]"
+              title={user?.coordinator?.email ? `E-mail: ${user.coordinator.email}` : undefined}
+            >
+              <UserCheck size={12} className="text-[#44abff] shrink-0" />
+              <span className="text-[#64748b] font-medium">Coordenador Responsável:</span>
+              <span className="truncate max-w-[180px]">
+                {coordinatorName || "Não vinculado"}
+              </span>
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Área de clique >= 42px no mobile com gap-3 para evitar toques acidentais */}

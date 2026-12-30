@@ -14,7 +14,12 @@ export function Users() {
   return (
     <>
       <WrapPages
-        header={<UserHeader onNewUserClick={u.openCreateModal} />}
+        header={
+          <UserHeader
+            onNewUserClick={u.openCreateModal}
+            isCoordinatorView={u.isCoordinatorView}
+          />
+        }
         content={
           <div className="space-y-4 w-full h-full flex flex-col min-h-0">
             <UserFilters
@@ -31,6 +36,7 @@ export function Users() {
                 users={u.paginatedUsers}
                 totalFilteredCount={u.filteredUsers.length}
                 isLoading={u.isLoading}
+                readOnly={u.isCoordinatorView}
                 currentPage={u.currentPage}
                 itemsPerPage={u.itemsPerPage}
                 onPageChange={u.setCurrentPage}
@@ -44,19 +50,23 @@ export function Users() {
           </div>
         }
       />
-      <UserFormModal
-        isOpen={u.isFormModalOpen}
-        onClose={u.closeFormModal}
-        onSave={u.handleSaveUser}
-        editingUser={u.editingUser}
-        coordinators={u.coordinators}
-      />
-      <ResetPasswordModal
-        isOpen={u.isResetPasswordModalOpen}
-        onClose={u.closeResetPasswordModal}
-        user={u.resetPasswordTargetUser}
-        onConfirmReset={u.handleResetPassword}
-      />
+      {!u.isCoordinatorView && (
+        <>
+          <UserFormModal
+            isOpen={u.isFormModalOpen}
+            onClose={u.closeFormModal}
+            onSave={u.handleSaveUser}
+            editingUser={u.editingUser}
+            coordinators={u.coordinators}
+          />
+          <ResetPasswordModal
+            isOpen={u.isResetPasswordModalOpen}
+            onClose={u.closeResetPasswordModal}
+            user={u.resetPasswordTargetUser}
+            onConfirmReset={u.handleResetPassword}
+          />
+        </>
+      )}
     </>
   );
 }

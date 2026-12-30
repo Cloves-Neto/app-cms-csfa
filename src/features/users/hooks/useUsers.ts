@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
+import { useAuth } from "@/features/auth";
 import { userService, UserService } from "../services/user.service";
 import type { CreateUserInput, UserItem, UserStats, UserStatus } from "../types/user.types";
 
@@ -8,6 +9,8 @@ interface UseUsersOptions {
 }
 
 export function useUsers(options: UseUsersOptions = {}) {
+  const { user: currentUser } = useAuth();
+  const isCoordinatorView = String(currentUser?.role || "").toUpperCase() === "COORDENACAO";
   const service = options.service ?? userService;
   const [itemsPerPage, setItemsPerPageState] = useState<number>(options.itemsPerPage ?? 5);
 
@@ -31,14 +34,16 @@ export function useUsers(options: UseUsersOptions = {}) {
     setIsLoading(true);
     setError(null);
     try {
-      const data = await service.getAll();
+      const data = isCoordinatorView
+        ? await service.getMySubordinates()
+        : await service.getAll();
       setUsers(data);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Erro ao carregar usuários");
     } finally {
       setIsLoading(false);
     }
-  }, [service]);
+  }, [service, isCoordinatorView]);
 
   useEffect(() => {
     loadUsers();
@@ -149,6 +154,14 @@ export function useUsers(options: UseUsersOptions = {}) {
     [service, closeResetPasswordModal]
   );
 
+  const handleAssignCoordinator = useCallback(
+    async (userId: string | number, coordinatorId: string | null) => {
+      const updated = await service.assignCoordinator(userId, coordinatorId);
+      setUsers((prev) => prev.map((u) => (u.id === userId ? updated : u)));
+    },
+    [service]
+  );
+
   const coordinators = useMemo(
     () => users.filter((u) => u.systemRole === "COORDENACAO" && u.status === "active"),
     [users]
@@ -156,6 +169,7 @@ export function useUsers(options: UseUsersOptions = {}) {
 
   return {
     users,
+    isCoordinatorView,
     coordinators,
     filteredUsers,
     paginatedUsers,
@@ -199,5 +213,6 @@ export function useUsers(options: UseUsersOptions = {}) {
     handleDeleteUser,
     handleToggleStatus,
     handleResetPassword,
+    handleAssignCoordinator,
   };
 }

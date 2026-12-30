@@ -1,10 +1,11 @@
-import { Globe, Building2, Pencil, KeyRound, Trash2 } from "lucide-react";
+import { Globe, Building2, Pencil, KeyRound, Trash2, UserCheck } from "lucide-react";
 import type { UserItem, UserStatus } from "../types/user.types";
 import { UserRoleBadge } from "./UserRoleBadge";
 import { UserStatusBadge } from "./UserStatusBadge";
 
 interface UserTableRowProps {
   user: UserItem;
+  readOnly?: boolean;
   onEdit: (user: UserItem) => void;
   onResetPassword: (user: UserItem) => void;
   onToggleStatus: (id: string | number, newStatus: UserStatus) => void;
@@ -13,11 +14,15 @@ interface UserTableRowProps {
 
 export function UserTableRow({
   user,
+  readOnly = false,
   onEdit,
   onResetPassword,
   onToggleStatus,
   onDelete,
 }: UserTableRowProps) {
+  const coordinatorName =
+    user.coordinator?.name ||
+    [user.coordinator?.firstName, user.coordinator?.lastName].filter(Boolean).join(" ").trim();
   return (
     <tr className="hover:bg-gray-50/80 transition-colors group">
       {/* User Info (Avatar, Name, Email) */}
@@ -42,7 +47,17 @@ export function UserTableRow({
 
       {/* Role & Permissions */}
       <td className="py-3.5 sm:py-4 px-4 sm:px-5">
-        <UserRoleBadge role={user.role} permissions={user.permissions} />
+        <div className="space-y-1">
+          <UserRoleBadge role={user.role} permissions={user.permissions} />
+          {user.systemRole === "PROFESSOR" && !readOnly && (
+            <div className="flex items-center gap-1 text-[11px] text-[#64748b]">
+              <UserCheck size={11} className="text-[#44abff] shrink-0" />
+              <span className="truncate max-w-[180px]">
+                {coordinatorName ? `Coord.: ${coordinatorName}` : "Sem coordenador"}
+              </span>
+            </div>
+          )}
+        </div>
       </td>
 
       {/* Access Schedule */}
@@ -71,38 +86,40 @@ export function UserTableRow({
       <td className="py-3.5 sm:py-4 px-4 sm:px-5 text-center">
         <UserStatusBadge
           status={user.status}
-          onToggleStatus={(newStatus) => onToggleStatus(user.id, newStatus)}
+          onToggleStatus={readOnly ? undefined : (newStatus) => onToggleStatus(user.id, newStatus)}
         />
       </td>
 
       {/* Actions */}
-      <td className="py-3.5 sm:py-4 px-4 sm:px-5 text-right">
-        <div className="flex items-center justify-end gap-1">
-          <button
-            onClick={() => onEdit(user)}
-            className="p-2 rounded-xl text-gray-500 hover:text-[#0f1e36] hover:bg-gray-100 transition-colors"
-            title="Editar Cadastro e Permissões"
-          >
-            <Pencil size={15} />
-          </button>
+      {!readOnly && (
+        <td className="py-3.5 sm:py-4 px-4 sm:px-5 text-right">
+          <div className="flex items-center justify-end gap-1">
+            <button
+              onClick={() => onEdit(user)}
+              className="p-2 rounded-xl text-gray-500 hover:text-[#0f1e36] hover:bg-gray-100 transition-colors"
+              title="Editar Cadastro e Permissões"
+            >
+              <Pencil size={15} />
+            </button>
 
-          <button
-            onClick={() => onResetPassword(user)}
-            className="p-2 rounded-xl text-gray-500 hover:text-[#44abff] hover:bg-[#44abff]/10 transition-colors"
-            title="Redefinir Senha (TI)"
-          >
-            <KeyRound size={15} />
-          </button>
+            <button
+              onClick={() => onResetPassword(user)}
+              className="p-2 rounded-xl text-gray-500 hover:text-[#44abff] hover:bg-[#44abff]/10 transition-colors"
+              title="Redefinir Senha (TI)"
+            >
+              <KeyRound size={15} />
+            </button>
 
-          <button
-            onClick={() => onDelete(user.id)}
-            className="p-2 rounded-xl text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors"
-            title="Excluir Usuário"
-          >
-            <Trash2 size={15} />
-          </button>
-        </div>
-      </td>
+            <button
+              onClick={() => onDelete(user.id)}
+              className="p-2 rounded-xl text-[#64748b] hover:text-rose-600 hover:bg-rose-50 transition-colors"
+              title="Excluir Usuário"
+            >
+              <Trash2 size={15} />
+            </button>
+          </div>
+        </td>
+      )}
     </tr>
   );
 }
