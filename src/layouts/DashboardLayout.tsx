@@ -28,6 +28,8 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Mail,
+  MessageCircle,
+  Globe,
   ArrowRight,
   Command,
   Menu,
@@ -246,6 +248,24 @@ export function DashboardLayout() {
         group: "conteudo",
       },
       {
+        label: "Provas",
+        path: "/dashboard/provas",
+        icon: <ClipboardCheck size={19} />,
+        roles: ["ADMIN", "COORDENACAO", "PROFESSOR", "TI"],
+        moduleKey: "exams",
+        minLevel: "view",
+        group: "conteudo",
+      },
+      {
+        label: "Questões",
+        path: "/dashboard/questoes",
+        icon: <FileText size={19} />,
+        roles: ["ADMIN", "COORDENACAO", "PROFESSOR", "TI"],
+        moduleKey: "questions",
+        minLevel: "view",
+        group: "conteudo",
+      },
+      {
         label: "Banners Portal",
         path: "/dashboard/banners",
         icon: <LayoutTemplate size={19} />,
@@ -291,12 +311,12 @@ export function DashboardLayout() {
         group: "operacao",
       },
       {
-        label: "Usuários",
+        label: userRole === "COORDENACAO" ? "Meus Professores" : "Usuários",
         path: "/dashboard/usuarios",
         icon: <Users size={19} />,
-        roles: ["ADMIN", "TI"],
+        roles: ["ADMIN", "TI", "COORDENACAO"],
         moduleKey: "users",
-        minLevel: "full",
+        minLevel: "view",
         group: "administracao",
       },
       {
@@ -883,20 +903,52 @@ export function DashboardLayout() {
             </div>
 
             <p className="text-sm text-[#475569] leading-relaxed">
-              Precisa de ajuda com permissões, publicação de conteúdos ou problemas técnicos no
-              painel administrativo? Entre em contato com nossa equipe:
+              Se encontrar algum bug, funcionalidade que não está funcionando corretamente ou tiver
+              alguma dúvida, entre em contato pelos canais abaixo.{" "}
+              <span className="font-semibold text-[#0f1e36]">
+                Anexe na mensagem prints, descreva o erro, o comportamento que era esperado e qual
+                o módulo / página do erro.
+              </span>
             </p>
 
-            <a
-              href="mailto:suporte@csfa.com.br"
-              className="flex items-center justify-between p-3.5 rounded-lg bg-[#f4f6f9] border border-[#e2e8f0] hover:border-[#44abff] transition-colors"
-            >
-              <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0f1e36]">
-                <Mail size={16} className="text-[#2993ed]" />
-                suporte@csfa.com.br
-              </span>
-              <ArrowRight size={15} className="text-[#64748b]" />
-            </a>
+            <div className="space-y-2.5">
+              <a
+                href="mailto:contato.devneto@gmail.com"
+                className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-gray-200/80 hover:border-[#44abff] hover:bg-white transition-colors"
+              >
+                <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0f1e36]">
+                  <Mail size={16} className="text-[#44abff] shrink-0" />
+                  contato.devneto@gmail.com
+                </span>
+                <ArrowRight size={15} className="text-slate-400" />
+              </a>
+
+              <a
+                href="https://wa.me/5511967338685"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-gray-200/80 hover:border-emerald-500 hover:bg-white transition-colors"
+              >
+                <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0f1e36]">
+                  <MessageCircle size={16} className="text-emerald-600 shrink-0" />
+                  WhatsApp: (11) 96733-8685
+                </span>
+                <ArrowRight size={15} className="text-slate-400" />
+              </a>
+
+              <a
+                href="https://devneto.com.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-gray-200/80 hover:border-[#44abff] hover:bg-white transition-colors"
+              >
+                <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0f1e36]">
+                  <Globe size={16} className="text-[#44abff] shrink-0" />
+                  devneto.com.br
+                </span>
+                <ArrowRight size={15} className="text-slate-400" />
+              </a>
+            </div>
 
             <div className="pt-2 flex justify-end">
               <button

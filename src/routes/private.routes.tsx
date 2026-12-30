@@ -18,6 +18,8 @@ const PostEditorPage = lazy(() => import("@/pages/posts/PostEditor"));
 const SubmissionsPage = lazy(() => import("@/pages/Submissions"));
 const NotificationsPage = lazy(() => import("@/pages/Notifications"));
 const AuditLogsPage = lazy(() => import("@/pages/AuditLogs"));
+const QuestionsPage = lazy(() => import("@/pages/Questions"));
+const ExamsPage = lazy(() => import("@/pages/Exams"));
 
 const withScope = (
   allowedRoles: UserRole[],
@@ -45,14 +47,16 @@ export const privateRoutes = (
     <Route path="banners" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "TI"], <Banners />, "banners")} />
     <Route path="galeria" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "PROFESSOR", "TI"], <GaleriaPage />, "posts", "editor")} />
     <Route path="tags" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "TI"], <Tags />, "tags")} />
-    <Route path="usuarios" element={withScope(["ADMIN", "TI"], <Users />, "users", "full")} />
+    <Route path="usuarios" element={withScope(["ADMIN", "TI", "COORDENACAO"], <Users />, "users", "view")} />
     <Route path="posts" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "PROFESSOR", "TI"], <PostList />, "posts", "editor")} />
     <Route path="revisao" element={withScope(["ADMIN", "COORDENACAO", "TI"], <ReviewQueuePage />, "posts", "full")} />
     <Route path="posts/novo" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />
-    <Route path="posts/editar/:id" element={withScope(["ADMIN", "COORDENACAO", "MARKETING", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />
+    <Route path="posts/editar/:id" element={withScope(["ADMIN", "MARKETING", "PROFESSOR", "TI"], <PostEditorPage />, "posts", "editor")} />
     <Route path="atendimento" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <SubmissionsPage />, "submissions")} />
     <Route path="mensagens" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <SubmissionsPage />, "submissions")} />
     <Route path="notificacoes" element={<NotificationsPage />} />
+    <Route path="questoes" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <QuestionsPage />, "questions", "view")} />
+    <Route path="provas" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <ExamsPage />, "exams", "view")} />
     <Route path="logs" element={withScope(["ADMIN", "TI"], <AuditLogsPage />, "logs")} />
     <Route path="ti/redefinir-senha" element={<Navigate to="/dashboard/usuarios" replace />} />
   </Route>
