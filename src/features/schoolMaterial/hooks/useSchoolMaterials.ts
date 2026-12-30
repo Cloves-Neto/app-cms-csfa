@@ -4,6 +4,7 @@ import {
   type ISchoolMaterial,
   type SchoolMaterialService,
 } from "../services/schoolMaterial.service";
+import { getGradeLabel, getSegmentLabel } from "../data/materialCatalog";
 
 export function useSchoolMaterials(service: SchoolMaterialService = schoolMaterialService) {
   const [materials, setMaterials] = useState<ISchoolMaterial[]>([]);
@@ -115,7 +116,10 @@ export function useSchoolMaterials(service: SchoolMaterialService = schoolMateri
       (mat) =>
         mat.title.toLowerCase().includes(q) ||
         mat.grade.toLowerCase().includes(q) ||
-        mat.segment.replace(/_/g, " ").toLowerCase().includes(q)
+        getGradeLabel(mat.segment, mat.grade).toLowerCase().includes(q) ||
+        mat.segment.replace(/_/g, " ").toLowerCase().includes(q) ||
+        getSegmentLabel(mat.segment).toLowerCase().includes(q) ||
+        String(mat.academicYear).includes(q)
     );
   }, [materials, searchTerm]);
 

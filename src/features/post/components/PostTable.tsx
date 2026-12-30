@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Calendar, MoreVertical, Pencil, RefreshCw, Trash2, User } from "lucide-react";
+import { Calendar, ClipboardCheck, MoreVertical, Pencil, RefreshCw, Trash2, User } from "lucide-react";
+import { useAuth } from "@/features/auth";
 import {
   TableSkeleton,
   EmptyState,
@@ -36,6 +37,18 @@ export function PostTable({
   onDelete,
 }: PostTableProps) {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const role = String(user?.role || "").toUpperCase();
+  const isCoordinator = role === "COORDENACAO";
+  const canEditPost = (post: Post) =>
+    role === "ADMIN" ||
+    role === "MARKETING" ||
+    role === "TI" ||
+    (role === "PROFESSOR" && post.authorId === user?.id);
+  const canDeletePost = (post: Post) =>
+    role === "ADMIN" ||
+    role === "TI" ||
+    (role === "PROFESSOR" && post.authorId === user?.id);
   const [contextPost, setContextPost] = useState<Post | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Post | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -122,6 +135,9 @@ export function PostTable({
               <PostTableRow
                 key={post.id}
                 post={post}
+                canEdit={canEditPost(post)}
+                canDelete={canDeletePost(post)}
+                isCoordinator={isCoordinator}
                 onToggleStatus={onToggleStatus}
                 onDelete={() => setDeleteTarget(post)}
               />
@@ -148,22 +164,43 @@ export function PostTable({
         actions={
           contextPost
             ? [
-                {
-                  label: "Editar Postagem",
-                  icon: <Pencil size={16} className="text-[#2993ed]" />,
-                  onClick: () => navigate(`/dashboard/posts/editar/${contextPost.id}`),
-                },
-                {
-                  label: "Alternar Status",
-                  icon: <RefreshCw size={16} className="text-[#64748b]" />,
-                  onClick: () => onToggleStatus(contextPost.id),
-                },
-                {
-                  label: "Excluir Postagem",
-                  icon: <Trash2 size={16} />,
-                  variant: "danger",
-                  onClick: () => setDeleteTarget(contextPost),
-                },
+                ...(canEditPost(contextPost)
+                  ? [
+                      {
+                        label: "Editar Postagem",
+                        icon: <Pencil size={16} className="text-[#2993ed]" />,
+                        onClick: () => navigate(`/dashboard/posts/editar/${contextPost.id}`),
+                      },
+                    ]
+                  : []),
+                ...(isCoordinator
+                  ? [
+                      {
+                        label: "Revisar na Fila",
+                        icon: <ClipboardCheck size={16} className="text-[#44abff]" />,
+                        onClick: () => navigate("/dashboard/revisao"),
+                      },
+                    ]
+                  : []),
+                ...(!isCoordinator
+                  ? [
+                      {
+                        label: "Alternar Status",
+                        icon: <RefreshCw size={16} className="text-[#64748b]" />,
+                        onClick: () => onToggleStatus(contextPost.id),
+                      },
+                    ]
+                  : []),
+                ...(canDeletePost(contextPost)
+                  ? [
+                      {
+                        label: "Excluir Postagem",
+                        icon: <Trash2 size={16} />,
+                        variant: "danger" as const,
+                        onClick: () => setDeleteTarget(contextPost),
+                      },
+                    ]
+                  : []),
               ]
             : []
         }

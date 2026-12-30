@@ -8,15 +8,7 @@ import {
   MobileActionSheet,
 } from "@/components/common";
 import type { ISchoolMaterial } from "../services/schoolMaterial.service";
-
-const SEGMENT_LABELS: Record<string, string> = {
-  EDUCACAO_INFANTIL: "Educação Infantil",
-  FUNDAMENTAL_1: "Ensino Fundamental I",
-  FUNDAMENTAL_2: "Ensino Fundamental II",
-  ENSINO_FUNDAMENTAL_I: "Ensino Fundamental I",
-  ENSINO_FUNDAMENTAL_II: "Ensino Fundamental II",
-  ENSINO_MEDIO: "Ensino Médio",
-};
+import { getGradeLabel, getSegmentLabel } from "../data/materialCatalog";
 
 interface SchoolMaterialTableProps {
   materials: ISchoolMaterial[];
@@ -71,7 +63,7 @@ export function SchoolMaterialTable({
                 <div className="min-w-0 flex-1 space-y-1">
                   <h3 className="text-sm font-bold text-[#0f1e36] truncate">{mat.title}</h3>
                   <p className="text-xs text-[#64748b] truncate">
-                    {SEGMENT_LABELS[mat.segment] || mat.segment.replace(/_/g, " ")} • {mat.grade} •{" "}
+                    {getSegmentLabel(mat.segment)} • {getGradeLabel(mat.segment, mat.grade)} •{" "}
                     <span className="tabular-nums">{mat.academicYear}</span>
                   </p>
                 </div>
@@ -123,10 +115,10 @@ export function SchoolMaterialTable({
                       </div>
                     </td>
                     <td className="py-3.5 px-4 text-xs sm:text-sm text-[#475569] font-medium">
-                      {SEGMENT_LABELS[mat.segment] || mat.segment.replace(/_/g, " ")}
+                      {getSegmentLabel(mat.segment)}
                     </td>
                     <td className="py-3.5 px-4 text-xs sm:text-sm text-[#475569] font-medium">
-                      {mat.grade}
+                      {getGradeLabel(mat.segment, mat.grade)}
                     </td>
                     <td className="py-3.5 px-4 text-xs sm:text-sm text-[#475569] font-medium tabular-nums">
                       {mat.academicYear}
@@ -166,7 +158,7 @@ export function SchoolMaterialTable({
         title={contextMaterial?.title ?? ""}
         subtitle={
           contextMaterial
-            ? `${SEGMENT_LABELS[contextMaterial.segment] || contextMaterial.segment} • ${contextMaterial.grade}`
+            ? `${getSegmentLabel(contextMaterial.segment)} • ${getGradeLabel(contextMaterial.segment, contextMaterial.grade)}`
             : undefined
         }
         onClose={() => setContextMaterial(null)}
