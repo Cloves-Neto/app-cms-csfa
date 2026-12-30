@@ -9,6 +9,9 @@ export interface TagItem {
   color: string;
   description: string;
   usageCount: number;
+  publishedPostsCount: number;
+  isPinned: boolean;
+  pinOrder: number | null;
   createdAt: string;
   isActive: boolean;
 }
@@ -19,6 +22,8 @@ export interface CreateTagInput {
   color: string;
   description: string;
   isActive: boolean;
+  isPinned?: boolean;
+  pinOrder?: number | null;
 }
 
 export interface TagStats {
@@ -26,4 +31,5 @@ export interface TagStats {
   active: number;
   inactive: number;
   totalUsage: number;
+  pinned: number;
 }

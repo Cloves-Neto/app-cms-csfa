@@ -16,6 +16,9 @@ export class TagService {
       color: t.color || "bg-[#0f1e36] text-[#44abff] border-[#44abff]/30",
       description: t.description || "",
       usageCount: t._count?.posts || t.usageCount || 0,
+      publishedPostsCount: t.publishedPostsCount ?? 0,
+      isPinned: Boolean(t.isPinned),
+      pinOrder: t.pinOrder ?? null,
       createdAt: t.createdAt ? new Date(t.createdAt).toLocaleDateString("pt-BR") : new Date().toLocaleDateString("pt-BR"),
       isActive: t.isActive ?? t.active ?? true,
     };

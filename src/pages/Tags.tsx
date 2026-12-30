@@ -5,6 +5,7 @@ import {
   TagFilters,
   TagTable,
   TagFormModal,
+  PinnedTagsBar,
 } from "@/features/tags";
 
 export function Tags() {
@@ -16,6 +17,13 @@ export function Tags() {
         header={<TagHeader onNewTagClick={t.openCreateModal} />}
         content={
           <div className="space-y-4 w-full h-full flex flex-col min-h-0">
+            <PinnedTagsBar
+              pinnedTags={t.pinnedTags}
+              maxPinnedTags={t.maxPinnedTags}
+              error={t.error}
+              onMove={t.handleMovePinnedTag}
+              onUnpin={t.handleTogglePin}
+            />
             <TagFilters
               searchQuery={t.searchQuery}
               onSearchChange={t.setSearchQuery}
@@ -35,6 +43,8 @@ export function Tags() {
                 onEdit={t.openEditModal}
                 onDelete={t.handleDeleteTag}
                 onToggleStatus={t.handleToggleStatus}
+                onTogglePin={t.handleTogglePin}
+                canPinMore={t.pinnedTags.length < t.maxPinnedTags}
               />
             </div>
           </div>

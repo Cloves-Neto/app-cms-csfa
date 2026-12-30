@@ -5,3 +5,4 @@ export { TagBadge } from "./TagBadge";
 export { TagTableRow } from "./TagTableRow";
 export { TagTable } from "./TagTable";
 export { TagFormModal } from "./TagFormModal";
+export { PinnedTagsBar } from "./PinnedTagsBar";

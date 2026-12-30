@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MoreVertical, Pencil, RefreshCw, Trash2 } from "lucide-react";
+import { MoreVertical, Pencil, Pin, PinOff, RefreshCw, Trash2 } from "lucide-react";
 import {
   TableSkeleton,
   EmptyState,
@@ -21,6 +21,8 @@ interface TagTableProps {
   onEdit: (tag: TagItem) => void;
   onDelete: (id: string | number) => Promise<void> | void;
   onToggleStatus: (id: string | number) => void;
+  onTogglePin: (tag: TagItem) => void;
+  canPinMore: boolean;
 }
 
 export function TagTable({
@@ -34,6 +36,8 @@ export function TagTable({
   onEdit,
   onDelete,
   onToggleStatus,
+  onTogglePin,
+  canPinMore,
 }: TagTableProps) {
   const [contextTag, setContextTag] = useState<TagItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<TagItem | null>(null);
@@ -120,9 +124,11 @@ export function TagTable({
               <TagTableRow
                 key={tag.id}
                 tag={tag}
+                canPinMore={canPinMore}
                 onEdit={onEdit}
                 onDelete={() => setDeleteTarget(tag)}
                 onToggleStatus={onToggleStatus}
+                onTogglePin={onTogglePin}
               />
             ))}
           </tbody>
@@ -146,6 +152,15 @@ export function TagTable({
         actions={
           contextTag
             ? [
+                {
+                  label: contextTag.isPinned ? "Remover do Filtro Fixo" : "Fixar no Filtro do Site",
+                  icon: contextTag.isPinned ? (
+                    <PinOff size={16} className="text-[#44abff]" />
+                  ) : (
+                    <Pin size={16} className="text-[#44abff]" />
+                  ),
+                  onClick: () => onTogglePin(contextTag),
+                },
                 {
                   label: "Editar Tag",
                   icon: <Pencil size={16} className="text-[#2993ed]" />,
