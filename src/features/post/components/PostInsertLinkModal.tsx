@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ExternalLink, Link2, X } from "lucide-react";
 
 interface PostInsertLinkModalProps {
@@ -17,37 +18,49 @@ export function PostInsertLinkModal({
   const [text, setText] = useState(initialText);
   const [url, setUrl] = useState("https://");
   const [openInNewTab, setOpenInNewTab] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (isOpen) {
       setText(initialText);
       setUrl("https://");
       setOpenInNewTab(true);
+      setError("");
     }
   }, [isOpen, initialText]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
+  const handleConfirm = () => {
     const cleanUrl = url.trim();
-    if (!cleanUrl || cleanUrl === "https://") return;
+    if (!cleanUrl || cleanUrl === "https://" || cleanUrl === "http://") {
+      setError("Informe um endereço (URL) válido.");
+      return;
+    }
+    const normalizedUrl = /^https?:\/\//i.test(cleanUrl) ? cleanUrl : `https://${cleanUrl}`;
     onInsert({
-      url: cleanUrl,
-      text: text.trim() || cleanUrl,
+      url: normalizedUrl,
+      text: text.trim() || normalizedUrl,
       openInNewTab,
     });
     onClose();
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 bg-[#0f1e36]/50 backdrop-blur-[1px] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-[#0f1e36]/50 backdrop-blur-[1px] flex items-center justify-center p-4"
       onClick={onClose}
     >
-      <form
-        onSubmit={handleSubmit}
+      <div
+        role="dialog"
+        aria-modal="true"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleConfirm();
+          }
+        }}
         className="bg-white rounded-2xl border border-[#e2e8f0] shadow-xl max-w-md w-full overflow-hidden"
       >
         <div className="px-5 py-4 border-b border-[#e2e8f0] flex items-center justify-between">
@@ -70,6 +83,12 @@ export function PostInsertLinkModal({
         </div>
 
         <div className="p-5 space-y-4">
+          {error && (
+            <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+              {error}
+            </p>
+          )}
+
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-[#0f1e36]">Texto exibido</label>
             <input
@@ -85,10 +104,13 @@ export function PostInsertLinkModal({
             <label className="text-xs font-bold text-[#0f1e36]">Endereço (URL) *</label>
             <input
               type="url"
-              required
               value={url}
-              onChange={(e) => setUrl(e.target.value)}
+              onChange={(e) => {
+                setUrl(e.target.value);
+                if (error) setError("");
+              }}
               placeholder="https://exemplo.com.br"
+              autoFocus
               className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#e2e8f0] focus:outline-none focus:ring-2 focus:ring-[#44abff]/30 focus:border-[#44abff] text-[#0f1e36]"
             />
           </div>
@@ -114,13 +136,15 @@ export function PostInsertLinkModal({
             Cancelar
           </button>
           <button
-            type="submit"
+            type="button"
+            onClick={handleConfirm}
             className="px-4 py-2 rounded-xl bg-[#0f1e36] hover:bg-[#1a3154] text-white text-xs font-bold cursor-pointer"
           >
             Inserir Link
           </button>
         </div>
-      </form>
-    </div>
+      </div>
+    </div>,
+    document.body
   );
 }

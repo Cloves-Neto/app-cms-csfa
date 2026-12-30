@@ -55,21 +55,42 @@ export function PostRichTextEditor({ value, onChange }: PostRichTextEditorProps)
   };
 
   const saveSelection = () => {
+    const el = editorRef.current;
     const sel = window.getSelection();
-    if (sel && sel.rangeCount > 0) {
-      savedRangeRef.current = sel.getRangeAt(0).cloneRange();
+    if (el && sel && sel.rangeCount > 0) {
+      const range = sel.getRangeAt(0);
+      if (el.contains(range.commonAncestorContainer)) {
+        savedRangeRef.current = range.cloneRange();
+        return;
+      }
     }
+    savedRangeRef.current = null;
   };
 
-  const restoreSelection = () => {
+  const insertHtmlAtCursor = (html: string) => {
     const el = editorRef.current;
     if (!el) return;
     el.focus();
+
     const sel = window.getSelection();
-    if (sel && savedRangeRef.current) {
+    if (sel) {
       sel.removeAllRanges();
-      sel.addRange(savedRangeRef.current);
+      if (savedRangeRef.current && el.contains(savedRangeRef.current.commonAncestorContainer)) {
+        sel.addRange(savedRangeRef.current);
+      } else {
+        const endRange = document.createRange();
+        endRange.selectNodeContents(el);
+        endRange.collapse(false);
+        sel.addRange(endRange);
+      }
     }
+
+    const before = el.innerHTML;
+    const inserted = document.execCommand("insertHTML", false, html);
+    if (!inserted || el.innerHTML === before) {
+      el.innerHTML = `${el.innerHTML}${html}`;
+    }
+    emitChange();
   };
 
   const execCmd = (command: string, commandValue?: string) => {
@@ -99,11 +120,9 @@ export function PostRichTextEditor({ value, onChange }: PostRichTextEditorProps)
     text: string;
     openInNewTab: boolean;
   }) => {
-    restoreSelection();
     const targetAttr = openInNewTab ? ' target="_blank" rel="noopener noreferrer"' : "";
     const html = `<a href="${url}"${targetAttr} style="color:#2993ed;text-decoration:underline;font-weight:600;">${text}</a>&nbsp;`;
-    document.execCommand("insertHTML", false, html);
-    emitChange();
+    insertHtmlAtCursor(html);
   };
 
   const handleInsertImage = ({
@@ -115,13 +134,11 @@ export function PostRichTextEditor({ value, onChange }: PostRichTextEditorProps)
     alt: string;
     caption: string;
   }) => {
-    restoreSelection();
     const captionHtml = caption
       ? `<figcaption style="font-size:12px;color:#64748b;text-align:center;margin-top:6px;">${caption}</figcaption>`
       : "";
     const html = `<figure style="margin:16px 0;"><img src="${src}" alt="${alt}" style="max-width:100%;border-radius:12px;display:block;margin:0 auto;" />${captionHtml}</figure><p><br></p>`;
-    document.execCommand("insertHTML", false, html);
-    emitChange();
+    insertHtmlAtCursor(html);
   };
 
   const toolbarGroups = [

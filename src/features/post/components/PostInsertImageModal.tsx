@@ -1,4 +1,5 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
+import { createPortal } from "react-dom";
 import { Image as ImageIcon, Link2, Upload, X } from "lucide-react";
 
 interface PostInsertImageModalProps {
@@ -41,8 +42,7 @@ export function PostInsertImageModal({
 
   const finalSrc = mode === "upload" ? preview : url.trim();
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
+  const handleConfirm = () => {
     if (!finalSrc) return;
     onInsert({
       src: finalSrc,
@@ -52,13 +52,14 @@ export function PostInsertImageModal({
     onClose();
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 bg-[#0f1e36]/50 backdrop-blur-[1px] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-[#0f1e36]/50 backdrop-blur-[1px] flex items-center justify-center p-4"
       onClick={onClose}
     >
-      <form
-        onSubmit={handleSubmit}
+      <div
+        role="dialog"
+        aria-modal="true"
         onClick={(e) => e.stopPropagation()}
         className="bg-white rounded-2xl border border-[#e2e8f0] shadow-xl max-w-md w-full overflow-hidden"
       >
@@ -166,14 +167,16 @@ export function PostInsertImageModal({
             Cancelar
           </button>
           <button
-            type="submit"
+            type="button"
             disabled={!finalSrc}
+            onClick={handleConfirm}
             className="px-4 py-2 rounded-xl bg-[#0f1e36] hover:bg-[#1a3154] text-white text-xs font-bold cursor-pointer disabled:opacity-40"
           >
             Inserir Imagem
           </button>
         </div>
-      </form>
-    </div>
+      </div>
+    </div>,
+    document.body
   );
 }
