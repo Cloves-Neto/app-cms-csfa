@@ -47,8 +47,11 @@ export class UserService {
       name: fullName,
       email: raw.email,
       avatar: raw.avatar || raw.imageUrl || `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80`,
-      role: roleLabels[rawRole] || raw.role || "Professor Titular",
+      role: raw.jobTitle || raw.customRole?.name || roleLabels[rawRole] || raw.role || "Professor Titular",
+      jobTitle: raw.jobTitle ?? null,
       systemRole: rawRole,
+      customRoleId: raw.customRoleId ?? raw.customRole?.id ?? null,
+      customRole: raw.customRole ?? null,
       status: statusMap[raw.status] || "active",
       accessSchedule: scheduleMap[raw.accessSchedule] || "full",
       coordinatorId: raw.coordinatorId || raw.coordinator?.id || null,
@@ -128,6 +131,8 @@ export class UserService {
       email: data.email,
       password: data.password || "senha123",
       role: data.systemRole || "PROFESSOR",
+      jobTitle: data.jobTitle ?? data.role ?? null,
+      customRoleId: data.customRoleId || null,
       status: data.status ? data.status.toUpperCase() : "ACTIVE",
       accessSchedule: data.accessSchedule ? data.accessSchedule.toUpperCase() : "FULL",
       coordinatorId: data.coordinatorId || null,
@@ -153,6 +158,8 @@ export class UserService {
     }
     if (data.email) payload.email = data.email;
     if (data.systemRole) payload.role = data.systemRole.toUpperCase();
+    if (data.role !== undefined) payload.jobTitle = data.role;
+    if (data.customRoleId !== undefined) payload.customRoleId = data.customRoleId || null;
     if (data.status) payload.status = data.status.toUpperCase();
     if (data.accessSchedule) payload.accessSchedule = data.accessSchedule.toUpperCase();
     if (data.coordinatorId !== undefined) payload.coordinatorId = data.coordinatorId;

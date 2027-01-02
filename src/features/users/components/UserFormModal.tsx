@@ -24,6 +24,7 @@ interface UserFormModalProps {
   onSave: (data: CreateUserInput) => Promise<void>;
   editingUser?: UserItem | null;
   coordinators?: UserItem[];
+  customRoles?: import("../types/user.types").CustomRoleItem[];
 }
 
 const userModalSteps: Step[] = [
@@ -32,7 +33,7 @@ const userModalSteps: Step[] = [
   { id: 3, title: "Módulos & Permissões", subtitle: "Acessos às Funcionalidades" },
 ];
 
-export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinators = [] }: UserFormModalProps) {
+export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinators = [], customRoles = [] }: UserFormModalProps) {
   const { user: currentUser } = useAuth();
   const isActorAdmin = String(currentUser?.role || "").toUpperCase() === "ADMIN";
   const [currentStep, setCurrentStep] = useState<number>(1);
@@ -43,6 +44,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("Professor Titular");
   const [systemRole, setSystemRole] = useState<UserRole>("PROFESSOR");
+  const [customRoleId, setCustomRoleId] = useState<string>("");
   const [status, setStatus] = useState<UserStatus>("active");
   const [accessSchedule, setAccessSchedule] = useState<AccessSchedule>("full");
   const [coordinatorId, setCoordinatorId] = useState<string>("");
@@ -57,6 +59,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
       setPassword("");
       setRole(editingUser.role);
       setSystemRole(targetRole);
+      setCustomRoleId(editingUser.customRoleId ? String(editingUser.customRoleId) : "");
       setStatus(editingUser.status);
       setAccessSchedule(editingUser.accessSchedule);
       setCoordinatorId(editingUser.coordinatorId ? String(editingUser.coordinatorId) : "");
@@ -67,6 +70,7 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
       setPassword("");
       setRole("Professor Titular");
       setSystemRole("PROFESSOR");
+      setCustomRoleId("");
       setStatus("active");
       setAccessSchedule("full");
       setCoordinatorId("");
@@ -105,7 +109,9 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
         email,
         password: !editingUser ? (password || "senha123") : undefined,
         role,
+        jobTitle: role,
         systemRole,
+        customRoleId: customRoleId || null,
         status,
         accessSchedule,
         coordinatorId: coordinatorId || null,
@@ -168,11 +174,19 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
                 <input
                   type="email"
                   required
+                  readOnly={Boolean(editingUser && !isActorAdmin)}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/40 text-sm text-[#0f1e36]"
+                  className={`w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/40 text-sm text-[#0f1e36] ${
+                    editingUser && !isActorAdmin ? "bg-gray-100 text-gray-500 cursor-not-allowed" : "bg-gray-50"
+                  }`}
                   placeholder="carlos.eduardo@colsaofrancisco.com.br"
                 />
+                {editingUser && !isActorAdmin && (
+                  <p className="text-[11px] text-amber-600 mt-1">
+                    Somente Administradores Gerais (ADMIN) podem alterar o e-mail de usuários cadastrados.
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -212,6 +226,43 @@ export function UserFormModal({ isOpen, onClose, onSave, editingUser, coordinato
                   </select>
                 </div>
               </div>
+
+              {customRoles.length > 0 && (
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                    Role Customizada / Preset de Permissões (Opcional)
+                  </label>
+                  <select
+                    value={customRoleId}
+                    onChange={(e) => {
+                      const nextId = e.target.value;
+                      setCustomRoleId(nextId);
+                      const found = customRoles.find((r) => r.id === nextId);
+                      if (found) {
+                        setSystemRole(found.baseRole);
+                        if (!editingUser) setRole(found.name);
+                        setPermissions(
+                          CONFIGURABLE_MODULES.map((mod) => ({
+                            moduleKey: mod.key,
+                            moduleName: mod.name,
+                            level:
+                              found.permissions.find((p) => p.moduleKey === mod.key)?.level ||
+                              "none",
+                          }))
+                        );
+                      }
+                    }}
+                    className="w-full bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#44abff]/40 text-sm text-[#0f1e36]"
+                  >
+                    <option value="">Usar apenas perfil base do sistema</option>
+                    {customRoles.map((cr) => (
+                      <option key={cr.id} value={cr.id}>
+                        {cr.name} ({cr.isSystem ? "Nativa" : "Customizada"})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               {!editingUser && (
                 <div>

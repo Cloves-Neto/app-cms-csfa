@@ -1,15 +1,21 @@
 import type { ModuleKey, ModulePermission, PermissionLevel } from "../types/user.types";
 
-export const CONFIGURABLE_MODULES: { key: ModuleKey; name: string; description: string }[] = [
-  { key: "agenda", name: "Agenda Escolar & Eventos", description: "Gerenciamento do calendário e programação escolar" },
-  { key: "materials", name: "Materiais Escolares", description: "Listas de materiais por série e segmento" },
-  { key: "posts", name: "Postagens & Notícias", description: "Criação e revisão editorial de artigos do portal" },
-  { key: "banners", name: "Banners do Portal", description: "Carrossel e imagens rotativas da home" },
-  { key: "tags", name: "Tags & Categorias", description: "Organização e rotulagem do conteúdo" },
-  { key: "submissions", name: "Atendimento & Leads", description: "Triagem de mensagens, currículos e matrículas" },
-  { key: "notifications", name: "Central de Notificações", description: "Disparo de alertas e avisos internos" },
-  { key: "users", name: "Gestão de Usuários & TI", description: "Controle de acessos, senhas e permissões" },
-  { key: "logs", name: "Logs de Auditoria", description: "Consulta à trilha de ações do sistema" },
+export const CONFIGURABLE_MODULES: { key: ModuleKey; name: string; description: string; category: string }[] = [
+  { key: "timetable", name: "Grade Horária & Quadro Docente", description: "Distribuição de aulas, turmas, salas e anotações (+3 meses)", category: "Acadêmico" },
+  { key: "questions", name: "Banco de Questões", description: "Criação e consulta de questões por série e disciplina", category: "Acadêmico" },
+  { key: "exams", name: "Provas & Avaliações", description: "Elaboração, revisão e impressão de provas A4", category: "Acadêmico" },
+  { key: "curriculum", name: "Matriz Curricular", description: "Séries, disciplinas, tópicos e subtópicos", category: "Acadêmico" },
+  { key: "chat", name: "Chat Interno & Status Online", description: "Mensagens instantâneas, grupos por setor e status MSN", category: "Comunicação" },
+  { key: "notifications", name: "Central de Notificações", description: "Disparo de alertas e avisos internos em tempo real", category: "Comunicação" },
+  { key: "agenda", name: "Agenda Escolar & Eventos", description: "Gerenciamento do calendário e programação escolar", category: "Operação" },
+  { key: "materials", name: "Materiais Escolares", description: "Listas de materiais por série e segmento", category: "Operação" },
+  { key: "submissions", name: "Atendimento & Leads", description: "Triagem de mensagens, currículos e matrículas", category: "Operação" },
+  { key: "posts", name: "Postagens & Notícias", description: "Criação e revisão editorial de artigos do portal", category: "Portal" },
+  { key: "banners", name: "Banners do Portal", description: "Carrossel e imagens rotativas da home", category: "Portal" },
+  { key: "tags", name: "Tags & Categorias", description: "Organização e rotulagem do conteúdo", category: "Portal" },
+  { key: "users", name: "Gestão de Usuários & TI", description: "Controle de acessos, senhas e permissões", category: "Administração" },
+  { key: "roles", name: "Perfis & Roles Customizadas", description: "Criação de cargos dinâmicos e matrizes RBAC", category: "Administração" },
+  { key: "logs", name: "Logs de Auditoria", description: "Consulta à trilha de ações do sistema", category: "Administração" },
 ];
 
 interface UserPermissionsStepProps {

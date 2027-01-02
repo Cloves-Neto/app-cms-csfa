@@ -1,20 +1,33 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useAuth } from "@/features/auth";
 import { userService, UserService } from "../services/user.service";
-import type { CreateUserInput, UserItem, UserStats, UserStatus } from "../types/user.types";
+import { roleService, RoleService } from "../services/role.service";
+import type {
+  CreateCustomRoleInput,
+  CreateUserInput,
+  CustomRoleItem,
+  UserItem,
+  UserStats,
+  UserStatus,
+} from "../types/user.types";
 
 interface UseUsersOptions {
   service?: UserService;
+  rolesSvc?: RoleService;
   itemsPerPage?: number;
 }
 
 export function useUsers(options: UseUsersOptions = {}) {
   const { user: currentUser } = useAuth();
   const isCoordinatorView = String(currentUser?.role || "").toUpperCase() === "COORDENACAO";
+  const canManageRoles = String(currentUser?.role || "").toUpperCase() === "ADMIN";
   const service = options.service ?? userService;
+  const rolesSvc = options.rolesSvc ?? roleService;
   const [itemsPerPage, setItemsPerPageState] = useState<number>(options.itemsPerPage ?? 5);
 
   const [users, setUsers] = useState<UserItem[]>([]);
+  const [customRoles, setCustomRoles] = useState<CustomRoleItem[]>([]);
+  const [isRoleModalOpen, setIsRoleModalOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -34,16 +47,18 @@ export function useUsers(options: UseUsersOptions = {}) {
     setIsLoading(true);
     setError(null);
     try {
-      const data = isCoordinatorView
-        ? await service.getMySubordinates()
-        : await service.getAll();
+      const [data, rolesList] = await Promise.all([
+        isCoordinatorView ? service.getMySubordinates() : service.getAll(),
+        !isCoordinatorView ? rolesSvc.listRoles().catch(() => []) : Promise.resolve([]),
+      ]);
       setUsers(data);
+      setCustomRoles(rolesList);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Erro ao carregar usuários");
     } finally {
       setIsLoading(false);
     }
-  }, [service, isCoordinatorView]);
+  }, [service, rolesSvc, isCoordinatorView]);
 
   useEffect(() => {
     loadUsers();
@@ -167,8 +182,36 @@ export function useUsers(options: UseUsersOptions = {}) {
     [users]
   );
 
+  const handleCreateRole = useCallback(
+    async (input: CreateCustomRoleInput) => {
+      const created = await rolesSvc.createRole(input);
+      setCustomRoles((prev) => [...prev, created]);
+    },
+    [rolesSvc]
+  );
+
+  const handleUpdateRole = useCallback(
+    async (id: string, input: Partial<CreateCustomRoleInput>) => {
+      const updated = await rolesSvc.updateRole(id, input);
+      setCustomRoles((prev) => prev.map((r) => (r.id === id ? updated : r)));
+    },
+    [rolesSvc]
+  );
+
+  const handleDeleteRole = useCallback(
+    async (id: string) => {
+      await rolesSvc.deleteRole(id);
+      setCustomRoles((prev) => prev.filter((r) => r.id !== id));
+    },
+    [rolesSvc]
+  );
+
   return {
     users,
+    customRoles,
+    canManageRoles,
+    isRoleModalOpen,
+    setIsRoleModalOpen,
     isCoordinatorView,
     coordinators,
     filteredUsers,
@@ -214,5 +257,8 @@ export function useUsers(options: UseUsersOptions = {}) {
     handleToggleStatus,
     handleResetPassword,
     handleAssignCoordinator,
+    handleCreateRole,
+    handleUpdateRole,
+    handleDeleteRole,
   };
 }

@@ -6,6 +6,7 @@ import {
   UserTable,
   UserFormModal,
   ResetPasswordModal,
+  RoleManagerModal,
 } from "@/features/users";
 
 export function Users() {
@@ -17,6 +18,8 @@ export function Users() {
         header={
           <UserHeader
             onNewUserClick={u.openCreateModal}
+            onManageRolesClick={() => u.setIsRoleModalOpen(true)}
+            canManageRoles={u.canManageRoles}
             isCoordinatorView={u.isCoordinatorView}
           />
         }
@@ -58,12 +61,21 @@ export function Users() {
             onSave={u.handleSaveUser}
             editingUser={u.editingUser}
             coordinators={u.coordinators}
+            customRoles={u.customRoles}
           />
           <ResetPasswordModal
             isOpen={u.isResetPasswordModalOpen}
             onClose={u.closeResetPasswordModal}
             user={u.resetPasswordTargetUser}
             onConfirmReset={u.handleResetPassword}
+          />
+          <RoleManagerModal
+            isOpen={u.isRoleModalOpen}
+            onClose={() => u.setIsRoleModalOpen(false)}
+            roles={u.customRoles}
+            onCreateRole={u.handleCreateRole}
+            onUpdateRole={u.handleUpdateRole}
+            onDeleteRole={u.handleDeleteRole}
           />
         </>
       )}

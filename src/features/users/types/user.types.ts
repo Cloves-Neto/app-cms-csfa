@@ -14,10 +14,42 @@ export type ModuleKey =
   | "banners"
   | "tags"
   | "users"
+  | "roles"
   | "materials"
   | "submissions"
   | "notifications"
-  | "logs";
+  | "logs"
+  | "curriculum"
+  | "questions"
+  | "exams"
+  | "timetable"
+  | "chat";
+
+export interface CustomRoleItem {
+  id: string;
+  key: string;
+  name: string;
+  description?: string | null;
+  color: string;
+  baseRole: UserRole;
+  isSystem: boolean;
+  usersCount?: number;
+  permissions: Array<{
+    moduleKey: ModuleKey | string;
+    level: PermissionLevel;
+  }>;
+}
+
+export interface CreateCustomRoleInput {
+  name: string;
+  description?: string | null;
+  color?: string;
+  baseRole: UserRole;
+  permissions: Array<{
+    moduleKey: ModuleKey | string;
+    level: PermissionLevel;
+  }>;
+}
 
 export interface ModulePermission {
   moduleKey: ModuleKey;
@@ -42,7 +74,10 @@ export interface UserItem {
   email: string;
   avatar: string;
   role: string;
+  jobTitle?: string | null;
   systemRole?: UserRole;
+  customRoleId?: string | null;
+  customRole?: CustomRoleItem | null;
   status: UserStatus;
   accessSchedule: AccessSchedule;
   coordinatorId?: string | null;
@@ -57,7 +92,9 @@ export interface CreateUserInput {
   email: string;
   password?: string;
   role: string;
+  jobTitle?: string | null;
   systemRole?: UserRole;
+  customRoleId?: string | null;
   status: UserStatus;
   accessSchedule: AccessSchedule;
   coordinatorId?: string | null;
