@@ -29,12 +29,12 @@ const LEVEL_WEIGHT: Record<PermissionLevel, number> = {
 };
 
 export const DEFAULT_ROLE_PERMISSIONS: Record<UserRole, Record<string, PermissionLevel>> = {
-  ADMIN: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view", exams: "full", questions: "full" },
-  TI: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", materials: "full", submissions: "full", notifications: "full", logs: "view", exams: "full", questions: "full" },
-  COORDENACAO: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "view", materials: "full", submissions: "editor", notifications: "editor", logs: "none", exams: "full", questions: "full" },
-  SECRETARIA: { agenda: "editor", posts: "none", banners: "none", tags: "none", users: "view", materials: "full", submissions: "full", notifications: "editor", logs: "none", exams: "none", questions: "none" },
-  PROFESSOR: { agenda: "none", posts: "editor", banners: "none", tags: "none", users: "none", materials: "none", submissions: "none", notifications: "view", logs: "none", exams: "editor", questions: "editor" },
-  MARKETING: { agenda: "view", posts: "editor", banners: "full", tags: "view", users: "none", materials: "none", submissions: "none", notifications: "view", logs: "none", exams: "none", questions: "none" },
+  ADMIN: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", roles: "full", materials: "full", submissions: "full", notifications: "full", logs: "view", curriculum: "full", exams: "full", questions: "full", timetable: "full", chat: "full" },
+  TI: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "full", roles: "view", materials: "full", submissions: "full", notifications: "full", logs: "view", curriculum: "full", exams: "full", questions: "full", timetable: "full", chat: "full" },
+  COORDENACAO: { agenda: "full", posts: "full", banners: "full", tags: "full", users: "view", roles: "none", materials: "full", submissions: "editor", notifications: "editor", logs: "none", curriculum: "full", exams: "full", questions: "full", timetable: "full", chat: "full" },
+  SECRETARIA: { agenda: "editor", posts: "none", banners: "none", tags: "none", users: "view", roles: "none", materials: "full", submissions: "full", notifications: "editor", logs: "none", curriculum: "view", exams: "none", questions: "none", timetable: "view", chat: "editor" },
+  PROFESSOR: { agenda: "none", posts: "editor", banners: "none", tags: "none", users: "none", roles: "none", materials: "none", submissions: "none", notifications: "view", logs: "none", curriculum: "view", exams: "editor", questions: "editor", timetable: "editor", chat: "editor" },
+  MARKETING: { agenda: "view", posts: "editor", banners: "full", tags: "view", users: "none", roles: "none", materials: "none", submissions: "none", notifications: "view", logs: "none", curriculum: "none", exams: "none", questions: "none", timetable: "none", chat: "editor" },
 };
 
 function mapBetterAuthUser(raw: Record<string, any> | undefined | null): UserSession | null {
@@ -61,56 +61,82 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
   const [hydratedPermissions, setHydratedPermissions] = useState<UserPermissionItem[] | undefined>(undefined);
   const [hydratedSchedule, setHydratedSchedule] = useState<string | undefined>(undefined);
   const [hydratedCoordinator, setHydratedCoordinator] = useState<UserCoordinatorSummary | null | undefined>(undefined);
+  const [hydratedProfileMeta, setHydratedProfileMeta] = useState<Partial<UserSession>>({});
 
   const baseUser = useMemo(() => mapBetterAuthUser(sessionData?.user as any), [sessionData?.user]);
+
+  const refreshUserSession = useCallback(async () => {
+    const res = await httpClient.get<any>("/auth/me");
+    const me = res?.data || res;
+    if (!me) return;
+    if (Array.isArray(me?.permissions)) {
+      setHydratedPermissions(
+        me.permissions.map((p: any) => ({
+          moduleKey: String(p.moduleKey),
+          level: String(p.level || "none").toLowerCase() as PermissionLevel,
+        }))
+      );
+    }
+    if (me?.accessSchedule) {
+      setHydratedSchedule(String(me.accessSchedule));
+    }
+    if ("coordinator" in me) {
+      setHydratedCoordinator(me.coordinator ?? null);
+    }
+    setHydratedProfileMeta({
+      firstName: me.firstName || undefined,
+      lastName: me.lastName ?? undefined,
+      email: me.email || undefined,
+      imageUrl: me.imageUrl || me.image || undefined,
+      jobTitle: me.jobTitle ?? null,
+      customRoleId: me.customRoleId ?? null,
+      customRole: me.customRole
+        ? {
+            id: me.customRole.id,
+            key: me.customRole.key,
+            name: me.customRole.name,
+            color: me.customRole.color,
+            baseRole: me.customRole.baseRole,
+            permissions: Array.isArray(me.customRole.permissions)
+              ? me.customRole.permissions.map((p: any) => ({
+                  moduleKey: String(p.moduleKey),
+                  level: String(p.level || "none").toLowerCase() as PermissionLevel,
+                }))
+              : [],
+          }
+        : null,
+    });
+  }, []);
 
   useEffect(() => {
     if (!baseUser?.id) {
       setHydratedPermissions(undefined);
       setHydratedSchedule(undefined);
       setHydratedCoordinator(undefined);
+      setHydratedProfileMeta({});
       return;
     }
 
     let active = true;
-    httpClient
-      .get<any>("/auth/me")
-      .then((res) => {
-        if (!active) return;
-        const me = res?.data || res;
-        if (Array.isArray(me?.permissions)) {
-          setHydratedPermissions(
-            me.permissions.map((p: any) => ({
-              moduleKey: String(p.moduleKey),
-              level: String(p.level || "none").toLowerCase() as PermissionLevel,
-            }))
-          );
-        }
-        if (me?.accessSchedule) {
-          setHydratedSchedule(String(me.accessSchedule));
-        }
-        if ("coordinator" in (me || {})) {
-          setHydratedCoordinator(me.coordinator ?? null);
-        }
-      })
-      .catch(() => {
-        // Mantém fallback da matriz de perfil se /auth/me falhar temporariamente
-      });
+    refreshUserSession().catch(() => {
+      if (!active) return;
+    });
 
     return () => {
       active = false;
     };
-  }, [baseUser?.id]);
+  }, [baseUser?.id, refreshUserSession]);
 
   const user = useMemo<UserSession | null>(() => {
     if (!baseUser) return null;
     return {
       ...baseUser,
+      ...hydratedProfileMeta,
       accessSchedule: hydratedSchedule || baseUser.accessSchedule,
       coordinator: hydratedCoordinator !== undefined ? hydratedCoordinator : baseUser.coordinator,
       permissions: hydratedPermissions ?? baseUser.permissions,
     };
-  }, [baseUser, hydratedPermissions, hydratedSchedule, hydratedCoordinator]);
+  }, [baseUser, hydratedProfileMeta, hydratedPermissions, hydratedSchedule, hydratedCoordinator]);
 
   useEffect(() => {
     if (user) {
@@ -125,10 +151,13 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
       if (!user?.role) return false;
       const role = user.role;
       const explicit = user.permissions?.find((p) => p.moduleKey === moduleKey)?.level;
+      const customRoleLevel = user.customRole?.permissions?.find((p) => p.moduleKey === moduleKey)?.level;
       const effectiveLevel: PermissionLevel =
         explicit && explicit in LEVEL_WEIGHT
           ? explicit
-          : DEFAULT_ROLE_PERMISSIONS[role]?.[moduleKey] ?? "none";
+          : customRoleLevel && customRoleLevel in LEVEL_WEIGHT
+            ? customRoleLevel
+            : DEFAULT_ROLE_PERMISSIONS[role]?.[moduleKey] ?? "none";
 
       return LEVEL_WEIGHT[effectiveLevel] >= LEVEL_WEIGHT[minLevel];
     },
@@ -185,6 +214,7 @@ export function AuthProvider({ children, service = authService }: AuthProviderPr
     isAuthenticated: Boolean(user),
     isLoading: isPending || isSubmitting,
     hasModuleAccess,
+    refreshUserSession,
     login,
     logout,
   };

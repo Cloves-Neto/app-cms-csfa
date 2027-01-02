@@ -43,8 +43,11 @@ export class AxiosHttpClient implements HttpClient {
   }
 
   private setupInterceptors(): void {
-    // Interceptor de Requisição: Injeção de Bearer Token
+    // Interceptor de Requisição: Injeção de Bearer Token e suporte automático a FormData
     this.client.interceptors.request.use((config) => {
+      if (typeof FormData !== "undefined" && config.data instanceof FormData) {
+        delete config.headers["Content-Type"];
+      }
       if (this.getToken) {
         const token = this.getToken();
         if (token) {

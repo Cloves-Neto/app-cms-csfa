@@ -20,6 +20,10 @@ const NotificationsPage = lazy(() => import("@/pages/Notifications"));
 const AuditLogsPage = lazy(() => import("@/pages/AuditLogs"));
 const QuestionsPage = lazy(() => import("@/pages/Questions"));
 const ExamsPage = lazy(() => import("@/pages/Exams"));
+const ProfilePage = lazy(() => import("@/pages/Profile"));
+const DirectoryProfilesPage = lazy(() => import("@/pages/DirectoryProfiles"));
+const TimetablePage = lazy(() => import("@/pages/Timetable"));
+const ChatPage = lazy(() => import("@/pages/Chat"));
 
 const withScope = (
   allowedRoles: UserRole[],
@@ -55,6 +59,10 @@ export const privateRoutes = (
     <Route path="atendimento" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <SubmissionsPage />, "submissions")} />
     <Route path="mensagens" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "TI"], <SubmissionsPage />, "submissions")} />
     <Route path="notificacoes" element={<NotificationsPage />} />
+    <Route path="perfil" element={<ProfilePage />} />
+    <Route path="perfis" element={<DirectoryProfilesPage />} />
+    <Route path="chat" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "MARKETING", "PROFESSOR", "TI"], <ChatPage />, "chat", "view")} />
+    <Route path="grade" element={withScope(["ADMIN", "COORDENACAO", "SECRETARIA", "PROFESSOR", "TI"], <TimetablePage />, "timetable", "view")} />
     <Route path="questoes" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <QuestionsPage />, "questions", "view")} />
     <Route path="provas" element={withScope(["ADMIN", "COORDENACAO", "PROFESSOR", "TI"], <ExamsPage />, "exams", "view")} />
     <Route path="logs" element={withScope(["ADMIN", "TI"], <AuditLogsPage />, "logs")} />

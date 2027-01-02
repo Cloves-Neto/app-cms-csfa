@@ -20,12 +20,24 @@ export interface UserCoordinatorSummary {
   imageUrl?: string | null;
 }
 
+export interface UserCustomRoleSummary {
+  id: string;
+  key: string;
+  name: string;
+  color: string;
+  baseRole: UserRole;
+  permissions?: UserPermissionItem[];
+}
+
 export interface UserSession {
   id: string;
   email: string;
   firstName?: string;
   lastName?: string;
   role?: UserRole;
+  jobTitle?: string | null;
+  customRoleId?: string | null;
+  customRole?: UserCustomRoleSummary | null;
   accessSchedule?: string;
   imageUrl?: string;
   coordinator?: UserCoordinatorSummary | null;
@@ -71,6 +83,7 @@ export interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   hasModuleAccess: (moduleKey: string, minLevel?: Exclude<PermissionLevel, "none">) => boolean;
+  refreshUserSession: () => Promise<void>;
   login: (credentials: LoginInput) => Promise<void>;
   logout: () => Promise<void> | void;
 }

@@ -80,8 +80,9 @@ export function DashboardLayout() {
   const [commandQuery, setCommandQuery] = useState<string>("");
   const [isSupportOpen, setIsSupportOpen] = useState<boolean>(false);
 
-  // Notifications & SSE state
+  // Notifications, Chat unread & SSE state
   const [notificationsCount, setNotificationsCount] = useState<number>(0);
+  const [unreadChatCount, setUnreadChatCount] = useState<number>(0);
   const [unreadNotifications, setUnreadNotifications] = useState<AppNotification[]>([]);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState<boolean>(false);
   const [toasts, setToasts] = useState<AppNotification[]>([]);
@@ -129,10 +130,111 @@ export function DashboardLayout() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Fetch unread notifications & setup SSE
+  // Zera badge de chat não lido ao entrar na rota /dashboard/chat
+  useEffect(() => {
+    if (location.pathname.startsWith("/dashboard/chat")) {
+      setUnreadChatCount(0);
+    }
+  }, [location.pathname]);
+
+  // Fetch unread notifications & setup resilient SSE with auto-reconnect
   useEffect(() => {
     let active = true;
     let eventSource: EventSource | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let reconnectAttempt = 0;
+    let hasConnectedOnce = false;
+
+    const connectSse = () => {
+      if (!active || !user?.id) return;
+
+      eventSource?.close();
+      eventSource = new EventSource(`${envConfig.api.baseURL}/notifications/stream`, {
+        withCredentials: true,
+      });
+
+      eventSource.onopen = () => {
+        if (!active) return;
+        const isReconnect = hasConnectedOnce;
+        hasConnectedOnce = true;
+        reconnectAttempt = 0;
+        window.dispatchEvent(
+          new CustomEvent("csfa:sse_status", { detail: { status: "connected" } })
+        );
+        if (isReconnect) {
+          window.dispatchEvent(new CustomEvent("csfa:sse_reconnected"));
+        }
+      };
+
+      eventSource.onmessage = (event) => {
+        if (!active) return;
+        try {
+          const payload = JSON.parse(event.data);
+
+          // Multiplexação SSE: Chat, Presença e Grade Horária
+          if (payload?.type === "chat_message") {
+            window.dispatchEvent(new CustomEvent("csfa:chat_message", { detail: payload }));
+            if (
+              payload.message?.senderId &&
+              payload.message.senderId !== user.id &&
+              !window.location.pathname.startsWith("/dashboard/chat")
+            ) {
+              setUnreadChatCount((prev) => prev + 1);
+            }
+            return;
+          }
+          if (payload?.type === "presence_changed") {
+            window.dispatchEvent(
+              new CustomEvent("csfa:presence_changed", { detail: payload.presence })
+            );
+            return;
+          }
+          if (payload?.type === "chat_typing") {
+            window.dispatchEvent(new CustomEvent("csfa:chat_typing", { detail: payload }));
+            return;
+          }
+          if (payload?.type === "chat_conversation_created") {
+            window.dispatchEvent(
+              new CustomEvent("csfa:chat_conversation_created", { detail: payload })
+            );
+            return;
+          }
+          if (payload?.type === "schedule_updated") {
+            window.dispatchEvent(new CustomEvent("csfa:schedule_updated", { detail: payload }));
+            return;
+          }
+          if (payload?.type === "chat_read") {
+            window.dispatchEvent(new CustomEvent("csfa:chat_read", { detail: payload }));
+            return;
+          }
+
+          const newNotif: AppNotification = payload;
+          if (!newNotif?.title) return;
+          setNotificationsCount((prev) => prev + 1);
+          setUnreadNotifications((prev) => [
+            newNotif,
+            ...prev.filter((n) => n.id !== newNotif.id),
+          ]);
+          setToasts((prev) => [...prev, newNotif]);
+        } catch (e) {
+          console.error("SSE Parse error", e);
+        }
+      };
+
+      eventSource.onerror = () => {
+        if (!active) return;
+        eventSource?.close();
+        eventSource = null;
+        window.dispatchEvent(
+          new CustomEvent("csfa:sse_status", { detail: { status: "reconnecting" } })
+        );
+        const delayMs = Math.min(2000 * Math.pow(2, reconnectAttempt), 15000);
+        reconnectAttempt += 1;
+        reconnectTimer = setTimeout(() => {
+          connectSse();
+        }, delayMs);
+      };
+    };
 
     const setupNotifications = async () => {
       const res = await notificationService.getMyNotifications();
@@ -142,37 +244,14 @@ export function DashboardLayout() {
       setUnreadNotifications(unread);
       setNotificationsCount(unread.length);
 
-      if (user?.id) {
-        eventSource = new EventSource(`${envConfig.api.baseURL}/notifications/stream`, {
-          withCredentials: true,
-        });
-
-        eventSource.onmessage = (event) => {
-          if (!active) return;
-          try {
-            const newNotif: AppNotification = JSON.parse(event.data);
-            setNotificationsCount((prev) => prev + 1);
-            setUnreadNotifications((prev) => [
-              newNotif,
-              ...prev.filter((n) => n.id !== newNotif.id),
-            ]);
-            setToasts((prev) => [...prev, newNotif]);
-          } catch (e) {
-            console.error("SSE Parse error", e);
-          }
-        };
-
-        eventSource.onerror = (e) => {
-          console.error("SSE Error", e);
-          eventSource?.close();
-        };
-      }
+      connectSse();
     };
 
     setupNotifications();
 
     return () => {
       active = false;
+      if (reconnectTimer) clearTimeout(reconnectTimer);
       if (eventSource) {
         eventSource.close();
       }
@@ -210,6 +289,22 @@ export function DashboardLayout() {
         label: "Dashboard",
         path: "/dashboard",
         icon: <LayoutDashboard size={19} />,
+        roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "MARKETING", "PROFESSOR", "TI"],
+        group: "visao_geral",
+      },
+      {
+        label: "Chat & Equipe",
+        path: "/dashboard/chat",
+        icon: <MessageCircle size={19} />,
+        roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "MARKETING", "PROFESSOR", "TI"],
+        moduleKey: "chat",
+        minLevel: "view",
+        group: "visao_geral",
+      },
+      {
+        label: "Perfis & Ramais",
+        path: "/dashboard/perfis",
+        icon: <Users size={19} />,
         roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "MARKETING", "PROFESSOR", "TI"],
         group: "visao_geral",
       },
@@ -289,6 +384,15 @@ export function DashboardLayout() {
         icon: <Inbox size={19} />,
         roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "TI"],
         moduleKey: "submissions",
+        minLevel: "view",
+        group: "operacao",
+      },
+      {
+        label: userRole === "PROFESSOR" ? "Meu Quadro de Aulas" : "Grades & Quadro",
+        path: "/dashboard/grade",
+        icon: <GraduationCap size={19} />,
+        roles: ["ADMIN", "COORDENACAO", "SECRETARIA", "PROFESSOR", "TI"],
+        moduleKey: "timetable",
         minLevel: "view",
         group: "operacao",
       },
@@ -513,6 +617,14 @@ export function DashboardLayout() {
                           </span>
                         )}
 
+                      {item.path === "/dashboard/chat" &&
+                        unreadChatCount > 0 &&
+                        isSidebarExpanded && (
+                          <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500 text-white tabular-nums">
+                            {unreadChatCount}
+                          </span>
+                        )}
+
                       {!isSidebarExpanded && !isMobile && (
                         <div className="absolute left-full ml-3 px-2.5 py-1.5 bg-[#0f1e36] text-white text-xs font-medium rounded-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap shadow-lg">
                           {item.label}
@@ -725,20 +837,25 @@ export function DashboardLayout() {
                 )}
               </div>
 
-              {/* Perfil */}
-              <div
-                className="flex items-center gap-2 p-1 pr-3 bg-white border border-[#e2e8f0] shadow-xs rounded-full shrink-0"
-                title="Perfil do Usuário CSFA"
+              {/* Perfil (clicável -> /dashboard/perfil) */}
+              <Link
+                to="/dashboard/perfil"
+                className="flex items-center gap-2 p-1 pr-3 bg-white hover:bg-slate-50 border border-[#e2e8f0] shadow-xs rounded-full shrink-0 transition-colors"
+                title="Configurar Meu Perfil"
               >
-                <div className="w-7 h-7 rounded-full bg-[#0f1e36] text-[#44abff] flex items-center justify-center font-bold text-xs border border-[#44abff]/20">
-                  <User size={14} />
+                <div className="w-7 h-7 rounded-full bg-[#0f1e36] text-[#44abff] flex items-center justify-center font-bold text-xs border border-[#44abff]/20 overflow-hidden">
+                  {user?.imageUrl ? (
+                    <img src={user.imageUrl} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    <User size={14} />
+                  )}
                 </div>
                 <span className="hidden sm:inline text-xs font-bold text-[#0f1e36]">
                   {user?.firstName
                     ? `${user.firstName} ${user.lastName ?? ""}`.trim()
-                    : "Admin CSFA"}
+                    : "Meu Perfil"}
                 </span>
-              </div>
+              </Link>
             </div>
           </div>
         </header>
