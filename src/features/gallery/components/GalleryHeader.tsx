@@ -1,4 +1,5 @@
 import { ArrowLeft, FolderPlus, Images, Upload } from "lucide-react";
+import { Button } from "@/components/common/Button";
 import type { CmsGalleryAlbum } from "../types/gallery.types";
 
 interface GalleryHeaderProps {
@@ -19,39 +20,39 @@ export function GalleryHeader({
   onUploadToActive,
 }: GalleryHeaderProps) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full text-left">
-      <div className="flex items-center gap-3 min-w-0">
-        {activeAlbum ? (
-          <button
-            type="button"
-            onClick={onBackToAlbums}
-            className="w-9 h-9 rounded-lg bg-white border border-gray-200 hover:border-[#44abff] text-[#0f1e36] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-            title="Voltar para todos os álbuns"
-          >
-            <ArrowLeft size={16} />
-          </button>
-        ) : (
-          <div className="w-10 h-10 rounded-lg bg-[#0f1e36] text-[#44abff] flex items-center justify-center shrink-0">
-            <Images size={20} />
-          </div>
-        )}
+    <nav className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 w-full h-full">
+      <div className="w-full sm:w-auto min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          {activeAlbum && (
+            <button
+              type="button"
+              onClick={onBackToAlbums}
+              className="w-8 h-8 rounded-lg bg-white border border-gray-200 hover:border-[#44abff] text-[#0f1e36] flex items-center justify-center shrink-0 transition-colors cursor-pointer shadow-xs"
+              title="Voltar para todos os álbuns"
+            >
+              <ArrowLeft size={16} />
+            </button>
+          )}
 
-        <div className="min-w-0">
-          <h1 className="text-base sm:text-lg font-black text-[#0f1e36] truncate">
-            {activeAlbum ? activeAlbum.title : "Galeria de Álbuns"}
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0f1e36] flex items-center gap-2 truncate">
+            <Images size={22} className="text-[#44abff] shrink-0" />
+            <span className="truncate">
+              {activeAlbum ? activeAlbum.title : "Galeria de Fotos & Álbuns"}
+            </span>
           </h1>
-          <p className="text-xs text-gray-500 truncate">
-            {activeAlbum
-              ? `${activeAlbum.category} • ${activeAlbum.photos.length} foto(s) neste álbum`
-              : `${totalAlbums} álbum(ns) organizado(s) por eventos e atividades`}
-          </p>
         </div>
+
+        <p className="text-xs text-gray-500 font-normal mt-0.5 truncate">
+          {activeAlbum
+            ? `${activeAlbum.category} • ${activeAlbum.photos.length} foto(s) neste álbum`
+            : `${totalAlbums} álbum(ns) organizado(s) por eventos e atividades do colégio.`}
+        </p>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex flex-wrap items-center gap-2 justify-start shrink-0 w-full sm:w-auto">
         {activeAlbum ? (
-          <label className="px-4 py-2.5 rounded-lg bg-[#0f1e36] hover:bg-[#0f1e36]/90 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm transition-colors">
-            <Upload size={14} className="text-[#44abff]" />
+          <label className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#0f1e36] hover:bg-[#0f1e36]/90 text-white text-xs font-bold cursor-pointer shadow-xs transition-all">
+            <Upload size={15} className="text-[#44abff]" />
             <span>{isUploading ? "Enviando fotos..." : "Subir Várias Fotos"}</span>
             <input
               type="file"
@@ -68,16 +69,15 @@ export function GalleryHeader({
             />
           </label>
         ) : (
-          <button
-            type="button"
+          <Button
             onClick={onNewAlbumClick}
-            className="px-4 py-2.5 rounded-lg bg-[#0f1e36] hover:bg-[#0f1e36]/90 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
+            icon={<FolderPlus size={15} className="text-[#44abff]" />}
+            size="md"
           >
-            <FolderPlus size={15} className="text-[#44abff]" />
-            <span>Novo Álbum</span>
-          </button>
+            Novo Álbum
+          </Button>
         )}
       </div>
-    </div>
+    </nav>
   );
 }

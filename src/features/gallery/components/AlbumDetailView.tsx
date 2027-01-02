@@ -1,5 +1,6 @@
 import { useState, type DragEvent } from "react";
-import { ImagePlus, Loader2, Star, Trash2 } from "lucide-react";
+import { ImagePlus, Images, Loader2, Star, Trash2 } from "lucide-react";
+import { EmptyState } from "@/components/common";
 import type { CmsGalleryAlbum } from "../types/gallery.types";
 
 interface AlbumDetailViewProps {
@@ -30,7 +31,7 @@ export function AlbumDetailView({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-[#e2e8f0] p-4 sm:p-6 w-full h-full overflow-y-auto space-y-5 text-left">
+    <div className="bg-white rounded-xl border border-[#e2e8f0] shadow-xs p-4 sm:p-6 w-full flex-1 min-h-[460px] overflow-y-auto space-y-5 text-left">
       {/* Zona de Upload Múltiplo (Drag & Drop + Seleção) */}
       <label
         onDragOver={(e) => {
@@ -39,10 +40,10 @@ export function AlbumDetailView({
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`flex flex-col items-center justify-center gap-2 p-6 rounded-lg border-2 border-dashed transition-colors cursor-pointer ${
+        className={`flex flex-col items-center justify-center gap-2 p-6 rounded-xl border-2 border-dashed transition-colors cursor-pointer ${
           isDragging
             ? "border-[#44abff] bg-sky-50"
-            : "border-gray-200 bg-gray-50/70 hover:border-[#44abff]"
+            : "border-gray-200 bg-slate-50/70 hover:border-[#44abff]"
         }`}
       >
         {isUploading ? (
@@ -58,7 +59,7 @@ export function AlbumDetailView({
             <span className="text-xs font-bold text-[#0f1e36]">
               Arraste várias imagens aqui ou clique para selecionar de uma vez
             </span>
-            <span className="text-[11px] text-[#64748b]">
+            <span className="text-[11px] text-gray-500">
               Suporta JPG, PNG e WebP (envio em lote automático)
             </span>
           </>
@@ -80,9 +81,13 @@ export function AlbumDetailView({
 
       {/* Grade de fotos do álbum */}
       {album.photos.length === 0 ? (
-        <p className="py-12 text-center text-xs text-[#64748b]">
-          Este álbum ainda não possui fotos. Selecione várias imagens acima para começar.
-        </p>
+        <div className="py-8">
+          <EmptyState
+            icon={<Images size={32} />}
+            title="Álbum sem fotos"
+            description="Selecione ou arraste várias imagens na área acima para começar."
+          />
+        </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {album.photos.map((photo) => {
@@ -90,9 +95,9 @@ export function AlbumDetailView({
             return (
               <div
                 key={photo.id}
-                className="group rounded-lg border border-gray-200 overflow-hidden bg-white flex flex-col"
+                className="group rounded-xl border border-gray-200/80 overflow-hidden bg-white shadow-xs hover:border-[#44abff] transition-all flex flex-col"
               >
-                <div className="relative aspect-[4/3] bg-gray-100">
+                <div className="relative aspect-[4/3] bg-slate-50">
                   <img
                     src={photo.url}
                     alt={photo.caption || album.title}
@@ -106,7 +111,7 @@ export function AlbumDetailView({
                       className={`px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 shadow-xs cursor-pointer ${
                         isCover
                           ? "bg-[#44abff] text-white"
-                          : "bg-white/90 text-gray-700 opacity-0 group-hover:opacity-100 transition-opacity"
+                          : "bg-white/95 text-[#0f1e36] opacity-0 group-hover:opacity-100 transition-opacity"
                       }`}
                     >
                       <Star size={11} /> {isCover ? "Capa" : "Usar na capa"}
@@ -116,7 +121,7 @@ export function AlbumDetailView({
                       type="button"
                       onClick={() => onDeletePhoto(photo.id)}
                       title="Remover foto"
-                      className="p-1.5 rounded-lg bg-white/90 text-red-600 hover:bg-red-50 opacity-0 group-hover:opacity-100 transition-opacity shadow-xs cursor-pointer"
+                      className="p-1.5 rounded-lg bg-white/95 text-rose-600 hover:bg-rose-50 opacity-0 group-hover:opacity-100 transition-opacity shadow-xs cursor-pointer"
                     >
                       <Trash2 size={13} />
                     </button>
@@ -133,7 +138,7 @@ export function AlbumDetailView({
                       }
                     }}
                     placeholder="Adicionar legenda..."
-                    className="w-full text-[11px] px-2.5 py-1.5 rounded-lg border border-[#e2e8f0] focus:border-[#44abff] focus:outline-none text-[#0f1e36]"
+                    className="w-full text-[11px] px-2.5 py-1.5 rounded-lg bg-gray-50 border border-gray-200 focus:border-[#44abff] focus:ring-2 focus:ring-[#44abff]/30 focus:outline-none text-[#0f1e36]"
                   />
                 </div>
               </div>
