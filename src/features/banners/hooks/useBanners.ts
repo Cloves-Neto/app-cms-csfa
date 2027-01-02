@@ -104,10 +104,11 @@ export function useBanners(options: UseBannersOptions = {}) {
   );
 
   const handleSaveAsTemplate = useCallback(
-    async (data: { title: string; imageUrl: string; targetUrl: string }) => {
+    async (data: { title: string; imageUrl: string; mobileImageUrl?: string | null; targetUrl: string }) => {
       await service.saveTemplate({
         name: data.title,
         imageUrl: data.imageUrl,
+        mobileImageUrl: data.mobileImageUrl ?? null,
         targetUrl: data.targetUrl,
       });
     },

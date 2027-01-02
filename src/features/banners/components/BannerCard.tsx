@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Pencil, Trash2, ArrowUp, ArrowDown, ExternalLink } from "lucide-react";
+import { Eye, EyeOff, Pencil, Trash2, ArrowUp, ArrowDown, ExternalLink, Monitor, Smartphone } from "lucide-react";
 import type { Banner } from "../types/banner.types";
 
 interface BannerCardProps {
@@ -26,6 +26,29 @@ export function BannerCard({ banner, onEdit, onDelete, onToggleStatus, onReorder
         {/* Order Badge */}
         <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#0f1e36]/80 backdrop-blur-xs text-white text-[11px] font-extrabold rounded-xl border border-white/20">
           Posição #{banner.order}
+        </div>
+
+        {/* Device Formats Badge */}
+        <div className="absolute bottom-2.5 left-3 flex items-center gap-1.5">
+          <span className="px-2 py-0.5 bg-[#0f1e36]/80 backdrop-blur-xs text-white text-[10px] font-bold rounded-lg border border-white/15 inline-flex items-center gap-1">
+            <Monitor size={11} />
+            Desktop
+          </span>
+          <span
+            className={`px-2 py-0.5 backdrop-blur-xs text-[10px] font-bold rounded-lg border inline-flex items-center gap-1 ${
+              banner.mobileImageUrl
+                ? "bg-[#44abff]/90 text-[#0f1e36] border-white/30"
+                : "bg-slate-900/70 text-slate-200 border-white/15"
+            }`}
+            title={
+              banner.mobileImageUrl
+                ? "Possui banner Mobile dedicado"
+                : "Sem banner Mobile: oculto em smartphones"
+            }
+          >
+            <Smartphone size={11} />
+            {banner.mobileImageUrl ? "Mobile OK" : "Só Desktop"}
+          </span>
         </div>
 
         {/* Status Badge Toggle */}

@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Pencil, Trash2, ArrowUp, ArrowDown, ExternalLink } from "lucide-react";
+import { Eye, EyeOff, Pencil, Trash2, ArrowUp, ArrowDown, ExternalLink, Monitor } from "lucide-react";
 import type { Banner } from "../types/banner.types";
 
 interface BannerTableRowProps {
@@ -45,15 +45,37 @@ export function BannerTableRow({
 
       {/* Image Thumbnail */}
       <td className="py-3 px-4">
-        <div className="w-20 h-12 rounded-xl overflow-hidden bg-gray-100 border border-gray-200 shrink-0">
-          <img
-            src={banner.imageUrl}
-            alt={banner.title}
-            className="w-full h-full object-cover"
-            onError={(e) => {
-              e.currentTarget.src = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80";
-            }}
-          />
+        <div className="flex items-center gap-2">
+          <div className="w-20 h-12 rounded-xl overflow-hidden bg-gray-100 border border-gray-200 shrink-0" title="Imagem Desktop">
+            <img
+              src={banner.imageUrl}
+              alt={banner.title}
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                e.currentTarget.src = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80";
+              }}
+            />
+          </div>
+          {banner.mobileImageUrl ? (
+            <div className="w-8 h-12 rounded-lg overflow-hidden bg-gray-100 border border-[#44abff]/50 shrink-0" title="Imagem Mobile cadastrada">
+              <img
+                src={banner.mobileImageUrl}
+                alt={`${banner.title} (Mobile)`}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.src = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80";
+                }}
+              />
+            </div>
+          ) : (
+            <span
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-[#64748b] text-[10px] font-bold border border-gray-200"
+              title="Sem imagem Mobile: não exibido em smartphones"
+            >
+              <Monitor size={11} />
+              Só Desktop
+            </span>
+          )}
         </div>
       </td>
 
